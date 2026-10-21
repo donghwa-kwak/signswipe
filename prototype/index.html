@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SignSwipe Prototype</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
+<style>
+/* ───────────── 11.2 디자인 토큰 ───────────── */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --surfaceVariant:#F4F4F5; --outline:#E4E4E7;
+  --textPrimary:#18181B; --textSecondary:#52525B; --textTertiary:#71717A;
+  --accent:#2B50D8; --onAccent:#FFFFFF; --accentContainer:#E8EDFC;
+  --know:#1A7048; --knowContainer:#E6F4EC; --again:#B04A16; --againContainer:#FBEDE5;
+  --save:#B07800; --danger:#C62828;
+  --inverseSurface:#18181B; --inverseText:#FFFFFF; --inverseAccent:#9DB4FF;
+  --photoScrim:rgba(0,0,0,.35); --photoOverlay:rgba(0,0,0,.55); --highlightStroke:#FFFFFF;
+  --r-xs:6px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:28px;
+  --e1:0 2px 8px rgba(0,0,0,.08); --e2:0 4px 16px rgba(0,0,0,.12);
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --page:#E9E9EC;
+}
+/* 다크 모드는 토큰 값만 정의(D17). 화면 설계는 라이트 기준이고, 아래 값은 구현 참고용 */
+:root[data-theme="dark"]{
+  --bg:#121212; --surface:#1C1C1E; --surfaceVariant:#2A2A2D; --outline:#3A3A3D;
+  --textPrimary:#F4F4F5; --textSecondary:#A1A1AA; --textTertiary:#8B8B93;
+  --accent:#8EA8FF; --onAccent:#0B1A4D; --accentContainer:#22305E;
+  --know:#4CC38A; --knowContainer:#173A2A; --again:#F08A55; --againContainer:#432517;
+  --save:#E8B53A; --danger:#FF8A80; --inverseSurface:#F4F4F5; --inverseText:#18181B; --inverseAccent:#2B50D8;
+  --page:#0B0B0C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--page);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;font-feature-settings:"liga";font-variation-settings:"FILL" 0,"wght" 400,"GRAD" 0,"opsz" 24;user-select:none;flex:none}
+.ms.fill{font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+.ms.s16{font-size:16px}.ms.s20{font-size:20px}.ms.s28{font-size:28px}.ms.s32{font-size:32px}.ms.s48{font-size:48px}
+.icons-loading .ms{visibility:hidden}
+
+/* 타이포 (11.2.2) */
+.t-display{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.005em}
+.t-headline{font-size:24px;line-height:32px;font-weight:600}
+.t-title{font-size:20px;line-height:28px;font-weight:600}
+.t-title-s{font-size:16px;line-height:24px;font-weight:600}
+.t-body{font-size:16px;line-height:24px;font-weight:400}
+.t-body-s{font-size:14px;line-height:20px;font-weight:400}
+.t-label{font-size:14px;line-height:20px;font-weight:500}
+.t-caption{font-size:12px;line-height:16px;font-weight:500}
+.t-overline{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.8px;text-transform:uppercase}
+.t-stamp{font-size:28px;line-height:32px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.c-sec{color:var(--textSecondary)}.c-ter{color:var(--textTertiary)}.c-acc{color:var(--accent)}
+.c-know{color:var(--know)}.c-again{color:var(--again)}.c-danger{color:var(--danger)}
+.center{text-align:center}
+
+/* ───────────── 페이지 · 폰 프레임 ───────────── */
+.stage{height:100%;display:flex;align-items:center;justify-content:center;gap:40px;padding:16px}
+.phone-wrap{flex:none;width:384px;height:824px;transform-origin:center center}
+.phone{width:384px;height:824px;border-radius:48px;background:#0E0E10;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.device{position:relative;width:360px;height:800px;border-radius:36px;overflow:hidden;background:var(--bg);color:var(--textPrimary);isolation:isolate}
+.statusbar{position:absolute;inset:0 0 auto 0;height:24px;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px;font-size:12px;font-weight:600;z-index:50;pointer-events:none}
+.statusbar.dark{color:#fff}
+.statusbar .ms{font-size:14px}
+.gesturebar{position:absolute;inset:auto 0 0 0;height:24px;display:flex;align-items:center;justify-content:center;z-index:50;pointer-events:none}
+.gesturebar i{width:108px;height:4px;border-radius:2px;background:var(--textPrimary);opacity:.85}
+.gesturebar.dark i{background:#fff}
+#viewport{position:absolute;inset:24px 0 24px 0;overflow:hidden}
+.layer{position:absolute;inset:0;pointer-events:none}
+.layer > *{pointer-events:auto}
+#app{pointer-events:auto}
+
+/* 실제 휴대폰에서 열면 프레임 없이 전체 화면 */
+@media (max-width:500px){
+  body{background:var(--bg)}
+  .stage{padding:0;display:block}
+  .phone-wrap{width:100vw;height:100dvh;transform:none!important;margin:0!important}
+  .phone{width:100%;height:100%;padding:0;border-radius:0;box-shadow:none;background:var(--bg)}
+  .device{width:100%;height:100%;border-radius:0}
+  .statusbar,.gesturebar{display:none}
+  #viewport{inset:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0) 0}
+}
+
+/* ───────────── 공통 컴포넌트 (11.3) ───────────── */
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.pad{padding:0 16px}
+/* C-01 TopAppBar */
+.topbar{height:64px;flex:none;display:flex;align-items:center;padding:0 4px;gap:4px}
+.topbar.title{padding:0 16px}
+.topbar .grow{flex:1;min-width:0}
+.iconbtn{width:48px;height:48px;border-radius:24px;display:grid;place-items:center;flex:none;color:var(--textPrimary);position:relative}
+.iconbtn:active{background:rgba(0,0,0,.06)}
+.iconbtn.tonal{background:var(--surfaceVariant);color:var(--textSecondary)}
+.iconbtn.tonal.s40{width:40px;height:40px}
+.iconbtn.onphoto{width:40px;height:40px;background:rgba(0,0,0,.35);color:#fff}
+/* C-02 NavigationBar */
+.navbar{height:80px;flex:none;display:flex;background:var(--bg);border-top:1px solid var(--outline)}
+.navbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--textSecondary)}
+.navbar .ind{width:64px;height:32px;border-radius:16px;display:grid;place-items:center;transition:background .2s}
+.navbar button.on{color:var(--textPrimary)}
+.navbar button.on .ind{background:var(--accentContainer);color:var(--accent)}
+/* C-03 Button */
+.btn{height:52px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;font-size:16px;line-height:24px;font-weight:600;width:100%;position:relative;overflow:hidden;flex:none}
+.btn.primary{background:var(--accent);color:var(--onAccent)}
+.btn.secondary{border:1px solid var(--outline);color:var(--textPrimary);background:var(--surface)}
+.btn.text{height:40px;width:auto;padding:0 12px;color:var(--accent);font-size:14px;font-weight:500}
+.btn.dangerText{color:var(--danger)}
+.btn:active::after{content:"";position:absolute;inset:0;background:currentColor;opacity:.12}
+.btn:disabled{background:var(--surfaceVariant);color:var(--textTertiary);border-color:transparent}
+.btnrow{display:flex;gap:16px}
+.btnrow .btn{flex:1;width:auto}
+/* C-05 JudgeButton + 액션 바 보조 버튼 */
+.judge{display:flex;flex-direction:column;align-items:center;gap:8px}
+.judge .circle{width:64px;height:64px;border-radius:32px;border:1.5px solid;display:grid;place-items:center;transition:background .15s}
+.judge.again .circle{border-color:var(--again);color:var(--again)}
+.judge.know .circle{border-color:var(--know);color:var(--know)}
+.judge.again:active .circle{background:var(--againContainer)}
+.judge.know:active .circle{background:var(--knowContainer)}
+.smallact{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px}
+.smallact .iconbtn{pointer-events:none}
+.smallact:disabled{opacity:.45;cursor:default}
+.lbl{font-size:12px;line-height:16px;font-weight:500;color:var(--textSecondary)}
+/* C-06 ProgressBar */
+.pbar{height:4px;border-radius:2px;background:var(--surfaceVariant);overflow:hidden}
+.pbar.cat{height:6px;border-radius:3px}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:inherit;transition:width .3s}
+.pbar.cat i{background:var(--know)}
+/* C-07 Chip */
+.chip{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.chip.onphoto{background:var(--photoOverlay);color:#fff}
+.chip.category{background:var(--surfaceVariant);color:var(--textSecondary)}
+.chip.breakdown{height:32px;padding:0 12px;background:var(--surfaceVariant);font-size:14px;line-height:20px}
+.chip.breakdown b{font-weight:600;color:var(--textPrimary)}
+.chip.breakdown span{color:var(--textSecondary);font-weight:500}
+.chip.status{height:24px;padding:0 8px}
+.chip.st-new{background:var(--surfaceVariant);color:var(--textSecondary)}
+.chip.st-learning{background:var(--accentContainer);color:var(--accent)}
+.chip.st-mastered{background:var(--knowContainer);color:var(--know)}
+button.chip{cursor:pointer}
+/* C-08 TopicChip */
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.topic{height:56px;border-radius:var(--r-md);border:1px solid var(--outline);display:flex;align-items:center;gap:6px;padding:0 10px 0 12px;white-space:nowrap;text-align:left;font-size:14px;font-weight:500;transition:background .15s,border-color .15s}
+.topic .emo{font-size:20px;line-height:1}
+.topic .nm{flex:1}
+.topic .ms{color:var(--accent);opacity:0}
+.topic.on{border:2px solid var(--accent);background:var(--accentContainer);padding:0 9px 0 11px}
+.topic.on .ms{opacity:1}
+
+/* 간판 사진(한 장짜리 이미지에서 칸별로 잘라 표시) + 강조 박스 */
+.photo{position:relative;overflow:hidden;background-color:#2A2A2D;background-repeat:no-repeat}
+.hl{position:absolute;border:2.5px solid var(--highlightStroke);border-radius:var(--r-xs);box-shadow:0 0 0 2000px var(--photoScrim);pointer-events:none;transition:opacity .2s}
+.photo.nohl .hl{opacity:0}
+/* C-24 PhotoFallback */
+.fallback{position:absolute;inset:0;background:var(--surfaceVariant);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--textTertiary)}
+.fallback .ko{font-size:40px;line-height:48px;font-weight:700;color:var(--textPrimary)}
+.thumb .fallback .ko{font-size:12px;line-height:16px}
+.thumb .fallback .ms,.thumb .fallback .t-caption{display:none}
+
+/* C-09/C-10 스와이프 카드 */
+.stack{flex:1;position:relative;min-height:0}
+.card{position:absolute;left:50%;top:0;height:min(410px,calc(100% - 8px));aspect-ratio:4/5;transform-origin:50% 100%;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;outline:none}
+.card.next{z-index:1}
+.card.top{z-index:2}
+.card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:var(--r-lg);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--e1)}
+.face.front .photo{position:absolute;inset:0}
+.face.back{transform:rotateY(180deg);background:var(--surface);border:1px solid var(--outline);display:flex;flex-direction:column}
+.back-scroll{flex:1;overflow-y:auto;padding:20px;touch-action:pan-y;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 24px),transparent);mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}
+.back-scroll::-webkit-scrollbar{display:none}
+.marked{height:32px;flex:none;display:flex;align-items:center;gap:6px;padding:0 20px;background:var(--againContainer);color:var(--again);font-size:12px;font-weight:500}
+.ph-chip{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;z-index:2}
+.ph-save{position:absolute;right:12px;top:12px;z-index:2}
+.ph-save.saved{color:#FFC94D}
+.hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);height:32px;padding:0 14px;border-radius:16px;background:var(--photoOverlay);color:#fff;display:flex;align-items:center;font-size:12px;font-weight:500;white-space:nowrap;z-index:2}
+/* C-11 Stamp */
+.stamp{position:absolute;z-index:5;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--r-sm);color:#fff;opacity:0;pointer-events:none}
+.stamp.know{background:var(--know);left:24px;top:32px;transform:rotate(-12deg)}
+.stamp.again{background:var(--again);right:24px;top:32px;transform:rotate(12deg)}
+.stamp.save{background:var(--save);left:50%;top:32px;transform:translateX(-50%)}
+/* 뒷면 내용 (C-10 순서) */
+.b-top{display:flex;align-items:center;justify-content:space-between;margin:-8px -8px 0 0}
+.b-ko{display:flex;align-items:flex-start;gap:12px;margin-top:16px}
+.b-ko .t-display{flex:1;word-break:keep-all}
+.b-rom{margin-top:4px}
+.divider{height:1px;background:var(--outline);margin-top:16px}
+.b-mean{margin-top:16px}
+.b-break{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.b-ctx{margin-top:20px}
+.b-ctx p{margin-top:4px}
+.tipbox{display:flex;gap:8px;padding:12px;border-radius:var(--r-md);background:var(--surfaceVariant);margin-top:16px;color:var(--textPrimary)}
+.tipbox .ms{color:var(--textSecondary)}
+
+/* SC-04 Session */
+.s-bar{height:56px;flex:none;display:flex;align-items:center;padding:0 4px}
+.s-bar .counter{flex:1;text-align:center}
+.s-prog{margin:2px 16px 14px;flex:none}
+.legend{height:40px;flex:none;display:flex;justify-content:space-between;align-items:flex-start;padding:0 20px;color:var(--textTertiary)}
+.legend.center{justify-content:center}
+.compact .legend{display:none}
+.s-gap{height:72px;flex:none}
+.actionbar{height:104px;flex:none;display:flex;align-items:flex-start;justify-content:center;gap:14px}
+.actionbar.reveal{gap:16px;padding:6px 16px 0}
+.actionbar.reveal .smallact{margin-top:2px}
+.actionbar.reveal .btn{width:264px}
+
+/* C-12 ConfirmBanner / C-13 Snackbar */
+.snack{position:absolute;left:16px;right:16px;height:56px;border-radius:var(--r-md);background:var(--inverseSurface);color:var(--inverseText);box-shadow:var(--e2);display:flex;align-items:center;gap:8px;padding:0 4px 0 16px;animation:snackIn .15s ease-out;z-index:5}
+.snack .msg{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.snack .msg b{font-size:16px;font-weight:600}
+.snack .msg span{opacity:.8}
+.snack .act{color:var(--inverseAccent);font-size:14px;font-weight:600;padding:0 12px;height:40px;border-radius:8px;flex:none}
+@keyframes snackIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* C-14 SignListItem */
+.item{display:flex;align-items:center;gap:12px;min-height:72px;padding:6px 16px;width:100%;text-align:left;cursor:pointer}
+.item:active{background:rgba(0,0,0,.04)}
+.thumb{width:48px;height:60px;border-radius:var(--r-sm);flex:none}
+.item .txt{flex:1;min-width:0}
+.item .txt .t-body-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* C-15 SignGridTile */
+.gridtiles{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;padding:0 16px}
+.tile{text-align:left;display:block;min-width:0}
+.tile .photo{width:100%;aspect-ratio:4/5;border-radius:var(--r-md)}
+.tile .badge{position:absolute;left:8px;top:8px;width:24px;height:24px;border-radius:12px;background:#fff;color:var(--know);display:grid;place-items:center;z-index:2}
+.tile .ko{margin-top:8px}
+.tile .mn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* C-16 StatTile */
+.stats{display:grid;gap:16px}
+.stats.c2{grid-template-columns:1fr 1fr}
+.stats.c3{grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{height:88px;border-radius:var(--r-lg);background:var(--surfaceVariant);padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.stat .v{display:flex;align-items:center;gap:6px;font-size:24px;line-height:32px;font-weight:700}
+.stats.c3 .v{font-size:20px;line-height:28px}
+/* C-17 CategoryRow */
+.catrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:0 16px}
+.catrow.browse{height:72px}
+.catrow.browse .emo{width:40px;height:40px;border-radius:20px;background:var(--surfaceVariant);display:grid;place-items:center;font-size:20px;flex:none}
+.catrow.home{height:56px}
+.catrow.home .emo{font-size:20px;width:24px;text-align:center}
+.catrow .mid{flex:1;min-width:0}
+.catrow.home .pbar{margin-top:4px}
+.catrow:disabled{opacity:.5;cursor:default}
+.catrow:not(:disabled):active{background:rgba(0,0,0,.04)}
+/* C-18 SearchField */
+.search{height:48px;border-radius:24px;background:var(--surfaceVariant);display:flex;align-items:center;gap:8px;padding:0 16px;width:100%;text-align:left;color:var(--textTertiary);font-size:14px}
+.search input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:16px;color:var(--textPrimary)}
+.search input::placeholder{color:var(--textTertiary);font-size:14px}
+.search input::-webkit-search-cancel-button{display:none}
+/* C-19 Tabs */
+.tabs{display:flex;height:48px;flex:none;border-bottom:1px solid var(--outline)}
+.tabs button{flex:1;position:relative;font-size:14px;font-weight:500;color:var(--textSecondary)}
+.tabs button.on{color:var(--textPrimary)}
+.tabs button.on::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:var(--w,80px);height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
+/* C-20 Dialog / C-21 BottomSheet */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;animation:fadeIn .15s}
+.dialog{width:312px;border-radius:var(--r-xl);background:var(--surface);padding:24px 24px 16px;animation:dlgIn .15s ease-out;color:var(--textPrimary)}
+.dialog > .t-body-s{margin-top:16px}
+.dialog .acts{display:flex;justify-content:flex-end;gap:4px;margin-top:20px;margin-right:-8px}
+.radio{display:flex;align-items:center;gap:12px;height:48px;width:100%;text-align:left;font-size:16px}
+.radio .ms{color:var(--textSecondary)}
+.radio.on .ms{color:var(--accent)}
+.checkrow{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;cursor:pointer}
+.checkrow .ms{color:var(--accent)}
+.timeinput{margin-top:16px;width:100%;height:56px;border:1px solid var(--outline);border-radius:var(--r-md);padding:0 16px;font-size:24px;background:var(--surface)}
+.sheetscrim{position:absolute;inset:0;background:rgba(0,0,0,.32);display:flex;align-items:flex-end;animation:fadeIn .2s}
+.sheet{width:100%;background:var(--surface);border-radius:28px 28px 0 0;padding:12px 24px 24px;box-shadow:var(--e2);animation:sheetIn .25s ease-out;color:var(--textPrimary)}
+.sheet .handle{width:32px;height:4px;border-radius:2px;background:var(--outline);margin:0 auto 16px}
+.helprow{display:flex;align-items:center;gap:16px;min-height:56px;margin-top:4px}
+.helprow .ico{width:40px;height:40px;border-radius:20px;background:var(--surfaceVariant);display:grid;place-items:center;flex:none;color:var(--textSecondary)}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes dlgIn{from{opacity:0;transform:scale(.9)}}
+@keyframes sheetIn{from{transform:translateY(100%)}}
+/* C-22 SettingsRow */
+.sechead{padding:24px 16px 8px;font-size:14px;line-height:20px;font-weight:500;color:var(--accent)}
+.srow{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 16px;width:100%;text-align:left}
+.srow.two{min-height:72px}
+.srow .mid{flex:1;min-width:0}
+button.srow:not(:disabled):active{background:rgba(0,0,0,.04)}
+.srow:disabled{cursor:default}
+.srow:disabled .t-body,.srow:disabled .val{color:var(--textTertiary)}
+.srow .val{font-size:14px;color:var(--textSecondary)}
+.switch{width:52px;height:32px;border-radius:16px;border:2px solid #79747E;background:var(--surfaceVariant);position:relative;flex:none;transition:background .2s,border-color .2s}
+.switch::after{content:"";position:absolute;left:6px;top:6px;width:16px;height:16px;border-radius:8px;background:#79747E;transition:all .2s}
+.switch.on{background:var(--accent);border-color:var(--accent)}
+.switch.on::after{left:22px;top:2px;width:24px;height:24px;border-radius:12px;background:#fff}
+/* C-23 EmptyState */
+.empty{max-width:280px;margin:48px auto 0;text-align:center;color:var(--textTertiary);display:flex;flex-direction:column;align-items:center}
+.empty .t-title-s{color:var(--textPrimary);margin-top:16px}
+.empty .t-body-s{color:var(--textSecondary);margin-top:8px}
+/* C-25 PageDots */
+.dots{display:flex;gap:8px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:4px;background:var(--outline);transition:all .3s}
+.dots i.on{width:24px;background:var(--accent)}
+
+/* SC-03 Home */
+.hero{margin:8px 16px 0;border:1px solid var(--outline);border-radius:var(--r-lg);padding:20px}
+.hero .btn{margin-top:20px}
+.sectitle{display:flex;align-items:center;justify-content:space-between;padding:24px 8px 8px 16px;min-height:40px}
+/* 떠 있는 하단 버튼 */
+.floatbtn{position:absolute;left:16px;right:16px;bottom:92px;width:auto;z-index:3}
+.bottombar{flex:none;padding:12px 16px 16px;border-top:1px solid var(--outline);background:var(--bg)}
+/* SC-01 Onboarding */
+.ob-illu{height:280px;margin:16px 16px 0;border-radius:var(--r-lg);background:var(--surfaceVariant);position:relative;overflow:hidden;flex:none}
+.fan{position:absolute;width:132px;aspect-ratio:4/5;border-radius:12px;box-shadow:var(--e1);border:3px solid #fff;left:50%;top:50%}
+.practice-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 40px;animation:fadeIn .2s}
+/* SC-08 Detail / SC-08b Viewer */
+.detail-photo{margin:0 16px;border-radius:var(--r-lg);aspect-ratio:4/5;cursor:zoom-in}
+.viewer{position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.viewer .photo{width:100%;cursor:grab}
+.viewer .vbar{position:absolute;inset:0 0 auto 0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;z-index:2;color:#fff}
+.viewer .vbar .iconbtn,.viewer .vbar .btn.text{color:#fff}
+.viewer .vhint{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:12px}
+
+/* 동작 줄이기 */
+.reduce .card-inner{transition:none!important}
+.reduce .snack{animation:fadeIn .15s}
+</style>
+</head>
+<body class="icons-loading">
+<div class="stage">
+  <div class="phone-wrap" id="phoneWrap">
+    <div class="phone">
+      <div class="device" id="device">
+        <div class="statusbar" id="statusbar"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
+        <div id="viewport">
+          <div id="app" class="layer"></div>
+          <div id="snackLayer" class="layer"></div>
+          <div id="sheetLayer" class="layer"></div>
+          <div id="dialogLayer" class="layer"></div>
+        </div>
+        <div class="gesturebar" id="gesturebar"><i></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   SignSwipe 인터랙티브 프로토타입
+   - 기준: docs/PRD-SRS.md v1.2 (8~11장)
+   - 간판 사진: assets/signs.webp (3×3 이미지에서 칸별로 잘라 표시, 흰 라벨은 제외)
+   - 학습 기록은 이 브라우저의 localStorage에만 저장 (Settings > Reset progress로 초기화)
+   ===================================================================== */
+const SPRITE = { src: 'assets/signs.webp', W: 1536, H: 1024 };
+
+// 12.2 카테고리 (short는 Topics 칩용 짧은 이름)
+const CATS = [
+  { key: 'food',     emoji: '🍜', short: 'Food & Cafe', full: 'Food & Cafe' },
+  { key: 'transit',  emoji: '🚇', short: 'Transit',     full: 'Transit' },
+  { key: 'store',    emoji: '🏪', short: 'Shopping',    full: 'Convenience & Shopping' },
+  { key: 'health',   emoji: '💊', short: 'Health',      full: 'Health & Emergency' },
+  { key: 'notice',   emoji: '⚠️', short: 'Notices',     full: 'Notices & Rules' },
+  { key: 'facility', emoji: '🚻', short: 'Facilities',  full: 'Facilities' },
+  { key: 'service',  emoji: '🏦', short: 'Services',    full: 'Services' },
+  { key: 'stay',     emoji: '🏨', short: 'Stay',        full: 'Stay & Leisure' },
+];
+const CAT = Object.fromEntries(CATS.map(c => [c.key, c]));
+
+// 카드 (12.1 스키마). 좌표 단위는 원본 이미지 px
+//   crop: 카드에 쓰는 4:5 영역 (흰 라벨 위까지) · tile: 칸 전체 (사진 뷰어용) · hl: 강조 박스
+const CARDS = [
+  { id: 'store-001', cat: 'store', order: 1, ko: '편의점', rom: 'pyeonuijeom', meaning: 'Convenience store',
+    breakdown: [['편의', 'convenience'], ['점', 'store']],
+    context: 'On 24-hour corner shops. You will find one on almost every block.',
+    tip: 'You can buy and top up a T-money transit card at the counter.',
+    tags: ['24 hours', 'shop', 'mart'],
+    crop: [185, 7, 220, 275], tile: [13, 7, 496, 277], hl: [204, 44, 182, 64] },
+  { id: 'health-001', cat: 'health', order: 2, ko: '약국', rom: 'yakguk', meaning: 'Pharmacy',
+    breakdown: [['약', 'medicine'], ['국', 'office']],
+    context: 'Street-level shops with a green or red cross, often near clinics and hospitals.',
+    tip: 'Pharmacists can help with basic medicine without a prescription.',
+    tags: ['drugstore', 'medicine', 'chemist'],
+    crop: [686, 7, 220, 275], tile: [524, 7, 487, 277], hl: [706, 24, 180, 80] },
+  { id: 'transit-001', cat: 'transit', order: 3, ko: '환승', rom: 'hwanseung', meaning: 'Transfer',
+    breakdown: [['환', 'change'], ['승', 'ride']],
+    context: 'In subway stations, pointing the way to another line. You may also see 갈아타는 곳 (place to change).',
+    tip: 'With a T-money card, subway-to-bus transfers within 30 minutes are free or discounted.',
+    tags: ['change lines', 'subway', 'metro'],
+    crop: [702, 355, 212, 265], tile: [524, 355, 485, 267], hl: [758, 395, 98, 48] },
+  { id: 'food-001', cat: 'food', order: 4, ko: '카페', rom: 'kape', meaning: 'Cafe',
+    breakdown: [],
+    context: 'On coffee shops everywhere, from big chains to tiny local spots.',
+    tip: 'Many cafes use kiosks. Look for 아이스 (iced) or 핫 (hot) when you order.',
+    tags: ['coffee', 'coffee shop'],
+    crop: [139, 355, 212, 265], tile: [13, 355, 496, 267], hl: [182, 364, 128, 60] },
+  { id: 'notice-001', cat: 'notice', order: 5, ko: '흡연금지', rom: 'heubyeon geumji', meaning: 'No smoking',
+    breakdown: [['흡연', 'smoking'], ['금지', 'prohibited']],
+    context: 'On walls, doors and bus stops. Fines apply in many public areas.',
+    tip: '금지 means "prohibited". You will see it on many other signs, too.',
+    tags: ['smoking', 'cigarette'],
+    crop: [1170, 355, 212, 265], tile: [1029, 355, 495, 267], hl: [1199, 536, 154, 48] },
+  { id: 'health-002', cat: 'health', order: 6, ko: '병원', rom: 'byeongwon', meaning: 'Hospital, clinic',
+    breakdown: [['병', 'illness'], ['원', 'institution']],
+    context: 'On hospitals and many small clinics. 내과 (internal medicine) and 치과 (dentist) are often nearby.',
+    tip: 'In an emergency, look for 응급실 (emergency room).',
+    tags: ['doctor', 'medical'],
+    crop: [763, 691, 198, 247.5], tile: [525, 691, 596, 249], hl: [789, 709, 147, 70] },
+  { id: 'notice-002', cat: 'notice', order: 7, ko: '주차금지', rom: 'jucha geumji', meaning: 'No parking',
+    breakdown: [['주차', 'parking'], ['금지', 'prohibited']],
+    context: 'On walls, gates and garage doors.',
+    tip: 'Same 금지 as in 흡연금지 (no smoking).',
+    tags: ['parking', 'car'],
+    crop: [169, 691, 198, 247.5], tile: [13, 691, 495, 249], hl: [197, 857, 142, 46] },
+  { id: 'stay-001', cat: 'stay', order: 8, ko: '노래방', rom: 'noraebang', meaning: 'Karaoke room',
+    breakdown: [['노래', 'song'], ['방', 'room']],
+    context: 'Bright neon signs on nightlife streets, often up or down a flight of stairs.',
+    tip: 'You rent a private room by the hour. 코인 노래방 (coin karaoke) charges per song.',
+    tags: ['karaoke', 'singing'],
+    crop: [1190, 7, 220, 275], tile: [1029, 7, 495, 277], hl: [1196, 27, 208, 76] },
+];
+const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
+// 온보딩 연습 카드 (FR-02, 기록에 반영하지 않음). 사진이 없으므로 그림으로 표현
+const PRACTICE = { ko: '출구', rom: 'chulgu', meaning: 'Exit' };
+
+/* ───────────── 저장 (브라우저에만, 실패해도 동작) ───────────── */
+const STORE_KEY = 'signswipe-proto-v1';
+const DEFAULT_SETTINGS = { sessionLength: 20, newPerDay: 15, topics: [], romanization: true, autoplay: false, haptics: true, reminder: false, reminderTime: '09:00' };
+const freshState = () => ({ onboarded: false, settings: { ...DEFAULT_SETTINGS }, progress: {}, log: [], sessionsCompleted: 0, dayOffset: 0, lastSummary: null });
+let S = freshState();
+try { const raw = localStorage.getItem(STORE_KEY); if (raw) { S = { ...freshState(), ...JSON.parse(raw) }; S.settings = { ...DEFAULT_SETTINGS, ...S.settings }; } } catch (e) {}
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {} }
+
+// 상태 확인용 옵션 (화면 UI 없음, 기본값 꺼짐). reduce는 시스템 "동작 줄이기" 설정을 따름
+const SIM = { photoFail: false, permDenied: false, talkback: false, reduce: matchMedia('(prefers-reduced-motion: reduce)').matches, dark: false };
+
+/* ───────────── 시간 ───────────── */
+const DAY = 86400000;
+const nowMs = () => Date.now() + S.dayOffset * DAY;
+const pad2 = n => String(n).padStart(2, '0');
+const localDate = t => { const d = new Date(t); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
+const today = () => localDate(nowMs());
+// 9.2: 간격 기준은 달력상 현지 날짜, 출제 가능 시각은 04:00
+function dueAt(days, base = nowMs()) { const d = new Date(base); d.setHours(4, 0, 0, 0); d.setDate(d.getDate() + days); return d.getTime(); }
+
+/* ───────────── 9장 학습 알고리즘 ───────────── */
+const INTERVAL = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
+const EMPTY_PROGRESS = { box: 0, due: null, know: 0, again: 0, saved: false, savedAt: null, introduced: null, lastResult: null, lastAgain: null };
+const prog = id => S.progress[id] || EMPTY_PROGRESS;
+const ensure = id => (S.progress[id] ||= { ...EMPTY_PROGRESS });
+const status = id => { const b = prog(id).box; return b === 0 ? 'new' : b >= 4 ? 'mastered' : 'learning'; };
+const STATUS_LABEL = { new: 'New', learning: 'Learning', mastered: 'Mastered' };
+const needsReview = id => { const p = prog(id); return p.box >= 1 && (p.box <= 1 || p.lastResult === 'AGAIN'); };
+
+function nextState(p, result, revealed) {
+  if (result === 'AGAIN') return { box: 1, due: dueAt(1) };
+  const box = p.box === 0 ? (revealed ? 1 : 3) : Math.min(5, p.box + 1);
+  return { box, due: dueAt(INTERVAL[box]) };
+}
+const introducedToday = () => CARDS.filter(c => prog(c.id).introduced === today()).length;
+const newRemaining = () => Math.max(0, S.settings.newPerDay - introducedToday());
+const isDue = id => { const p = prog(id); return p.box >= 1 && p.due <= nowMs(); };
+const minutes = n => Math.max(1, Math.ceil(n * 12 / 60));
+
+function todayPlan() {
+  const N = S.settings.sessionLength;
+  const reviews = Math.min(N, CARDS.filter(c => isDue(c.id)).length);
+  const newAvail = CARDS.filter(c => prog(c.id).box === 0).length;
+  const fresh = Math.min(N - reviews, newRemaining(), newAvail);
+  return { reviews, fresh, total: reviews + fresh };
+}
+
+// 9.3 세션 구성
+function buildSession(type, ids = null) {
+  const N = S.settings.sessionLength;
+  const pool = ids ? CARDS.filter(c => ids.includes(c.id)) : CARDS;
+  let reviews = pool.filter(c => isDue(c.id)).sort((a, b) => prog(a.id).due - prog(b.id).due || prog(a.id).box - prog(b.id).box).slice(0, N);
+  let room = N - reviews.length;
+  if (type === 'DAILY') room = Math.min(room, newRemaining());
+  const topics = S.settings.topics;
+  const news = pool.filter(c => prog(c.id).box === 0)
+    .sort((a, b) => (topics.length ? topics.includes(b.cat) - topics.includes(a.cat) : 0) || a.order - b.order)
+    .slice(0, Math.max(0, room));
+  const advanced = [];
+  if (type !== 'DAILY' && reviews.length + news.length === 0) { // 9.3-5: 범위 안이 모두 미래 복습이면 앞당겨 출제
+    reviews = pool.filter(c => prog(c.id).box >= 1).sort((a, b) => prog(a.id).due - prog(b.id).due).slice(0, N);
+    reviews.forEach(c => advanced.push(c.id));
+  }
+  // 신규가 3장 넘게 연속되지 않도록 복습 사이에 배치
+  const queue = [], r = [...reviews], n = [...news];
+  const per = r.length ? Math.min(3, Math.max(1, Math.ceil(n.length / (r.length + 1)))) : n.length;
+  while (r.length || n.length) {
+    for (let i = 0; i < per && n.length; i++) queue.push(n.shift());
+    if (r.length) queue.push(r.shift()); else while (n.length) queue.push(n.shift());
+  }
+  if (!queue.length) return null;
+  return {
+    type, ids, queue: queue.map(c => ({ id: c.id, requeue: false })), idx: 0, N: queue.length,
+    advanced, mode: 'front', judged: [], requeued: [], history: [], know: 0, again: 0,
+    startBoxes: Object.fromEntries(CARDS.map(c => [c.id, prog(c.id).box])), startedAt: Date.now(),
+  };
+}
+
+/* ───────────── 내비게이션 (11.4) ───────────── */
+const UI = {
+  tab: 'home',
+  stacks: { home: [{ name: 'home' }], mysigns: [{ name: 'mysigns' }], browse: [{ name: 'browse' }], settings: [{ name: 'settings' }] },
+  overlay: [],   // 하단 탭이 없는 전체 화면 (온보딩, 세션, 요약, 검색, 사진 뷰어 등)
+  dialog: null, sheet: null, snack: null, banner: null, pendingSnack: null,
+  myTab: 'saved', search: '', obPage: 0, topicsDraft: [], practiceDone: false, scroll: {},
+};
+const route = () => UI.overlay.length ? UI.overlay[UI.overlay.length - 1] : UI.stacks[UI.tab][UI.stacks[UI.tab].length - 1];
+const hasNav = () => !UI.overlay.length;
+let session = null;
+const rkey = r => r.name + (r.cat || '') + (r.id || '');
+function saveScroll() { const el = document.querySelector('#app .scroll'); if (el) UI.scroll[rkey(route())] = el.scrollTop; }
+
+function go(r) { saveScroll(); if (hasNav() && !r.full) UI.stacks[UI.tab].push(r); else UI.overlay.push({ ...r, full: true }); render(); }
+function goTab(t) {
+  saveScroll();
+  if (UI.tab === t && !UI.overlay.length) { UI.stacks[t] = [UI.stacks[t][0]]; UI.scroll[rkey(UI.stacks[t][0])] = 0; }
+  UI.tab = t; UI.overlay = []; render();
+}
+function back() {
+  if (UI.dialog) { closeDialog(); return; }
+  if (UI.sheet) { UI.sheet = null; renderSheet(); return; }
+  const r = route();
+  if (r.name === 'session') { openDialog({ type: 'endSession' }); return; }
+  if (r.name === 'summary') { finishToHome(); return; }
+  if (r.name === 'onboarding') { if (UI.obPage > 0) { UI.obPage--; UI.practiceDone = false; render(); } return; }
+  if (r.name === 'topics' && r.mode === 'onboarding') { UI.overlay = [{ name: 'onboarding', full: true }]; UI.obPage = 2; UI.practiceDone = false; render(); return; }
+  if (UI.overlay.length) { UI.overlay.pop(); render(); return; }
+  const st = UI.stacks[UI.tab];
+  if (st.length > 1) { st.pop(); render(); return; }
+  if (UI.tab !== 'home') goTab('home');
+}
+
+/* ───────────── 공통 조각 ───────────── */
+const ic = (name, cls = '') => `<span class="ms ${cls}" aria-hidden="true">${name}</span>`;
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+// 한 장짜리 이미지에서 rect 영역만 보이게 하는 사진 요소 (요소 비율 = rect 비율)
+function photo(card, { rect = card.crop, hl = true, cls = '', style = '' } = {}) {
+  if (SIM.photoFail) return `<div class="photo ${cls}" style="${style}"><div class="fallback">${ic('image_not_supported')}<div class="ko">${card.ko}</div><div class="t-caption">Photo unavailable</div></div></div>`;
+  const [sx, sy, sw, sh] = rect;
+  const bg = `background-image:url(${SPRITE.src});background-size:${SPRITE.W / sw * 100}% ${SPRITE.H / sh * 100}%;background-position:${sx / (SPRITE.W - sw) * 100}% ${sy / (SPRITE.H - sh) * 100}%;`;
+  const [hx, hy, hw, hh] = card.hl;
+  const box = hl ? `<div class="hl" style="left:calc(${(hx - sx) / sw * 100}% - 4px);top:calc(${(hy - sy) / sh * 100}% - 4px);width:calc(${hw / sw * 100}% + 8px);height:calc(${hh / sh * 100}% + 8px)"></div>` : '';
+  return `<div class="photo ${cls}" role="img" aria-label="Sign: ${card.ko}" style="${bg}${style}">${box}</div>`;
+}
+const statusChip = id => { const s = status(id); return `<span class="chip status st-${s}">${STATUS_LABEL[s]}</span>`; };
+function listItem(id, trailing = '') {
+  const c = CARD[id];
+  return `<div class="item" data-act="detail" data-id="${id}" role="button" tabindex="0">
+    ${photo(c, { cls: 'thumb', hl: false })}
+    <div class="txt"><div class="t-title-s">${c.ko}</div><div class="t-body-s c-sec">${esc(c.meaning)}</div></div>${trailing}</div>`;
+}
+function navbar() {
+  const items = [['home', 'home', 'Home'], ['mysigns', 'bookmarks', 'My Signs'], ['browse', 'grid_view', 'Browse'], ['settings', 'settings', 'Settings']];
+  return `<nav class="navbar">${items.map(([t, i, l]) => `<button class="${UI.tab === t ? 'on' : ''}" data-act="tab" data-tab="${t}"><span class="ind">${ic(i, UI.tab === t ? 'fill' : '')}</span><span class="t-caption">${l}</span></button>`).join('')}</nav>`;
+}
+function streak() {
+  const days = new Set(S.log.map(l => l.date));
+  const d = new Date(nowMs());
+  if (!days.has(localDate(d))) { d.setDate(d.getDate() - 1); if (!days.has(localDate(d))) return 0; }
+  let n = 0; while (days.has(localDate(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+/* ───────────── 화면 ───────────── */
+const SCREENS = {};
+
+/* SC-01 Onboarding */
+SCREENS.onboarding = () => {
+  const p = UI.obPage;
+  const skip = `<div class="topbar" style="justify-content:flex-end;height:48px"><button class="btn text" data-act="ob-skip">Skip</button></div>`;
+  if (p < 2) {
+    const title = p === 0 ? 'Learn Korean from real street signs' : 'Swipe to sort what you know';
+    const body = p === 0 ? "The words you'll see on streets, menus and stations in Korea." : 'Swipe right if you know it. Swipe left to see it again later. Tap a card to see the meaning.';
+    return `<div class="screen">${skip}
+      <div class="ob-illu">${p === 0 ? illuFan() : illuSwipe()}</div>
+      <div class="pad center" style="margin-top:32px"><div class="t-headline">${title}</div><div class="t-body c-sec" style="margin-top:12px">${body}</div></div>
+      <div style="flex:1"></div><div class="dots" style="margin-bottom:68px">${[0, 1, 2].map(i => `<i class="${i === p ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="pad" style="padding-bottom:8px"><button class="btn primary" data-act="ob-next">Next</button></div></div>`;
+  }
+  return `<div class="screen">${skip}
+    <div class="pad"><div class="t-headline">Give it a try</div><div class="t-body c-sec" style="margin-top:8px">This sign is everywhere in Korea. Do you know it?</div></div>
+    <div class="stack" id="stack" style="margin-top:24px;flex:none;height:338px">${UI.practiceDone ? practiceMsg() : practiceCard()}</div>
+    <div class="legend" style="padding:16px 52px 0;height:56px">${UI.practiceDone ? '' : '<span class="t-caption">← Show me again</span><span class="t-caption">I know it →</span>'}</div>
+    <div style="flex:1"></div><div class="dots" style="margin-bottom:84px"><i></i><i></i><i class="on"></i></div></div>`;
+};
+function illuFan() {
+  const pick = ['health-001', 'store-001', 'stay-001'], rot = [-14, 0, 14], dx = [-86, 0, 86], dy = [10, -6, 10];
+  return pick.map((id, i) => photo(CARD[id], { cls: 'fan', hl: i === 1, style: `transform:translate(calc(-50% + ${dx[i]}px),calc(-50% + ${dy[i]}px)) rotate(${rot[i]}deg);z-index:${i === 1 ? 2 : 1}` })).join('');
+}
+function illuSwipe() {
+  return `<div style="position:absolute;left:50%;top:50%;width:150px;aspect-ratio:4/5;transform:translate(-30%,-52%) rotate(10deg)">
+      ${photo(CARD['health-001'], { style: 'position:absolute;inset:0;border-radius:12px;box-shadow:var(--e1)' })}
+      <div class="stamp know" style="opacity:1;left:10px;top:14px;padding:4px 8px">${ic('check', 's20')}<span style="font-size:18px;font-weight:800;letter-spacing:1px">KNOW</span></div></div>
+    <div style="position:absolute;left:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--again)">${ic('arrow_back', 's32')}<span class="t-caption">Again</span></div>
+    <div style="position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--know)">${ic('arrow_forward', 's32')}<span class="t-caption">Know</span></div>`;
+}
+function practiceCard() {
+  const front = `<div class="photo" style="position:absolute;inset:0;background:linear-gradient(#3B3F46,#24272C)">
+    <div style="position:absolute;left:12%;right:12%;top:30%;height:30%;border-radius:10px;background:#FFD43B;display:flex;align-items:center;justify-content:center;gap:12px;color:#1A1A1A;box-shadow:0 6px 16px rgba(0,0,0,.35)">
+      <span style="font-size:22px;font-weight:800;background:#1A1A1A;color:#FFD43B;border-radius:6px;padding:0 8px">3</span><span style="font-size:44px;font-weight:800">출구</span>${ic('arrow_upward', 's28')}</div>
+    <div class="hl" style="left:calc(37% - 4px);top:calc(37% - 4px);width:calc(37% + 8px);height:calc(16% + 8px)"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:22%;background:repeating-linear-gradient(90deg,#2E3238 0 22px,#353941 22px 44px)"></div></div>`;
+  return `<div class="card top" id="topCard" data-practice="1" style="height:330px;transform:translateX(-50%)" aria-label="Sign: 출구. Transit. Double tap to see the meaning.">
+    ${stamps()}<div class="card-inner"><div class="face front">${front}<div class="ph-chip"><span class="chip onphoto">🚇 Transit</span></div><div class="hint">Tap to see meaning</div></div>
+    <div class="face back"><div class="back-scroll"><div class="b-ko" style="margin-top:0"><div class="t-display">${PRACTICE.ko}</div><button class="iconbtn tonal s40" data-act="listen" data-practice="1" aria-label="Listen">${ic('volume_up', 's20')}</button></div>
+    <div class="t-body c-sec b-rom">${PRACTICE.rom}</div><div class="divider"></div><div class="t-title b-mean">${PRACTICE.meaning}</div>
+    <div class="b-ctx"><div class="t-overline c-ter">Where you'll see it</div><p class="t-body-s">Above subway exits, usually with a number like 3번 출구 (Exit 3).</p></div></div></div></div></div>`;
+}
+const practiceMsg = () => `<div class="practice-msg">${ic('check_circle', 's32 fill c-know')}<div class="t-title-s">That's it!</div><div class="t-body-s c-sec">Right means you know it. Left means show me again.</div></div>`;
+
+/* SC-02 Topics */
+SCREENS.topics = r => {
+  const edit = r.mode === 'edit', sel = UI.topicsDraft;
+  return `<div class="screen">
+    <div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${ic('arrow_back')}</button><div class="grow t-title-s">${edit ? 'Topics' : ''}</div>${edit ? '' : '<button class="btn text" data-act="topics-skip">Skip</button>'}</div>
+    <div class="scroll"><div class="pad"><div class="t-headline" style="margin-top:8px">What are you here for?</div>
+      <div class="t-body c-sec" style="margin-top:8px">Pick a few topics to start with. You can change this anytime.</div>
+      <div class="topics" style="margin-top:24px">${CATS.map(c => `<button class="topic ${sel.includes(c.key) ? 'on' : ''}" data-act="topic" data-cat="${c.key}" aria-pressed="${sel.includes(c.key)}"><span class="emo">${c.emoji}</span><span class="nm">${c.short}</span>${ic('check', 's20')}</button>`).join('')}</div></div></div>
+    <div class="pad" style="padding:12px 16px 8px"><button class="btn primary" data-act="topics-done">${edit ? 'Done' : sel.length ? 'Continue' : 'Start with all topics'}</button></div></div>`;
+};
+
+/* SC-03 Home */
+SCREENS.home = () => {
+  const plan = todayPlan();
+  let hero;
+  if (plan.total > 0) {
+    const sub = plan.fresh ? `${plan.reviews} to review · ${plan.fresh} new · about ${minutes(plan.total)} min` : `${plan.reviews} to review · about ${minutes(plan.total)} min`;
+    hero = `<div class="t-display">${plural(plan.total, 'card', 'cards')}</div><div class="t-body-s c-sec" style="margin-top:4px">${sub}</div><button class="btn primary" data-act="start" data-type="DAILY">Start</button>`;
+  } else if (CARDS.every(c => prog(c.id).box >= 4)) {
+    hero = `${ic('workspace_premium', 's32 c-know')}<div class="t-title" style="margin-top:8px">You've mastered every sign!</div><div class="t-body-s c-sec" style="margin-top:4px">Keep them fresh with extra practice.</div><button class="btn secondary" data-act="start" data-type="EXTRA">Extra practice</button>`;
+  } else {
+    const tomorrow = CARDS.filter(c => prog(c.id).box >= 1 && prog(c.id).due < dueAt(2)).length + Math.min(S.settings.newPerDay, CARDS.filter(c => prog(c.id).box === 0).length);
+    hero = `${ic('check_circle', 's32 fill c-know')}<div class="t-title" style="margin-top:8px">All done for today</div><div class="t-body-s c-sec" style="margin-top:4px">${tomorrow ? `Next up: ${plural(tomorrow, 'card', 'cards')} tomorrow.` : 'Come back anytime for extra practice.'}</div><button class="btn secondary" data-act="start" data-type="EXTRA">Extra practice</button>`;
+  }
+  const mastered = CARDS.filter(c => prog(c.id).box >= 4).length;
+  return `<div class="screen"><div class="scroll">
+    <div class="topbar title"><div class="t-headline">Today</div></div>
+    <div class="hero">${hero}</div>
+    <div class="stats c2 pad" style="margin-top:16px">
+      <div class="stat"><div class="v">${ic('local_fire_department', 'fill c-acc s20')}${streak()}</div><div class="t-caption c-sec">Day streak</div></div>
+      <div class="stat"><div class="v">${ic('workspace_premium', 'c-know s20')}${mastered} / ${CARDS.length}</div><div class="t-caption c-sec">Mastered</div></div></div>
+    <div class="sectitle"><div class="t-title-s">Topics</div><button class="btn text" data-act="tab" data-tab="browse">See all</button></div>
+    ${CATS.filter(c => CARDS.some(x => x.cat === c.key)).map(c => { const ids = CARDS.filter(x => x.cat === c.key), m = ids.filter(x => prog(x.id).box >= 4).length;
+      return `<button class="catrow home" data-act="category" data-cat="${c.key}"><span class="emo">${c.emoji}</span><div class="mid"><div class="t-label">${c.full}</div><div class="pbar cat"><i style="width:${m / ids.length * 100}%"></i></div></div><span class="t-caption c-sec">${m}/${ids.length}</span></button>`; }).join('')}
+    <div style="height:16px"></div></div>${navbar()}</div>`;
+};
+
+/* SC-04 Session */
+SCREENS.session = () => {
+  const s = session, item = s.queue[s.idx], nextItem = s.queue[s.idx + 1];
+  const done = s.judged.filter(j => !j.requeue).length;
+  const pos = Math.max(1, Math.min(s.N, done + (item && !item.requeue && s.mode !== 'reveal' ? 1 : 0)));
+  const extra = s.queue.filter(q => q.requeue).length;
+  const reveal = s.mode === 'reveal';
+  const savedNow = item && prog(item.id).saved;
+  const actions = reveal
+    ? `<div class="actionbar reveal"><button class="smallact" data-act="undo" aria-label="Undo"><span class="iconbtn tonal">${ic('undo')}</span><span class="lbl">Undo</span></button><button class="btn primary" data-act="next-card">Next card</button></div>`
+    : `<div class="actionbar">
+      <button class="judge again" data-act="judge" data-r="AGAIN" aria-label="Show me again"><span class="circle">${ic('close', 's28')}</span><span class="lbl">Again</span></button>
+      <button class="smallact" data-act="undo" ${s.history.length ? '' : 'disabled'} aria-label="Undo"><span class="iconbtn tonal">${ic('undo')}</span><span class="lbl">Undo</span></button>
+      <button class="smallact" data-act="listen" aria-label="Listen"><span class="iconbtn tonal">${ic('volume_up')}</span><span class="lbl">Listen</span></button>
+      <button class="smallact" data-act="save" aria-label="${savedNow ? 'Saved' : 'Save'}"><span class="iconbtn tonal" ${savedNow ? 'style="color:var(--save)"' : ''}>${ic('star', savedNow ? 'fill' : '')}</span><span class="lbl">${savedNow ? 'Saved' : 'Save'}</span></button>
+      <button class="judge know" data-act="judge" data-r="KNOW" aria-label="I know it"><span class="circle">${ic('check', 's28')}</span><span class="lbl">Know</span></button></div>`;
+  const legend = reveal ? '<div class="legend"></div>'
+    : SIM.talkback ? '<div class="legend center"><span class="t-caption">Use the buttons below to answer.</span></div>'
+    : '<div class="legend"><span class="t-caption">← Show me again</span><span class="t-caption">I know it →</span></div>';
+  return `<div class="screen">
+    <div class="s-bar"><button class="iconbtn" data-act="session-close" aria-label="End session">${ic('close')}</button>
+      <div class="counter"><span class="t-title-s">${pos} / ${s.N}</span>${extra ? `<span class="t-caption c-ter"> (+${extra})</span>` : ''}</div>
+      <button class="iconbtn" data-act="help" aria-label="How it works">${ic('help')}</button></div>
+    <div class="pbar s-prog"><i style="width:${done / s.N * 100}%"></i></div>
+    <div class="stack" id="stack">${nextItem ? cardHTML(nextItem, 'next') : ''}${item ? cardHTML(item, 'top') : ''}</div>
+    ${legend}<div class="s-gap"></div>${actions}</div>`;
+};
+const stamps = () => `<div class="stamp know">${ic('check')}<span class="t-stamp">Know</span></div><div class="stamp again">${ic('close')}<span class="t-stamp">Again</span></div><div class="stamp save">${ic('star', 'fill')}<span class="t-stamp">Save</span></div>`;
+function cardHTML(item, which) {
+  const c = CARD[item.id], top = which === 'top';
+  const flipped = top && session.mode !== 'front';
+  const saved = prog(c.id).saved;
+  const hint = S.sessionsCompleted < 3 && !SIM.talkback ? '<div class="hint">Tap to see meaning</div>' : '';
+  const style = top ? 'transform:translateX(-50%)' : 'transform:translateX(-50%) translateY(8px) scale(.95);opacity:.6';
+  const label = flipped ? `${c.ko}, ${c.rom}. ${c.meaning}. ${c.context}` : `Sign: ${c.ko}. ${CAT[c.cat].full}. Double tap to see the meaning.`;
+  return `<div class="card ${which} ${flipped ? 'flipped' : ''}" ${top ? 'id="topCard" tabindex="0"' : 'aria-hidden="true"'} data-id="${c.id}" style="${style}" aria-label="${esc(label)}">
+    ${top ? stamps() : ''}
+    <div class="card-inner">
+      <div class="face front">${photo(c)}
+        <div class="ph-chip"><span class="chip onphoto">${CAT[c.cat].emoji} ${CAT[c.cat].full}</span>${item.requeue ? `<span class="chip onphoto">${ic('replay', 's16')} Second look</span>` : ''}</div>
+        <button class="iconbtn onphoto ph-save ${saved ? 'saved' : ''}" data-act="save" aria-label="${saved ? 'Saved' : 'Save'}">${ic('star', saved ? 'fill' : '')}</button>${hint}</div>
+      <div class="face back">${top && session.mode === 'reveal' ? `<div class="marked">${ic('close', 's16')}Marked: Show me again</div>` : ''}${backContent(c, true)}</div>
+    </div></div>`;
+}
+function backContent(c, inCard) {
+  const saved = prog(c.id).saved;
+  return `<div class="${inCard ? 'back-scroll' : ''}">
+    ${inCard ? `<div class="b-top"><span class="chip category">${CAT[c.cat].emoji} ${CAT[c.cat].full}</span><button class="iconbtn" data-act="save" aria-label="${saved ? 'Saved' : 'Save'}" ${saved ? 'style="color:var(--save)"' : ''}>${ic('star', saved ? 'fill' : '')}</button></div>` : ''}
+    <div class="b-ko" ${inCard ? '' : 'style="margin-top:0"'}><div class="t-display">${c.ko}</div><button class="iconbtn tonal s40" data-act="listen" data-id="${c.id}" aria-label="Listen">${ic('volume_up', 's20')}</button></div>
+    ${S.settings.romanization ? `<div class="t-body c-sec b-rom">${c.rom}</div>` : ''}
+    <div class="divider"></div><div class="t-title b-mean">${esc(c.meaning)}</div>
+    ${c.breakdown.length ? `<div class="b-break">${c.breakdown.map(([k, g]) => `<span class="chip breakdown"><b>${k}</b><span>· ${g}</span></span>`).join('')}</div>` : ''}
+    <div class="b-ctx"><div class="t-overline c-ter">Where you'll see it</div><p class="t-body-s">${esc(c.context)}</p></div>
+    ${c.tip ? `<div class="tipbox">${ic('lightbulb', 's20')}<div class="t-body-s">${esc(c.tip)}</div></div>` : ''}</div>`;
+}
+
+/* SC-05 Summary */
+SCREENS.summary = () => {
+  const r = S.lastSummary, st = streak();
+  const streakRow = st >= 2 ? [`${st}-day streak`, 'Keep it going tomorrow.'] : ['Streak started!', 'Come back tomorrow to keep it going.'];
+  const canContinue = r.type !== 'DAILY' || todayPlan().total > 0;
+  return `<div class="screen"><div class="scroll">
+    <div class="pad" style="padding-top:48px"><div class="t-headline">Session complete</div><div class="t-body-s c-sec" style="margin-top:4px">${plural(r.count, 'card', 'cards')} · ${r.minutes} min</div></div>
+    <div class="stats c3 pad" style="margin-top:24px">
+      <div class="stat"><div class="v c-know">${r.know}</div><div class="t-caption c-sec">Knew</div></div>
+      <div class="stat"><div class="v c-again">${r.again}</div><div class="t-caption c-sec">To review</div></div>
+      <div class="stat"><div class="v c-acc">+${r.mastered}</div><div class="t-caption c-sec">Mastered</div></div></div>
+    <div class="srow two" style="margin-top:8px">${ic('local_fire_department', 'fill c-acc')}<div class="mid"><div class="t-title-s">${streakRow[0]}</div><div class="t-body-s c-sec">${streakRow[1]}</div></div></div>
+    ${r.againIds.length ? `<div class="sectitle" style="padding-top:16px"><div class="t-title-s">Review these</div></div>${r.againIds.map(id => listItem(id)).join('')}`
+      : `<div class="empty" style="margin-top:24px">${ic('check_circle', 's48 fill c-know')}<div class="t-title-s">Perfect session!</div><div class="t-body-s">You knew every sign in this round.</div></div>`}
+    <div style="height:16px"></div></div>
+    <div class="bottombar btnrow"><button class="btn secondary" data-act="summary-done">Done</button><button class="btn primary" data-act="keep-going">${canContinue ? 'Keep going' : 'Extra practice'}</button></div></div>`;
+};
+
+/* SC-06 My Signs */
+const savedCards = () => CARDS.filter(c => prog(c.id).saved).sort((a, b) => prog(b.id).savedAt - prog(a.id).savedAt);
+const reviewCards = () => CARDS.filter(c => needsReview(c.id)).sort((a, b) => prog(a.id).box - prog(b.id).box || (prog(b.id).lastAgain || 0) - (prog(a.id).lastAgain || 0));
+SCREENS.mysigns = () => {
+  const saved = savedCards(), review = reviewCards();
+  const isSaved = UI.myTab === 'saved', list = isSaved ? saved : review;
+  const rows = list.map(c => listItem(c.id, isSaved
+    ? `<button class="iconbtn" data-act="unsave-list" data-id="${c.id}" aria-label="Remove from My Signs" style="color:var(--save)">${ic('star', 'fill')}</button>`
+    : `<span class="t-caption c-again">Missed ${prog(c.id).again}×</span>`)).join('');
+  const empty = isSaved
+    ? `<div class="empty">${ic('star', 's48')}<div class="t-title-s">No saved signs yet</div><div class="t-body-s">Swipe up on a card, or tap the star, to keep it here.</div></div>`
+    : `<div class="empty">${ic('check_circle', 's48')}<div class="t-title-s">Nothing to review</div><div class="t-body-s">Signs you swipe left will show up here.</div></div>`;
+  return `<div class="screen">
+    <div class="topbar title"><div class="t-headline">My Signs</div></div>
+    <div class="pad"><button class="search" data-act="search">${ic('search', 's20')}Search signs</button></div>
+    <div class="tabs" style="margin-top:8px"><button class="${isSaved ? 'on' : ''}" data-act="mytab" data-t="saved" style="--w:84px">Saved ${saved.length}</button><button class="${!isSaved ? 'on' : ''}" data-act="mytab" data-t="review" style="--w:124px">Need review ${review.length}</button></div>
+    <div class="scroll" style="padding-top:8px">${list.length ? rows + '<div style="height:84px"></div>' : empty}</div>
+    ${list.length ? `<button class="btn primary floatbtn" data-act="practice-these">Practice these (${list.length})</button>` : ''}
+    ${navbar()}</div>`;
+};
+
+/* SC-07 Browse / SC-07b Category */
+SCREENS.browse = () => `<div class="screen">
+  <div class="topbar title"><div class="t-headline">Browse</div></div>
+  <div class="pad"><button class="search" data-act="search">${ic('search', 's20')}Search signs</button></div>
+  <div class="scroll" style="padding-top:16px">${CATS.map(c => { const ids = CARDS.filter(x => x.cat === c.key), m = ids.filter(x => prog(x.id).box >= 4).length;
+    return `<button class="catrow browse" data-act="category" data-cat="${c.key}" ${ids.length ? '' : 'disabled'}><span class="emo">${c.emoji}</span><div class="mid"><div class="t-title-s">${c.full}</div><div class="t-body-s c-sec">${ids.length ? `${plural(ids.length, 'sign', 'signs')} · ${m} mastered` : 'Coming soon'}</div></div>${ids.length ? ic('chevron_right', 'c-ter') : ''}</button>`; }).join('')}
+    <div class="t-caption c-ter center" style="margin:24px 0">${CARDS.length} signs in total</div></div>${navbar()}</div>`;
+
+SCREENS.category = r => {
+  const c = CAT[r.cat], ids = CARDS.filter(x => x.cat === r.cat).sort((a, b) => a.order - b.order);
+  const m = ids.filter(x => prog(x.id).box >= 4).length;
+  return `<div class="screen">
+    <div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${ic('arrow_back')}</button><div class="grow t-title-s">${c.emoji} ${c.full}</div></div>
+    <div class="scroll"><div class="pad"><div class="t-body-s c-sec">${plural(ids.length, 'sign', 'signs')} · ${m} mastered</div><div class="pbar cat" style="margin-top:8px"><i style="width:${m / ids.length * 100}%"></i></div></div>
+    <div class="gridtiles" style="margin-top:24px">${ids.map(x => `<button class="tile" data-act="detail" data-id="${x.id}"><div style="position:relative">${photo(x, { hl: false })}${prog(x.id).box >= 4 ? `<span class="badge">${ic('check', 's16')}</span>` : ''}</div><div class="t-title-s ko">${x.ko}</div><div class="t-caption c-sec mn">${esc(x.meaning)}</div></button>`).join('')}</div>
+    <div style="height:84px"></div></div>
+    <button class="btn primary floatbtn" data-act="start" data-type="CATEGORY" data-cat="${r.cat}">Study this category</button>${navbar()}</div>`;
+};
+
+/* SC-08 Card Detail / SC-08b Photo Viewer */
+SCREENS.detail = r => {
+  const c = CARD[r.id], p = prog(c.id), st = status(c.id);
+  let next = 'Not studied yet';
+  if (st !== 'new') { const d = Math.ceil((p.due - nowMs()) / DAY); next = d <= 0 ? 'Due today' : `Next review in ${plural(d, 'day', 'days')}`; }
+  return `<div class="screen">
+    <div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${ic('arrow_back')}</button><div class="grow"></div>
+      <button class="iconbtn" data-act="save" data-id="${c.id}" aria-label="${p.saved ? 'Saved' : 'Save'}" ${p.saved ? 'style="color:var(--save)"' : ''}>${ic('star', p.saved ? 'fill' : '')}</button></div>
+    <div class="scroll"><div data-act="viewer" data-id="${c.id}">${photo(c, { cls: 'detail-photo' })}</div>
+      <div class="pad" style="margin-top:24px">${backContent(c, false)}
+        <div class="t-overline c-ter" style="margin-top:24px">Your progress</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">${statusChip(c.id)}<span class="t-body-s c-sec">${next}</span></div>
+        <div class="t-caption c-ter" style="margin:24px 0 32px">Photo: SignSwipe team</div></div></div>
+    ${hasNav() ? navbar() : ''}</div>`;
+};
+let viewerZoom = { s: 1, x: 0, y: 0, hl: true };
+SCREENS.viewer = r => {
+  const c = CARD[r.id];
+  return `<div class="screen" style="background:#000">
+    <div class="viewer" id="viewer">${photo(c, { rect: c.tile, cls: viewerZoom.hl ? '' : 'nohl', style: `aspect-ratio:${c.tile[2]}/${c.tile[3]};transform:translate(${viewerZoom.x}px,${viewerZoom.y}px) scale(${viewerZoom.s})` })}
+      <div class="vbar"><button class="iconbtn" data-act="back" aria-label="Close">${ic('close')}</button><button class="btn text" data-act="toggle-hl">${viewerZoom.hl ? 'Hide highlight' : 'Show highlight'}</button></div>
+      <div class="vhint">Double-tap to zoom · pinch or scroll to zoom · drag to move</div></div></div>`;
+};
+
+/* SC-09 Settings / SC-09b Image credits / Licenses */
+const fmtTime = t => { const [h, m] = t.split(':').map(Number); return `${(h % 12) || 12}:${pad2(m)} ${h < 12 ? 'AM' : 'PM'}`; };
+SCREENS.settings = () => {
+  const s = S.settings, sw = on => `<span class="switch ${on ? 'on' : ''}"></span>`;
+  const toggleRow = (k, title, sub) => `<button class="srow two" data-act="toggle" data-k="${k}" role="switch" aria-checked="${s[k]}"><div class="mid"><div class="t-body">${title}</div><div class="val">${sub}</div></div>${sw(s[k])}</button>`;
+  const navRow = (act, title, val, extra = '') => `<button class="srow ${val ? 'two' : ''}" data-act="${act}" ${extra}><div class="mid"><div class="t-body">${title}</div>${val ? `<div class="val">${val}</div>` : ''}</div>${ic('chevron_right', 'c-ter')}</button>`;
+  return `<div class="screen"><div class="topbar title"><div class="t-headline">Settings</div></div><div class="scroll">
+    <div class="sechead" style="padding-top:8px">Study</div>
+    ${navRow('dlg', 'Session length', `${s.sessionLength} cards`, 'data-d="sessionLength"')}
+    ${navRow('dlg', 'New cards per day', String(s.newPerDay), 'data-d="newPerDay"')}
+    ${navRow('edit-topics', 'Topics', s.topics.length ? `${s.topics.length} selected` : 'All topics')}
+    ${navRow('help', 'How it works', '')}
+    <div class="sechead">Display &amp; sound</div>
+    ${toggleRow('romanization', 'Show romanization', 'Show how to say each sign in Latin letters')}
+    ${toggleRow('autoplay', 'Auto-play audio', 'Play the sound when you flip a card')}
+    ${toggleRow('haptics', 'Haptics', 'Vibrate when a swipe counts')}
+    <div class="sechead">Reminder</div>
+    <button class="srow two" data-act="toggle-reminder" role="switch" aria-checked="${s.reminder}"><div class="mid"><div class="t-body">Daily reminder</div><div class="val">Get a nudge when cards are waiting</div></div>${sw(s.reminder)}</button>
+    <button class="srow" data-act="dlg" data-d="time" ${s.reminder ? '' : 'disabled'}><div class="mid t-body">Reminder time</div><span class="val">${fmtTime(s.reminderTime)}</span></button>
+    <div class="sechead">Data</div>
+    <button class="srow" data-act="dlg" data-d="reset1"><div class="mid t-body c-danger">Reset progress</div></button>
+    <div class="sechead">About</div>
+    ${navRow('credits', 'Image credits', '')}
+    ${navRow('licenses', 'Open-source licenses', '')}
+    <div class="srow"><div class="mid t-body">Version</div><span class="val">1.0.0 (1)</span></div>
+    <div style="height:16px"></div></div>${navbar()}</div>`;
+};
+SCREENS.credits = () => `<div class="screen">
+  <div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${ic('arrow_back')}</button><div class="grow t-title-s">Image credits</div></div>
+  <div class="scroll"><div class="pad t-body-s c-sec">Some photos are shared under Creative Commons licenses. Tap an item to see the original.</div>
+  <div class="sechead">Photos by SignSwipe team (${CARDS.length})</div>
+  <div class="pad t-body-s c-sec" style="margin-bottom:8px">All photos in this version were taken by the SignSwipe team.</div>
+  ${CARDS.map(c => listItem(c.id, '<span class="t-caption c-ter">Own</span>')).join('')}<div style="height:16px"></div></div>${navbar()}</div>`;
+SCREENS.licenses = () => `<div class="screen">
+  <div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${ic('arrow_back')}</button><div class="grow t-title-s">Open-source licenses</div></div>
+  <div class="scroll">${[['Pretendard', 'SIL Open Font License 1.1'], ['Material Symbols', 'Apache License 2.0'], ['Jetpack Compose', 'Apache License 2.0'], ['Room', 'Apache License 2.0'], ['Coil', 'Apache License 2.0'], ['AboutLibraries', 'Apache License 2.0']]
+    .map(([n, l]) => `<div class="srow two"><div class="mid"><div class="t-body">${n}</div><div class="val">${l}</div></div></div>`).join('')}
+    <div class="pad t-caption c-ter" style="margin-top:16px">In the app, AboutLibraries generates this screen. It is not part of the design scope.</div></div>${navbar()}</div>`;
+
+/* SC-10 Search (FR-41) */
+const norm = s => String(s).toLowerCase().replace(/[\s\-'’.,]/g, '');
+function searchCards(q) {
+  const n = norm(q); if (!n) return [];
+  const score = c => {
+    if (norm(c.ko) === n) return 0;
+    if ([c.ko, c.rom, c.meaning].some(x => norm(x).startsWith(n))) return 1;
+    return [c.ko, c.rom, c.meaning, ...c.tags, ...c.breakdown.flat()].some(x => norm(x).includes(n)) ? 2 : 9;
+  };
+  return CARDS.map(c => [c, score(c)]).filter(([, s]) => s < 9).sort((a, b) => a[1] - b[1] || a[0].order - b[0].order).map(([c]) => c);
+}
+SCREENS.search = () => `<div class="screen">
+  <div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${ic('arrow_back')}</button>
+    <div class="search grow" id="searchBox" style="padding:0 4px 0 16px">${ic('search', 's20')}<input id="q" type="search" autocomplete="off" placeholder="Search in English, Korean or romanization" value="${esc(UI.search)}" aria-label="Search signs">
+    <button class="iconbtn" style="width:40px;height:40px;${UI.search ? '' : 'visibility:hidden'}" data-act="clear-search" aria-label="Clear">${ic('close', 's20')}</button></div><div style="width:12px"></div></div>
+  <div class="scroll" id="results">${searchResults()}</div></div>`;
+function searchResults() {
+  const q = UI.search.trim();
+  if (!q) return `<div class="empty">${ic('search', 's48')}<div class="t-title-s">Find a sign</div><div class="t-body-s">Type a word you saw or want to say.</div>
+    <div style="display:flex;gap:8px;margin-top:24px;flex-wrap:wrap;justify-content:center">${['pharmacy', '환승', 'noraebang'].map(x => `<button class="chip category" data-act="example" data-q="${x}">${x}</button>`).join('')}</div></div>`;
+  const res = searchCards(q);
+  if (!res.length) return `<div class="empty">${ic('search_off', 's48')}<div class="t-title-s">No signs match "${esc(q)}"</div><div class="t-body-s">Try an English word like "pharmacy" or "cafe".</div></div>`;
+  return `<div class="t-caption c-ter pad" style="padding-top:4px;padding-bottom:4px">${plural(res.length, 'result', 'results')}</div>${res.map(c => listItem(c.id, statusChip(c.id))).join('')}`;
+}
+
+/* ───────────── 렌더 ───────────── */
+const $app = document.getElementById('app'), $vp = document.getElementById('viewport');
+function render() {
+  const r = route();
+  $vp.classList.toggle('compact', $vp.clientHeight < 652);
+  $app.innerHTML = SCREENS[r.name](r);
+  const sc = $app.querySelector('.scroll'); if (sc) sc.scrollTop = UI.scroll[rkey(r)] || 0;
+  const dark = r.name === 'viewer';
+  document.getElementById('statusbar').classList.toggle('dark', dark);
+  document.getElementById('gesturebar').classList.toggle('dark', dark);
+  if (r.name === 'session' || (r.name === 'onboarding' && UI.obPage === 2 && !UI.practiceDone)) bindCard();
+  if (r.name === 'viewer') bindViewer();
+  if (r.name === 'search') { const q = document.getElementById('q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  renderSnack();
+}
+
+/* 확인 배너 · 스낵바 (같은 자리, 배너 우선) */
+let snackTimer = null;
+const snackPos = () => route().name === 'session' ? 'bottom:128px' : hasNav() ? 'bottom:92px' : 'bottom:16px';
+function renderSnack() {
+  const L = document.getElementById('snackLayer'), b = UI.banner, s = UI.snack;
+  if (b && route().name === 'session') {
+    const c = CARD[b.id];
+    L.innerHTML = `<div class="snack" style="${snackPos()}" role="status"><div class="msg"><b>${c.ko}</b> <span>· ${esc(c.meaning)}</span></div><button class="act" data-act="didnt-know">I didn't know</button></div>`;
+  } else if (s) {
+    L.innerHTML = `<div class="snack" style="${snackPos()}" role="status"><div class="msg">${esc(s.msg)}</div>${s.action ? `<button class="act" data-act="snack-action">${s.action}</button>` : ''}</div>`;
+  } else L.innerHTML = '';
+}
+function showBanner(id) { clearTimeout(snackTimer); UI.snack = null; UI.banner = { id }; renderSnack(); snackTimer = setTimeout(hideBanner, SIM.talkback ? 5000 : 1500); }
+function hideBanner() {
+  if (!UI.banner) return;
+  UI.banner = null; clearTimeout(snackTimer);
+  if (UI.pendingSnack) { const p = UI.pendingSnack; UI.pendingSnack = null; snack(p.msg, p.action, p.onAction); } else renderSnack();
+}
+function snack(msg, action = null, onAction = null) {
+  if (UI.banner) { UI.pendingSnack = { msg, action, onAction }; return; }
+  clearTimeout(snackTimer); UI.snack = { msg, action, onAction }; renderSnack();
+  snackTimer = setTimeout(() => { UI.snack = null; renderSnack(); }, action ? 4000 : 2000);
+}
+
+/* 대화상자 (11.6) */
+function openDialog(d) { UI.dialog = d; renderDialog(); }
+function closeDialog() { UI.dialog = null; renderDialog(); }
+function renderDialog() {
+  const L = document.getElementById('dialogLayer'), d = UI.dialog, st = S.settings;
+  if (!d) { L.innerHTML = ''; return; }
+  const radio = list => list.map(([v, l]) => `<button class="radio ${v === d.v ? 'on' : ''}" data-act="radio" data-v="${v}" role="radio" aria-checked="${v === d.v}">${ic(v === d.v ? 'radio_button_checked' : 'radio_button_unchecked')}${l}</button>`).join('');
+  const acts = (...b) => `<div class="acts">${b.join('')}</div>`;
+  const cancel = label => `<button class="btn text" data-act="close-dialog">${label}</button>`;
+  let h = '';
+  switch (d.type) {
+    case 'endSession': h = `<div class="t-title">End this session?</div><div class="t-body-s c-sec">Your progress so far is saved.</div>${acts(cancel('Keep studying'), '<button class="btn text" data-act="end-session">End session</button>')}`; break;
+    case 'sessionLength': d.v ??= st.sessionLength; h = `<div class="t-title">Session length</div><div style="margin-top:12px">${radio([[10, '10 cards · about 2 min'], [20, '20 cards · about 4 min'], [30, '30 cards · about 6 min']])}</div>${acts(cancel('Cancel'), '<button class="btn text" data-act="ok-setting" data-k="sessionLength">OK</button>')}`; break;
+    case 'newPerDay': d.v ??= st.newPerDay; h = `<div class="t-title">New cards per day</div><div style="margin-top:12px">${radio([5, 10, 15, 20, 25, 30].map(n => [n, n === 15 ? '15 (recommended)' : String(n)]))}</div>${acts(cancel('Cancel'), '<button class="btn text" data-act="ok-setting" data-k="newPerDay">OK</button>')}`; break;
+    case 'time': h = `<div class="t-title">Reminder time</div><input class="timeinput" id="timeIn" type="time" value="${st.reminderTime}">${acts(cancel('Cancel'), '<button class="btn text" data-act="ok-time">OK</button>')}`; break;
+    case 'reset1': d.alsoSaved ??= true; h = `<div class="t-title">Reset all progress?</div><div class="t-body-s c-sec">This deletes your study history, streak and review schedule.</div><div class="checkrow" data-act="toggle-also" role="checkbox" aria-checked="${d.alsoSaved}">${ic(d.alsoSaved ? 'check_box' : 'check_box_outline_blank', d.alsoSaved ? 'fill' : '')}Also remove saved signs</div>${acts(cancel('Cancel'), '<button class="btn text" data-act="reset2">Continue</button>')}`; break;
+    case 'reset2': h = `<div class="t-title">This can't be undone</div><div class="t-body-s c-sec">All your progress will be deleted now.</div>${acts(cancel('Cancel'), '<button class="btn text dangerText" data-act="do-reset">Reset</button>')}`; break;
+    case 'perm': h = `<div class="t-title">Notifications are off</div><div class="t-body-s c-sec">To get daily reminders, allow notifications for SignSwipe in your phone's settings.</div>${acts(cancel('Not now'), '<button class="btn text" data-act="open-os-settings">Open settings</button>')}`; break;
+  }
+  L.innerHTML = `<div class="scrim" data-act="scrim"><div class="dialog" role="dialog" aria-modal="true">${h}</div></div>`;
+}
+
+/* SC-04b 도움말 시트 */
+function renderSheet() {
+  const L = document.getElementById('sheetLayer');
+  if (!UI.sheet) { L.innerHTML = ''; return; }
+  const rows = [['arrow_forward', 'Swipe right', 'I know this sign.'], ['arrow_back', 'Swipe left', 'Show me again later.'], ['arrow_upward', 'Swipe up', 'Save it to My Signs.'], ['touch_app', 'Tap the card', 'See the meaning and hear it.'], ['undo', 'Undo', 'Bring back the last card.']];
+  L.innerHTML = `<div class="sheetscrim" data-act="close-sheet"><div class="sheet" role="dialog" aria-label="How it works"><div class="handle"></div><div class="t-title">How it works</div>
+    ${rows.map(([i, t, d]) => `<div class="helprow"><span class="ico">${ic(i)}</span><div><div class="t-title-s">${t}</div><div class="t-body-s c-sec">${d}</div></div></div>`).join('')}
+    <button class="btn primary" style="margin-top:24px" data-act="close-sheet-btn">Got it</button></div></div>`;
+ 
+}
+
+/* ───────────── 세션 동작 (8.2, 9장) ───────────── */
+let busy = false;
+const curItem = () => session && session.queue[session.idx];
+function startSession(type, opts = {}) {
+  const ids = opts.ids || (opts.cat ? CARDS.filter(c => c.cat === opts.cat).map(c => c.id) : null);
+  const s = buildSession(type, ids);
+  if (!s) { snack('No cards to study right now'); return; }
+  session = s; UI.banner = null; UI.snack = null; busy = false;
+  saveScroll(); UI.overlay = UI.overlay.filter(r => r.name !== 'summary' && r.name !== 'session'); UI.overlay.push({ name: 'session', full: true });
+  render();
+}
+// 판정 1건 적용. 직전 상태는 되돌리기용으로 보관 (FR-17)
+function applyJudge(item, result, revealed) {
+  const id = item.id, p = ensure(id);
+  session.history.push({ progress: JSON.parse(JSON.stringify(S.progress)), logLen: S.log.length, queue: session.queue.map(q => ({ ...q })), idx: session.idx, judgedLen: session.judged.length, know: session.know, again: session.again, mode: session.mode, requeued: [...session.requeued] });
+  if (!item.requeue) { // 재출제 판정은 진도를 바꾸지 않음 (9.2)
+    const prevBox = p.box;
+    if (!(session.advanced.includes(id) && result === 'KNOW')) Object.assign(p, nextState(p, result, revealed));
+    if (prevBox === 0 && !p.introduced) p.introduced = today();
+  }
+  p.lastResult = result;
+  if (result === 'KNOW') { p.know++; session.know++; } else { p.again++; session.again++; p.lastAgain = nowMs(); }
+  S.log.push({ id, result, revealed, requeue: item.requeue, t: nowMs(), date: today() });
+  session.judged.push({ id, result, requeue: item.requeue });
+  if (result === 'AGAIN' && !item.requeue && !session.requeued.includes(id)) { // 9.4: 4장 뒤 재출제, 최대 1회
+    session.requeued.push(id);
+    session.queue.splice(Math.min(session.idx + 5, session.queue.length), 0, { id, requeue: true });
+  }
+  save();
+}
+function judge(result, viaGesture = false) {
+  if (busy) return;
+  if (route().name === 'onboarding') { practiceJudge(result); return; }
+  const item = curItem(); if (!item || session.mode === 'reveal') return;
+  hideBanner();
+  if (result === 'AGAIN' && session.mode === 'front') { // FR-12: 앞면에서 모른다고 하면 정답부터 보여 줌
+    applyJudge(item, 'AGAIN', false); session.mode = 'reveal'; revealAnim(); return;
+  }
+  applyJudge(item, result, session.mode !== 'front');
+  flyOut(result === 'KNOW' ? 1 : -1, () => {
+    session.idx++; session.mode = 'front';
+    if (result === 'KNOW') showBanner(item.id);
+    afterAdvance();
+  });
+}
+function nextCard() { if (busy) return; flyOut(-1, () => { session.idx++; session.mode = 'front'; afterAdvance(); }); }
+function afterAdvance() {
+  render();
+  if (session.idx >= session.queue.length) { busy = true; setTimeout(() => { busy = false; finishSession(); }, 300); }
+}
+function finishSession() {
+  const s = session;
+  const ids = [...new Set(s.judged.map(j => j.id))];
+  S.lastSummary = {
+    type: s.type, ids: s.ids, count: s.judged.length, know: s.know, again: s.again,
+    mastered: ids.filter(id => (s.startBoxes[id] ?? 0) < 4 && prog(id).box >= 4).length,
+    againIds: [...new Set(s.judged.filter(j => j.result === 'AGAIN').map(j => j.id))],
+    minutes: Math.max(1, Math.round((Date.now() - s.startedAt) / 60000)),
+  };
+  S.sessionsCompleted++; save();
+  session = null; UI.banner = null;
+  UI.overlay = UI.overlay.filter(r => r.name !== 'session'); UI.overlay.push({ name: 'summary', full: true });
+  render();
+}
+function finishToHome() { session = null; UI.overlay = []; UI.tab = 'home'; UI.stacks.home = [{ name: 'home' }]; render(); }
+function restore(h) {
+  S.progress = h.progress; S.log.length = h.logLen;
+  Object.assign(session, { queue: h.queue, idx: h.idx, know: h.know, again: h.again, requeued: h.requeued, mode: h.mode });
+  session.judged.length = h.judgedLen;
+}
+function undo() {
+  if (busy || !session || !session.history.length) return;
+  hideBanner();
+  const last = session.judged[session.judged.length - 1];
+  const fromReveal = session.mode === 'reveal';
+  restore(session.history.pop()); session.mode = 'front';
+  save(); render();
+  const el = document.getElementById('topCard');
+  if (el && !SIM.reduce && !fromReveal) { // 나간 방향에서 다시 날아 들어옴
+    const dir = last && last.result === 'KNOW' ? 1 : -1;
+    el.style.transition = 'none'; el.style.transform = `translateX(calc(-50% + ${dir * 420}px)) rotate(${dir * 12}deg)`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = 'transform .25s cubic-bezier(.2,.7,.2,1)'; el.style.transform = 'translateX(-50%)'; }));
+  }
+}
+function didntKnow() { // 확인 배너: 직전 KNOW를 AGAIN으로 바꿈 (FR-11, 9.2)
+  if (!UI.banner || !session) return;
+  const id = UI.banner.id, curIdx = session.idx, curMode = session.mode;
+  const h = session.history.pop();
+  restore(h);
+  applyJudge(session.queue[session.idx], 'AGAIN', true);
+  session.idx = curIdx; session.mode = curMode;
+  const qi = session.queue.findIndex((q, i) => i > h.idx && q.id === id && q.requeue);
+  if (qi > -1) { const [q] = session.queue.splice(qi, 1); session.queue.splice(Math.min(session.idx + 4, session.queue.length), 0, q); }
+  UI.banner = null; clearTimeout(snackTimer); save(); render();
+  snack('Moved to review');
+}
+function toggleSave(id) {
+  const p = ensure(id); p.saved = !p.saved; if (p.saved) p.savedAt = Date.now(); save();
+  snack(p.saved ? 'Saved to My Signs' : 'Removed from My Signs');
+}
+function listen(id, practice) {
+  const c = practice ? PRACTICE : id ? CARD[id] : route().name === 'onboarding' ? PRACTICE : curItem() && CARD[curItem().id];
+  if (!c) return;
+  try { // 프로토타입은 브라우저 TTS로 대신함. 실제 앱은 녹음 파일 재생 (15.4)
+    if (!('speechSynthesis' in window)) throw 0;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(c.ko); u.lang = 'ko-KR'; u.rate = .85;
+    const v = speechSynthesis.getVoices().find(v => (v.lang || '').toLowerCase().startsWith('ko')); if (v) u.voice = v;
+    u.onerror = ev => { if (ev.error !== 'interrupted' && ev.error !== 'canceled') snack("Couldn't play the sound"); };
+    speechSynthesis.speak(u);
+  } catch (e) { snack("Couldn't play the sound"); }
+}
+function flip() {
+  const el = document.getElementById('topCard'); if (!el || busy) return;
+  if (route().name === 'onboarding') { el.classList.toggle('flipped'); return; }
+  if (session.mode === 'reveal') { nextCard(); return; }
+  session.mode = session.mode === 'front' ? 'back' : 'front';
+  el.classList.toggle('flipped', session.mode === 'back');
+ 
+  if (session.mode === 'back' && S.settings.autoplay) listen();
+}
+
+/* ───────────── 제스처 (10장) ───────────── */
+function bindCard() {
+  const el = document.getElementById('topCard'); if (!el) return;
+  const nextEl = document.querySelector('.card.next');
+  const stampEls = ['know', 'again', 'save'].map(k => el.querySelector('.stamp.' + k));
+  const setStamp = (...o) => stampEls.forEach((s, i) => { s.style.transition = 'none'; s.style.opacity = o[i]; });
+  let st = null, buzzed = false;
+  el.addEventListener('pointerdown', e => {
+    if (busy || e.button > 0 || e.target.closest('[data-act]')) return;
+    st = { x: e.clientX, y: e.clientY, t: performance.now(), pts: [[e.clientX, e.clientY, performance.now()]], moved: false, id: e.pointerId };
+    buzzed = false;
+  });
+  el.addEventListener('pointermove', e => {
+    if (!st || e.pointerId !== st.id) return;
+    const dx = e.clientX - st.x, dy = e.clientY - st.y;
+    if (!st.moved) {
+      if (Math.hypot(dx, dy) < 8 || SIM.talkback || (session && session.mode === 'reveal')) return; // TalkBack·정답 확인 상태에서는 스와이프 없음
+      st.moved = true; try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    st.pts.push([e.clientX, e.clientY, performance.now()]); if (st.pts.length > 6) st.pts.shift();
+    const w = el.offsetWidth, h = el.offsetHeight, thr = .3 * w;
+    el.style.transition = 'none';
+    el.style.transform = `translateX(calc(-50% + ${dx}px)) translateY(${dy}px) rotate(${Math.max(-12, Math.min(12, dx / w * 24))}deg)`;
+    const up = dy < 0 && -dy > Math.abs(dx) * 1.5;
+    setStamp(dx > 0 && !up ? Math.min(1, dx / thr) : 0, dx < 0 && !up ? Math.min(1, -dx / thr) : 0, up ? Math.min(1, -dy / (.2 * h)) : 0);
+    const k = Math.min(1, Math.max(Math.abs(dx) / thr, up ? -dy / (.2 * h) : 0));
+    if (nextEl) { nextEl.style.transition = 'none'; nextEl.style.transform = `translateX(-50%) translateY(${8 - 8 * k}px) scale(${.95 + .05 * k})`; nextEl.style.opacity = .6 + .4 * k; }
+    const over = Math.abs(dx) >= thr || (up && -dy >= .2 * h);
+    if (over && !buzzed && S.settings.haptics && navigator.vibrate) navigator.vibrate(10);
+    buzzed = over;
+  });
+  const end = e => {
+    if (!st || e.pointerId !== st.id) return;
+    const s0 = st; st = null;
+    const dx = e.clientX - s0.x, dy = e.clientY - s0.y;
+    if (!s0.moved) { if (e.type === 'pointerup' && performance.now() - s0.t < 300 && Math.hypot(dx, dy) < 8) flip(); return; }
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const a = s0.pts[0], b = s0.pts[s0.pts.length - 1], vdt = Math.max(1, b[2] - a[2]);
+    const vx = (b[0] - a[0]) / vdt * 1000, vy = (b[1] - a[1]) / vdt * 1000; // px/s, 프레임 안에서 1px = 1dp
+    const up = (-dy >= .2 * h && -dy > Math.abs(dx) * 1.5) || (vy < -1000 && -vy > Math.abs(vx) * 1.5);
+    if (up) { // FR-18: 저장 토글, 카드는 제자리로
+      springBack(el, nextEl);
+      if (!el.dataset.practice) { toggleSave(el.dataset.id); setTimeout(() => { if (route().name === 'session' && !busy) render(); }, 300); }
+      return;
+    }
+    if (Math.abs(dx) >= .3 * w || (Math.abs(vx) >= 1000 && Math.sign(vx) === Math.sign(dx))) { judge(dx > 0 ? 'KNOW' : 'AGAIN', true); return; }
+    springBack(el, nextEl);
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+}
+function springBack(el, nextEl) {
+  el.style.transition = SIM.reduce ? 'transform .15s' : 'transform .45s cubic-bezier(.3,1.4,.5,1)';
+  el.style.transform = 'translateX(-50%)';
+  el.querySelectorAll('.stamp').forEach(s => { s.style.transition = 'opacity .2s'; s.style.opacity = 0; });
+  if (nextEl) { nextEl.style.transition = 'all .3s'; nextEl.style.transform = 'translateX(-50%) translateY(8px) scale(.95)'; nextEl.style.opacity = .6; }
+}
+function flyOut(dir, done) {
+  const el = document.getElementById('topCard'), nextEl = document.querySelector('.card.next');
+  if (!el) { done(); return; }
+  busy = true;
+  if (SIM.reduce) { el.style.transition = 'opacity .15s'; el.style.opacity = 0; }
+  else {
+    const cur = el.style.transform || '';
+    const ty = (/translateY\((-?[\d.]+)px\)/.exec(cur) || [0, 0])[1];
+    if (!/calc/.test(cur)) { const s = el.querySelector(dir > 0 ? '.stamp.know' : '.stamp.again'); s.style.transition = 'opacity .1s'; s.style.opacity = 1; } // 버튼으로 판정할 때도 스탬프 표시
+    el.style.transition = 'transform .26s cubic-bezier(.4,0,.6,1)';
+    el.style.transform = `translateX(calc(-50% + ${dir * 460}px)) translateY(${ty}px) rotate(${dir * 18}deg)`;
+  }
+  if (nextEl) { nextEl.style.transition = 'all .26s'; nextEl.style.transform = 'translateX(-50%)'; nextEl.style.opacity = 1; }
+  setTimeout(() => { busy = false; done(); }, SIM.reduce ? 150 : 260);
+}
+function revealAnim() { // S-4: 왼쪽으로 24dp 밀렸다가 돌아오며 뒤집힘
+  const el = document.getElementById('topCard'); busy = true;
+  el.style.transition = 'transform .15s ease-out';
+  el.style.transform = 'translateX(calc(-50% - 24px)) rotate(-3deg)';
+  el.querySelectorAll('.stamp').forEach(s => { s.style.transition = 'opacity .2s'; s.style.opacity = 0; });
+  setTimeout(() => {
+    busy = false; render();
+    const e2 = document.getElementById('topCard'); if (!e2 || SIM.reduce) return;
+    e2.classList.remove('flipped'); e2.style.transition = 'none'; e2.style.transform = 'translateX(calc(-50% - 24px))';
+    requestAnimationFrame(() => requestAnimationFrame(() => { e2.style.transition = 'transform .25s'; e2.style.transform = 'translateX(-50%)'; e2.classList.add('flipped'); }));
+  }, 150);
+}
+function practiceJudge(result) {
+  if (busy || !document.getElementById('topCard')) return;
+  flyOut(result === 'KNOW' ? 1 : -1, () => {
+    UI.practiceDone = true; render();
+    setTimeout(() => { if (route().name === 'onboarding' && UI.practiceDone) toTopics(); }, 1200);
+  });
+}
+function toTopics() { UI.topicsDraft = [...S.settings.topics]; UI.overlay = [{ name: 'topics', mode: 'onboarding', full: true }]; render(); }
+function completeOnboarding() { S.onboarded = true; save(); UI.overlay = []; startSession('DAILY'); }
+
+/* SC-08b 사진 뷰어: 두 번 탭 1↔2배, 핀치·휠 1~4배, 확대 시 드래그 이동 */
+function bindViewer() {
+  const v = document.getElementById('viewer'), ph = v.querySelector('.photo');
+  const apply = (t = 'none') => { ph.style.transition = t; ph.style.transform = `translate(${viewerZoom.x}px,${viewerZoom.y}px) scale(${viewerZoom.s})`; };
+  const pts = new Map(); let drag = null, pinch = null, lastTap = 0;
+  v.addEventListener('pointerdown', e => {
+    if (e.target.closest('[data-act]')) return;
+    pts.set(e.pointerId, [e.clientX, e.clientY]); try { v.setPointerCapture(e.pointerId); } catch (_) {}
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s: viewerZoom.s }; drag = null; return; }
+    const now = performance.now();
+    if (now - lastTap < 300) { viewerZoom = { ...viewerZoom, s: viewerZoom.s > 1 ? 1 : 2, x: 0, y: 0 }; apply('transform .2s'); lastTap = 0; return; }
+    lastTap = now; drag = { x: e.clientX - viewerZoom.x, y: e.clientY - viewerZoom.y };
+  });
+  v.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; viewerZoom.s = Math.min(4, Math.max(1, pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); apply(); return; }
+    if (drag && viewerZoom.s > 1) { viewerZoom.x = e.clientX - drag.x; viewerZoom.y = e.clientY - drag.y; apply(); }
+  });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) drag = null; if (viewerZoom.s === 1 && (viewerZoom.x || viewerZoom.y)) { viewerZoom.x = viewerZoom.y = 0; apply('transform .2s'); } };
+  v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
+  v.addEventListener('wheel', e => { e.preventDefault(); viewerZoom.s = Math.min(4, Math.max(1, viewerZoom.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); if (viewerZoom.s === 1) viewerZoom.x = viewerZoom.y = 0; apply('transform .1s'); }, { passive: false });
+}
+
+/* ───────────── 클릭 동작 ───────────── */
+const ACT = {
+  back, tab: el => goTab(el.dataset.tab),
+  'ob-next': () => { UI.obPage++; render(); },
+  'ob-skip': () => toTopics(),
+  topic: el => { const d = UI.topicsDraft, i = d.indexOf(el.dataset.cat); i > -1 ? d.splice(i, 1) : d.push(el.dataset.cat); render(); },
+  'topics-skip': () => { S.settings.topics = []; completeOnboarding(); },
+  'topics-done': () => { S.settings.topics = [...UI.topicsDraft]; save(); if (route().mode === 'edit') { UI.overlay = []; render(); } else completeOnboarding(); },
+  'edit-topics': () => { UI.topicsDraft = [...S.settings.topics]; go({ name: 'topics', mode: 'edit', full: true }); },
+  start: el => startSession(el.dataset.type, { cat: el.dataset.cat }),
+  'practice-these': () => startSession('CUSTOM', { ids: (UI.myTab === 'saved' ? savedCards() : reviewCards()).map(c => c.id) }),
+  judge: el => judge(el.dataset.r),
+  'next-card': () => nextCard(),
+  undo: () => undo(),
+  listen: el => listen(el.dataset.id, el.dataset.practice),
+  save: el => { const id = el.dataset.id || (curItem() && curItem().id); if (!id) return; toggleSave(id); render(); },
+  'unsave-list': el => {
+    const id = el.dataset.id; ensure(id).saved = false; save(); render();
+    snack('Removed from My Signs', 'Undo', () => { ensure(id).saved = true; save(); render(); });
+  },
+  'snack-action': () => { const s = UI.snack; UI.snack = null; clearTimeout(snackTimer); renderSnack(); s && s.onAction && s.onAction(); },
+  'didnt-know': () => didntKnow(),
+  'session-close': () => openDialog({ type: 'endSession' }),
+  'end-session': () => { closeDialog(); if (session && session.judged.length) finishSession(); else finishToHome(); },
+  help: () => { UI.sheet = 'help'; renderSheet(); },
+  'close-sheet': (el, e) => { if (e.target === el) { UI.sheet = null; renderSheet(); } },
+  'close-sheet-btn': () => { UI.sheet = null; renderSheet(); },
+  'summary-done': () => finishToHome(),
+  'keep-going': () => { const r = S.lastSummary; startSession(r.type === 'DAILY' && todayPlan().total === 0 ? 'EXTRA' : r.type, { ids: r.ids }); },
+  mytab: el => { UI.myTab = el.dataset.t; UI.scroll[rkey(route())] = 0; render(); },
+  search: () => { UI.search = ''; go({ name: 'search', full: true }); },
+  'clear-search': () => { UI.search = ''; render(); },
+  example: el => { UI.search = el.dataset.q; render(); },
+  category: el => go({ name: 'category', cat: el.dataset.cat }),
+  detail: el => go({ name: 'detail', id: el.dataset.id, full: !hasNav() }),
+  viewer: el => { viewerZoom = { s: 1, x: 0, y: 0, hl: true }; go({ name: 'viewer', id: el.dataset.id, full: true }); },
+  'toggle-hl': () => { viewerZoom.hl = !viewerZoom.hl; render(); },
+  dlg: el => openDialog({ type: el.dataset.d }),
+  radio: el => { UI.dialog.v = +el.dataset.v; renderDialog(); },
+  'ok-setting': el => { S.settings[el.dataset.k] = UI.dialog.v; save(); closeDialog(); render(); },
+  'ok-time': () => { S.settings.reminderTime = document.getElementById('timeIn').value || '09:00'; save(); closeDialog(); render(); },
+  'close-dialog': () => closeDialog(),
+  scrim: (el, e) => { if (e.target === el && UI.dialog.type !== 'endSession') closeDialog(); },
+  toggle: el => { const k = el.dataset.k; S.settings[k] = !S.settings[k]; save(); render(); },
+  'toggle-reminder': () => { if (!S.settings.reminder && SIM.permDenied) { openDialog({ type: 'perm' }); return; } S.settings.reminder = !S.settings.reminder; save(); render(); },
+  'open-os-settings': () => { closeDialog(); snack('Opens Android app settings'); },
+  'toggle-also': () => { UI.dialog.alsoSaved = !UI.dialog.alsoSaved; renderDialog(); },
+  reset2: () => openDialog({ type: 'reset2', alsoSaved: UI.dialog.alsoSaved }),
+  'do-reset': () => {
+    const keep = {};
+    if (!UI.dialog.alsoSaved) for (const [id, p] of Object.entries(S.progress)) if (p.saved) keep[id] = { ...EMPTY_PROGRESS, saved: true, savedAt: p.savedAt };
+    S.progress = keep; S.log = []; S.lastSummary = null; save(); closeDialog(); render(); snack('Progress reset');
+  },
+  credits: () => go({ name: 'credits' }),
+  licenses: () => go({ name: 'licenses' }),
+};
+document.getElementById('device').addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const f = ACT[el.dataset.act]; if (f) f(el, e);
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'q') return;
+  UI.search = e.target.value;
+  document.querySelector('#searchBox [data-act="clear-search"]').style.visibility = UI.search ? '' : 'hidden';
+  clearTimeout(window._qT); window._qT = setTimeout(() => { document.getElementById('results').innerHTML = searchResults(); }, 150);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { back(); e.preventDefault(); return; }
+  if (e.target.tagName === 'INPUT' || UI.dialog || UI.sheet) return;
+  const r = route().name, k = e.key;
+  const practice = r === 'onboarding' && UI.obPage === 2 && !UI.practiceDone;
+  if (r !== 'session' && !practice) return;
+  if (k === 'ArrowRight') judge('KNOW');
+  else if (k === 'ArrowLeft') judge('AGAIN');
+  else if (k === ' ' || k === 'Enter') flip();
+  else if (r === 'session' && k === 'ArrowUp' && curItem()) { toggleSave(curItem().id); render(); }
+  else if (r === 'session' && (k === 'z' || k === 'Z')) undo();
+  else if (k === 'l' || k === 'L') listen();
+  else return;
+  e.preventDefault();
+});
+
+
+/* ───────────── 시작 ───────────── */
+function fit() { // 데스크톱: 폰 프레임을 창 높이에 맞춰 축소
+  const w = document.getElementById('phoneWrap');
+  if (innerWidth <= 500) { w.style.transform = ''; w.style.margin = ''; return; }
+  const s = Math.min(1, (innerHeight - 32) / 824);
+  w.style.transform = `scale(${s})`; w.style.margin = `${-824 * (1 - s) / 2}px ${-384 * (1 - s) / 2}px`;
+}
+addEventListener('resize', fit); fit();
+document.getElementById('device').classList.toggle('reduce', SIM.reduce);
+if (!S.onboarded) UI.overlay = [{ name: 'onboarding', full: true }];
+render();
+const iconsReady = () => document.body.classList.remove('icons-loading');
+if (document.fonts) document.fonts.load('24px "Material Symbols Rounded"', 'home').then(iconsReady, iconsReady);
+setTimeout(iconsReady, 2500);
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+</script>
+</body>
+</html>
