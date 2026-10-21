@@ -342,10 +342,12 @@ button.srow:not(:disabled):active{background:rgba(0,0,0,.04)}
 /* =====================================================================
    SignSwipe 인터랙티브 프로토타입
    - 기준: docs/PRD-SRS.md v1.2 (8~11장)
-   - 간판 사진: assets/signs.webp (3×3 이미지에서 칸별로 잘라 표시, 흰 라벨은 제외)
+   - 간판 사진: assets/signs.webp, signs2.webp (여러 간판이 모인 이미지에서 칸별로 잘라 표시, 흰 라벨은 제외)
    - 학습 기록은 이 브라우저의 localStorage에만 저장 (Settings > Reset progress로 초기화)
    ===================================================================== */
-const SPRITE = { src: 'assets/signs.webp', W: 1536, H: 1024 };
+// 간판 사진 원본 (둘 다 1536×1024). 카드의 sheet 값으로 고른다
+const SHEETS = { 1: 'assets/signs.webp', 2: 'assets/signs2.webp' };
+const SPRITE = { W: 1536, H: 1024 };
 
 // 12.2 카테고리 (short는 Topics 칩용 짧은 이름)
 const CATS = [
@@ -411,9 +413,46 @@ const CARDS = [
     tip: 'You rent a private room by the hour. 코인 노래방 (coin karaoke) charges per song.',
     tags: ['karaoke', 'singing'],
     crop: [1190, 7, 220, 275], tile: [1029, 7, 495, 277], hl: [1196, 27, 208, 76] },
+  // ── 두 번째 사진 (signs2.webp) ──
+  { id: 'transit-002', sheet: 2, cat: 'transit', order: 9, ko: '출구', rom: 'chulgu', meaning: 'Exit',
+    breakdown: [['출', 'go out'], ['구', 'opening']],
+    context: 'Above exits in subway stations, malls and underpasses, often with a number like 3번 출구 (Exit 3).',
+    tip: 'Meeting someone at a station? Tell them the exit number.',
+    tags: ['way out', 'exit number'],
+    crop: [1134, 0, 332, 415], tile: [1037, 0, 498, 415], hl: [1268, 72, 136, 66] },
+  { id: 'facility-001', sheet: 2, cat: 'facility', order: 10, ko: '입구', rom: 'ipgu', meaning: 'Entrance',
+    breakdown: [['입', 'enter'], ['구', 'opening']],
+    context: 'Over the doors of buildings, stations and parks.',
+    tip: '입구 (entrance) and 출구 (exit) share 구, which means "opening".',
+    tags: ['way in', 'door', 'entry'],
+    crop: [60, 517, 320.8, 401], tile: [0, 517, 404, 401], hl: [212, 566, 106, 54] },
+  { id: 'transit-003', sheet: 2, cat: 'transit', order: 11, ko: '정류장', rom: 'jeongnyujang', meaning: 'Bus stop',
+    breakdown: [['정류', 'stop'], ['장', 'place']],
+    context: 'At bus shelters, usually with route numbers and a map. Also written 버스 정류장.',
+    tip: 'Many stops show live arrival times on a screen.',
+    tags: ['bus', 'bus stop', 'shelter'],
+    crop: [850, 517, 320.8, 401], tile: [841, 517, 334, 401], hl: [980, 580, 100, 50] },
+  { id: 'transit-004', sheet: 2, cat: 'transit', order: 12, ko: '기차역', rom: 'gichayeok', meaning: 'Train station',
+    breakdown: [['기차', 'train'], ['역', 'station']],
+    context: 'On railway stations for intercity trains like the KTX.',
+    tip: '역 alone means "station". Subway stops use it too, as in 서울역 (Seoul Station).',
+    tags: ['train', 'railway', 'ktx', 'station'],
+    crop: [1205, 517, 320.8, 401], tile: [1190, 517, 345, 401], hl: [1327, 584, 136, 52] },
+  { id: 'store-002', sheet: 2, cat: 'store', order: 13, ko: '시장', rom: 'sijang', meaning: 'Market',
+    breakdown: [['시', 'market'], ['장', 'place']],
+    context: 'Traditional markets with produce, food stalls and street food, often under a covered arcade.',
+    tip: 'Bring some cash. Smaller stalls may not take cards.',
+    tags: ['traditional market', 'bazaar', 'street food'],
+    crop: [95, 0, 332, 415], tile: [0, 0, 502, 415], hl: [162, 98, 198, 92] },
+  { id: 'service-001', sheet: 2, cat: 'service', order: 14, ko: '미용실', rom: 'miyongsil', meaning: 'Hair salon',
+    breakdown: [['미용', 'beauty'], ['실', 'room']],
+    context: 'On hair salons. Barber shops for men may say 이발소 or 바버샵 instead.',
+    tip: 'Look for 커트 (cut) and 펌 (perm) on the window.',
+    tags: ['hair', 'haircut', 'beauty salon', 'barber'],
+    crop: [490, 517, 320.8, 401], tile: [419, 517, 407, 401], hl: [561, 570, 184, 58] },
 ];
 const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
-// 온보딩 연습 카드 (FR-02, 기록에 반영하지 않음). 사진이 없으므로 그림으로 표현
+// 온보딩 연습 카드 (FR-02, 기록에 반영하지 않음). 사진은 출구 카드의 것을 함께 쓴다
 const PRACTICE = { ko: '출구', rom: 'chulgu', meaning: 'Exit' };
 
 /* ───────────── 저장 (브라우저에만, 실패해도 동작) ───────────── */
@@ -537,7 +576,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 function photo(card, { rect = card.crop, hl = true, cls = '', style = '' } = {}) {
   if (SIM.photoFail) return `<div class="photo ${cls}" style="${style}"><div class="fallback">${ic('image_not_supported')}<div class="ko">${card.ko}</div><div class="t-caption">Photo unavailable</div></div></div>`;
   const [sx, sy, sw, sh] = rect;
-  const bg = `background-image:url(${SPRITE.src});background-size:${SPRITE.W / sw * 100}% ${SPRITE.H / sh * 100}%;background-position:${sx / (SPRITE.W - sw) * 100}% ${sy / (SPRITE.H - sh) * 100}%;`;
+  const bg = `background-image:url(${SHEETS[card.sheet || 1]});background-size:${SPRITE.W / sw * 100}% ${SPRITE.H / sh * 100}%;background-position:${sx / (SPRITE.W - sw) * 100}% ${sy / (SPRITE.H - sh) * 100}%;`;
   const [hx, hy, hw, hh] = card.hl;
   const box = hl ? `<div class="hl" style="left:calc(${(hx - sx) / sw * 100}% - 4px);top:calc(${(hy - sy) / sh * 100}% - 4px);width:calc(${hw / sw * 100}% + 8px);height:calc(${hh / sh * 100}% + 8px)"></div>` : '';
   return `<div class="photo ${cls}" role="img" aria-label="Sign: ${card.ko}" style="${bg}${style}">${box}</div>`;
@@ -595,11 +634,7 @@ function illuSwipe() {
     <div style="position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--know)">${ic('arrow_forward', 's32')}<span class="t-caption">Know</span></div>`;
 }
 function practiceCard() {
-  const front = `<div class="photo" style="position:absolute;inset:0;background:linear-gradient(#3B3F46,#24272C)">
-    <div style="position:absolute;left:12%;right:12%;top:30%;height:30%;border-radius:10px;background:#FFD43B;display:flex;align-items:center;justify-content:center;gap:12px;color:#1A1A1A;box-shadow:0 6px 16px rgba(0,0,0,.35)">
-      <span style="font-size:22px;font-weight:800;background:#1A1A1A;color:#FFD43B;border-radius:6px;padding:0 8px">3</span><span style="font-size:44px;font-weight:800">출구</span>${ic('arrow_upward', 's28')}</div>
-    <div class="hl" style="left:calc(37% - 4px);top:calc(37% - 4px);width:calc(37% + 8px);height:calc(16% + 8px)"></div>
-    <div style="position:absolute;left:0;right:0;bottom:0;height:22%;background:repeating-linear-gradient(90deg,#2E3238 0 22px,#353941 22px 44px)"></div></div>`;
+  const front = photo(CARD['transit-002'], { style: 'position:absolute;inset:0' });
   return `<div class="card top" id="topCard" data-practice="1" style="height:330px;transform:translateX(-50%)" aria-label="Sign: 출구. Transit. Double tap to see the meaning.">
     ${stamps()}<div class="card-inner"><div class="face front">${front}<div class="ph-chip"><span class="chip onphoto">🚇 Transit</span></div><div class="hint">Tap to see meaning</div></div>
     <div class="face back"><div class="back-scroll"><div class="b-ko" style="margin-top:0"><div class="t-display">${PRACTICE.ko}</div><button class="iconbtn tonal s40" data-act="listen" data-practice="1" aria-label="Listen">${ic('volume_up', 's20')}</button></div>
