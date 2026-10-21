@@ -468,6 +468,7 @@ AC (FR-20~24 공통): 9장의 예시 표(9.5)를 단위 테스트로 그대로 �
 | Session length | 10 / 20 / 30 | 20 |
 | New cards per day | 5 ~ 30 (5 단위) | 15 |
 | Topics | 카테고리 다중 선택 | 온보딩 선택값 |
+| Theme | System default / Light / Dark | System default |
 | Show romanization | on / off | on |
 | Auto-play audio | on / off | off |
 | Haptics | on / off | on |
@@ -1227,7 +1228,8 @@ SC-07 Browse                         SC-07b Category
 | | "New cards per day" | "{n}" / `chevron_right` | D-04 단일 선택 대화상자 |
 | | "Topics" | "{n} selected" 또는 "All topics" / `chevron_right` | SC-02 편집 모드 |
 | | "How it works" | — / `chevron_right` | SC-04b |
-| "Display & sound" | "Show romanization" | "Show how to say each sign in Latin letters" / 스위치 | 즉시 적용 |
+| "Display & sound" | "Theme" | "System default" / "Light" / "Dark" / `chevron_right` | 단일 선택 대화상자(제목 "Theme"), 확인 즉시 적용. System default는 기기의 다크 모드 설정을 따른다 |
+| | "Show romanization" | "Show how to say each sign in Latin letters" / 스위치 | 즉시 적용 |
 | | "Auto-play audio" | "Play the sound when you flip a card" / 스위치 | 즉시 적용 |
 | | "Haptics" | "Vibrate when a swipe counts" / 스위치 | 즉시 적용 |
 | "Reminder" | "Daily reminder" | "Get a nudge when cards are waiting" / 스위치 | 켤 때 Android 13+면 알림 권한 요청. 거부 시 스위치 꺼짐 + D-07 |
@@ -1487,7 +1489,7 @@ session
 - DB 스키마 변경 시 Room Migration을 작성하며, 파괴적 마이그레이션(`fallbackToDestructiveMigration`)은 쓰지 않는다.
 
 ### 12.4 설정 (DataStore)
-`onboardingDone`, `sessionLength`, `newPerDay`, `topics`, `showRomanization`, `autoPlayAudio`, `haptics`, `reminderEnabled`, `reminderTime`, `sessionsCompleted`(힌트 표시용).
+`onboardingDone`, `sessionLength`, `newPerDay`, `topics`, `theme`, `showRomanization`, `autoPlayAudio`, `haptics`, `reminderEnabled`, `reminderTime`, `sessionsCompleted`(힌트 표시용).
 
 ---
 
@@ -1670,7 +1672,7 @@ session
 | D14 | 분석·크래시 SDK 미포함 | 개인정보 수집 0, 권한 최소화. 출시 단계에서 동의 기반으로 재검토 |
 | D15 | 세로 고정, 휴대폰 우선 | 한 손 스와이프 사용 맥락 |
 | D16 | 비주얼 톤은 깔끔·미니멀(흰 배경, 포인트 색 파랑 1개, 그림자 최소) | 사용자 결정. 간판 사진이 가장 돋보이고 학습 도구다운 신뢰감 |
-| D17 | 화면 설계는 라이트 테마만 그리고, 다크는 색 토큰 값으로만 정의 | 사용자 결정. 설계 작업량 절반, 앱은 토큰 교체로 다크 지원 유지 |
+| D17 | 화면 설계는 라이트 테마만 그리고, 다크는 색 토큰 값으로만 정의. 사용자는 Settings > Theme에서 System default / Light / Dark를 고른다 | 사용자 결정. 설계 작업량 절반, 앱은 토큰 교체로 다크 지원 유지 |
 | D18 | 메인 내비게이션은 하단 탭 4개(Home · My Signs · Browse · Settings), Session·Summary는 탭 없는 전체 화면 | 사용자 결정. 현장에서 저장·검색 카드에 바로 접근, 학습 중에는 집중 |
 | D19 | 기준 프레임 360×800dp, 축소 확인 360×640dp | 가장 흔한 Android 휴대폰 논리 해상도. 작은 화면 대응을 함께 검증 |
 | D20 | 글꼴은 Pretendard 단일 | 영문·한글을 한 글꼴로 맞춰 굵기·높이가 일관되고, OFL로 앱 포함 가능 |

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SignSwipe Prototype</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -15,7 +16,7 @@
   --know:#1A7048; --knowContainer:#E6F4EC; --again:#B04A16; --againContainer:#FBEDE5;
   --save:#B07800; --danger:#C62828;
   --inverseSurface:#18181B; --inverseText:#FFFFFF; --inverseAccent:#9DB4FF;
-  --photoScrim:rgba(0,0,0,.35); --photoOverlay:rgba(0,0,0,.55); --highlightStroke:#FFFFFF;
+  --press:rgba(0,0,0,.05); --photoScrim:rgba(0,0,0,.35); --photoOverlay:rgba(0,0,0,.55); --highlightStroke:#FFFFFF;
   --r-xs:6px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:28px;
   --e1:0 2px 8px rgba(0,0,0,.08); --e2:0 4px 16px rgba(0,0,0,.12);
   --font:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -27,8 +28,8 @@
   --textPrimary:#F4F4F5; --textSecondary:#A1A1AA; --textTertiary:#8B8B93;
   --accent:#8EA8FF; --onAccent:#0B1A4D; --accentContainer:#22305E;
   --know:#4CC38A; --knowContainer:#173A2A; --again:#F08A55; --againContainer:#432517;
-  --save:#E8B53A; --danger:#FF8A80; --inverseSurface:#F4F4F5; --inverseText:#18181B; --inverseAccent:#2B50D8;
-  --page:#0B0B0C;
+  --save:#E8B53A; --danger:#FF8A80; --press:rgba(255,255,255,.08); --inverseSurface:#F4F4F5; --inverseText:#18181B; --inverseAccent:#2B50D8;
+  --page:#2C2C30;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -92,7 +93,7 @@ input{font:inherit;color:inherit}
 .topbar.title{padding:0 16px}
 .topbar .grow{flex:1;min-width:0}
 .iconbtn{width:48px;height:48px;border-radius:24px;display:grid;place-items:center;flex:none;color:var(--textPrimary);position:relative}
-.iconbtn:active{background:rgba(0,0,0,.06)}
+.iconbtn:active{background:var(--press)}
 .iconbtn.tonal{background:var(--surfaceVariant);color:var(--textSecondary)}
 .iconbtn.tonal.s40{width:40px;height:40px}
 .iconbtn.onphoto{width:40px;height:40px;background:rgba(0,0,0,.35);color:#fff}
@@ -217,7 +218,7 @@ button.chip{cursor:pointer}
 
 /* C-14 SignListItem */
 .item{display:flex;align-items:center;gap:12px;min-height:72px;padding:6px 16px;width:100%;text-align:left;cursor:pointer}
-.item:active{background:rgba(0,0,0,.04)}
+.item:active{background:var(--press)}
 .thumb{width:48px;height:60px;border-radius:var(--r-sm);flex:none}
 .item .txt{flex:1;min-width:0}
 .item .txt .t-body-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -244,7 +245,7 @@ button.chip{cursor:pointer}
 .catrow .mid{flex:1;min-width:0}
 .catrow.home .pbar{margin-top:4px}
 .catrow:disabled{opacity:.5;cursor:default}
-.catrow:not(:disabled):active{background:rgba(0,0,0,.04)}
+.catrow:not(:disabled):active{background:var(--press)}
 /* C-18 SearchField */
 .search{height:48px;border-radius:24px;background:var(--surfaceVariant);display:flex;align-items:center;gap:8px;padding:0 16px;width:100%;text-align:left;color:var(--textTertiary);font-size:14px}
 .search input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:16px;color:var(--textPrimary)}
@@ -279,7 +280,7 @@ button.chip{cursor:pointer}
 .srow{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 16px;width:100%;text-align:left}
 .srow.two{min-height:72px}
 .srow .mid{flex:1;min-width:0}
-button.srow:not(:disabled):active{background:rgba(0,0,0,.04)}
+button.srow:not(:disabled):active{background:var(--press)}
 .srow:disabled{cursor:default}
 .srow:disabled .t-body,.srow:disabled .val{color:var(--textTertiary)}
 .srow .val{font-size:14px;color:var(--textSecondary)}
@@ -457,14 +458,24 @@ const PRACTICE = { ko: '출구', rom: 'chulgu', meaning: 'Exit' };
 
 /* ───────────── 저장 (브라우저에만, 실패해도 동작) ───────────── */
 const STORE_KEY = 'signswipe-proto-v1';
-const DEFAULT_SETTINGS = { sessionLength: 20, newPerDay: 15, topics: [], romanization: true, autoplay: false, haptics: true, reminder: false, reminderTime: '09:00' };
+const DEFAULT_SETTINGS = { sessionLength: 20, newPerDay: 15, topics: [], romanization: true, autoplay: false, haptics: true, reminder: false, reminderTime: '09:00', theme: 'system' };
 const freshState = () => ({ onboarded: false, settings: { ...DEFAULT_SETTINGS }, progress: {}, log: [], sessionsCompleted: 0, dayOffset: 0, lastSummary: null });
 let S = freshState();
 try { const raw = localStorage.getItem(STORE_KEY); if (raw) { S = { ...freshState(), ...JSON.parse(raw) }; S.settings = { ...DEFAULT_SETTINGS, ...S.settings }; } } catch (e) {}
 function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {} }
 
 // 상태 확인용 옵션 (화면 UI 없음, 기본값 꺼짐). reduce는 시스템 "동작 줄이기" 설정을 따름
-const SIM = { photoFail: false, permDenied: false, talkback: false, reduce: matchMedia('(prefers-reduced-motion: reduce)').matches, dark: false };
+const SIM = { photoFail: false, permDenied: false, talkback: false, reduce: matchMedia('(prefers-reduced-motion: reduce)').matches };
+
+/* ───────────── 테마 (Settings > Theme) ───────────── */
+const THEME_LABEL = { system: 'System default', light: 'Light', dark: 'Dark' };
+const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() {
+  const dark = S.settings.theme === 'dark' || (S.settings.theme === 'system' && darkMQ.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name="color-scheme"]').content = dark ? 'dark' : 'light';
+}
+darkMQ.addEventListener('change', applyTheme);
 
 /* ───────────── 시간 ───────────── */
 const DAY = 86400000;
@@ -831,6 +842,7 @@ SCREENS.settings = () => {
     ${navRow('edit-topics', 'Topics', s.topics.length ? `${s.topics.length} selected` : 'All topics')}
     ${navRow('help', 'How it works', '')}
     <div class="sechead">Display &amp; sound</div>
+    ${navRow('dlg', 'Theme', THEME_LABEL[s.theme], 'data-d="theme"')}
     ${toggleRow('romanization', 'Show romanization', 'Show how to say each sign in Latin letters')}
     ${toggleRow('autoplay', 'Auto-play audio', 'Play the sound when you flip a card')}
     ${toggleRow('haptics', 'Haptics', 'Vibrate when a swipe counts')}
@@ -936,6 +948,7 @@ function renderDialog() {
     case 'endSession': h = `<div class="t-title">End this session?</div><div class="t-body-s c-sec">Your progress so far is saved.</div>${acts(cancel('Keep studying'), '<button class="btn text" data-act="end-session">End session</button>')}`; break;
     case 'sessionLength': d.v ??= st.sessionLength; h = `<div class="t-title">Session length</div><div style="margin-top:12px">${radio([[10, '10 cards · about 2 min'], [20, '20 cards · about 4 min'], [30, '30 cards · about 6 min']])}</div>${acts(cancel('Cancel'), '<button class="btn text" data-act="ok-setting" data-k="sessionLength">OK</button>')}`; break;
     case 'newPerDay': d.v ??= st.newPerDay; h = `<div class="t-title">New cards per day</div><div style="margin-top:12px">${radio([5, 10, 15, 20, 25, 30].map(n => [n, n === 15 ? '15 (recommended)' : String(n)]))}</div>${acts(cancel('Cancel'), '<button class="btn text" data-act="ok-setting" data-k="newPerDay">OK</button>')}`; break;
+    case 'theme': d.v ??= st.theme; h = `<div class="t-title">Theme</div><div style="margin-top:12px">${radio(Object.entries(THEME_LABEL))}</div>${acts(cancel('Cancel'), '<button class="btn text" data-act="ok-setting" data-k="theme">OK</button>')}`; break;
     case 'time': h = `<div class="t-title">Reminder time</div><input class="timeinput" id="timeIn" type="time" value="${st.reminderTime}">${acts(cancel('Cancel'), '<button class="btn text" data-act="ok-time">OK</button>')}`; break;
     case 'reset1': d.alsoSaved ??= true; h = `<div class="t-title">Reset all progress?</div><div class="t-body-s c-sec">This deletes your study history, streak and review schedule.</div><div class="checkrow" data-act="toggle-also" role="checkbox" aria-checked="${d.alsoSaved}">${ic(d.alsoSaved ? 'check_box' : 'check_box_outline_blank', d.alsoSaved ? 'fill' : '')}Also remove saved signs</div>${acts(cancel('Cancel'), '<button class="btn text" data-act="reset2">Continue</button>')}`; break;
     case 'reset2': h = `<div class="t-title">This can't be undone</div><div class="t-body-s c-sec">All your progress will be deleted now.</div>${acts(cancel('Cancel'), '<button class="btn text dangerText" data-act="do-reset">Reset</button>')}`; break;
@@ -1231,8 +1244,8 @@ const ACT = {
   viewer: el => { viewerZoom = { s: 1, x: 0, y: 0, hl: true }; go({ name: 'viewer', id: el.dataset.id, full: true }); },
   'toggle-hl': () => { viewerZoom.hl = !viewerZoom.hl; render(); },
   dlg: el => openDialog({ type: el.dataset.d }),
-  radio: el => { UI.dialog.v = +el.dataset.v; renderDialog(); },
-  'ok-setting': el => { S.settings[el.dataset.k] = UI.dialog.v; save(); closeDialog(); render(); },
+  radio: el => { const v = el.dataset.v; UI.dialog.v = isNaN(v) ? v : +v; renderDialog(); },
+  'ok-setting': el => { S.settings[el.dataset.k] = UI.dialog.v; save(); closeDialog(); applyTheme(); render(); },
   'ok-time': () => { S.settings.reminderTime = document.getElementById('timeIn').value || '09:00'; save(); closeDialog(); render(); },
   'close-dialog': () => closeDialog(),
   scrim: (el, e) => { if (e.target === el && UI.dialog.type !== 'endSession') closeDialog(); },
@@ -1286,6 +1299,7 @@ function fit() { // 데스크톱: 폰 프레임을 창 높이에 맞춰 축소
 addEventListener('resize', fit); fit();
 document.getElementById('device').classList.toggle('reduce', SIM.reduce);
 if (!S.onboarded) UI.overlay = [{ name: 'onboarding', full: true }];
+applyTheme();
 render();
 const iconsReady = () => document.body.classList.remove('icons-loading');
 if (document.fonts) document.fonts.load('24px "Material Symbols Rounded"', 'home').then(iconsReady, iconsReady);
