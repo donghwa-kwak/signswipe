@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | 1.2 |
+| 문서 버전 | 1.15 |
 | 작성일 | 2026-10-21 |
 | 상태 | 초안 (검토 대기) |
 | 앱 이름 | **SignSwipe** (가칭) |
@@ -14,6 +14,19 @@
 |---|---|---|
 | 1.0 | 2026-10-21 | 최초 작성 |
 | 1.1 | 2026-10-21 | 출시 시점의 UI·설명 언어를 영어로 확정 (4.1, 4.2, 6.1, 11.4, 13.6, D6 수정) |
+| 1.15 | 2026-11-01 | 한 번 도달한 동물 성장 단계를 모습으로 골라 쓸 수 있게(FR-87, SC-15 ③ Growth 칸 버튼화, 12.4·12.6 `petLook`) |
+| 1.14 | 2026-11-01 | 프로토타입 단어 20개 추가(우체국·보건소·비상구·현금인출기·사물함·교통카드·매진·휴업·영업·할인·환불·교환·현금·신용카드·서명·충전기·비밀번호·경비실·공사·무료, 40 → 60장, 6세트). 사진 속 영어(KOREA POST·Health Center·EXIT·ATM·SALE·VISA)와 상표(Tmoney·신한카드)는 같은 색으로 덮고, 글자 없는 물건 사진은 남색 안내판(공사는 노랑·검정 공사 표지) 모양으로 한글을 얹음 |
+| 1.13 | 2026-11-01 | 로고·앱 아이콘 새 디자인: 파란 바탕에 겹친 단어 카드("가" 앞, "A" 뒤)로 단어 학습 앱임이 드러나게(SC-00, SC-03 ①), D33 추가 |
+| 1.12 | 2026-11-01 | 프로토타입 단어 8개 추가(시청·안내소·소방서·출입금지·도서관·학교·놀이공원·다리, 32 → 40장). 사진 속 영어(Seoul City Hall·Information·No Entry)는 잘라 내거나 같은 색으로 덮고, 글자 없는 사진(놀이공원·다리)은 관광 안내 표지판 모양으로 한글을 얹음 |
+| 1.11 | 2026-11-01 | 발음 듣기 개선: 녹음 파일 우선 재생, 없으면 가장 자연스러운 브라우저 한국어 음성 선택(속도·억양 조정). 공식 TTS API로 발음 파일을 만드는 도구 추가(15.4) |
+| 1.10 | 2026-11-01 | 모든 세트를 학습한 뒤 홈에 나오던 학습 진행 상황 카드(Your progress) 삭제(사용자 결정). 그 상태에서는 학습 카드 자리를 비움(FR-23, SC-03 ④), Figma 프레임 수 조정 |
+| 1.9 | 2026-11-01 | 동물 캐릭터를 사용자 제공 3D 일러스트 16장(동물 4 × 나이 4)으로 교체, 성장 단계를 Baby·Little·Young·Adult 4단계로(FR-81). 동물 이름을 영어 단어 그대로(Tiger·Squirrel·Rabbit·Fox)로 바꾸고 한국어 이름은 함께 표시(8.8, FR-82·84·86). SC-15·15.5·D32 갱신. 홈 퀴즈 아이콘을 진한 보라 타일 + 흰 아이콘으로 바꿔 잘 보이게(SC-03 ⑥) |
+| 1.8 | 2026-11-01 | 동물 친구를 4종(호랑이·다람쥐·토끼·여우) 중에서 고르게 변경(FR-86), 알 단계를 없애고 Baby·Young·Adult 3단계로(FR-81). 캐릭터를 사용자 제공 일러스트 12장(동물 4 × 나이 3, 배경 투명 처리)으로 교체(15.5). 홈 카드 고르기 상태(SC-03 ②), SC-15에 동물 고르기 추가, 12.6·D32 갱신 |
+| 1.7 | 2026-11-01 | 게이미피케이션 추가: 학습·퀴즈로 XP를 얻어 아기 호랑이 **Horangi**를 키우는 기능(8.8, FR-80~85). 홈 맨 위 호랑이 카드(SC-03 ②), 호랑이 화면(SC-15), 세션 요약·퀴즈 결과의 XP 보상 카드, 세션 중 "+N XP" 표시. 펫 데이터(12.6), US-14, D32 추가. 퀴즈 결과가 두 번 저장될 수 있던 문제 수정(FR-63) |
+| 1.6 | 2026-10-29 | 홈의 Word sets·Topics를 사진 2×2 격자(사진 아래 진행도)로 변경(SC-03 ⑦), 전체 목록 행에는 첫 단어 간판 썸네일(C-17a). 친구 추가·진행 상황 공유 기능 제거(사용자 결정, D31): 8.8(FR-70~75)·SC-13·14·D-11~13·US-13 삭제, 하단 탭 4개로 복귀(D18), 친구용 서버 제거로 완전 오프라인·개인정보 비수집으로 복귀(NFR-S1·S2·S5, D5), D24·D25·Q9 철회 |
+| 1.5 | 2026-10-28 | 홈의 Word sets·Topics를 3개씩만 보여 주고 See all로 전체 페이지(SC-03a·SC-07) 이동. 홈 화면을 그림·색 카드 중심으로 리디자인(SC-03 v2: 복습·학습 카드, 오늘 통계 타일, 마스코트·카드 그림. 레벨 카드는 진행 상황 카드와 겹쳐 제외), D16 보완·D30 추가 |
+| 1.4 | 2026-10-28 | 세트별 퀴즈와 정답률 표시 추가(FR-60·63·65, SC-11a). Know를 누르면 바로 Mastered(9.2·9.5, D12·D29), 요약을 카드 기준(마지막 판정)으로 집계하도록 수정(FR-30), 세트 행 진행 막대를 두 색으로 통일. 카테고리 진행도를 학습한 카드 기준 두 색 막대로 변경(C-15·C-17, SC-07b). 모든 세트를 마친 뒤 홈 대표 카드를 학습 진행 상황 카드로 변경(SC-03). 이어서 하기를 "Next set"(다음 세트로 진행)으로 바꾸고 복습은 홈의 Review 항목으로 분리(FR-23·32·34, D28). 세션 중 X·뒤로 가기는 확인 없이 바로 홈으로 이동하고 종료 확인 창 D-01 삭제(FR-19, D27), 기기 뒤로 가기를 앱 뒤로 가기와 연결(11.4.2). 하루 신규 카드 한도 제거, 학습을 10장 단위로 고정하고 원하는 만큼 이어서 학습(FR-21·23, 9.3). 홈에 단어 세트(10장씩) 추가(FR-33). 설정의 Session length·New cards per day와 D-03·D-04 삭제, D11 변경·D26 추가 |
+| 1.3 | 2026-10-28 | 3지선다 퀴즈(8.7, SC-11·12)와 친구 진행 상황 공유(8.8, SC-13·14) 추가. 하단 탭 5개로 변경(D18), 친구 기능용 최소 서버 도입(D24), 개인정보 요구사항(NFR-S1·S2·S5) 수정, D23~D25·Q9 추가. 설정 행 아이콘 타일(C-22)과 주요 버튼 아이콘(C-03) 추가 |
 | 1.2 | 2026-10-21 | 화면 설계용으로 11장 전면 확장(설계 기준, 디자인 토큰, 컴포넌트 26종, 화면 15개 명세, 문구, 샘플 데이터, Figma 체크리스트). 액션 바 순서·확인 배너 문구·검색 화면·도움말 시트(FR-54) 반영, D16~D22 추가 |
 
 > 이 문서는 PRD(제품 요구사항: 왜, 누구를 위해, 무엇을 만드는가)와 SRS(소프트웨어 요구사항: 시스템이 어떻게 동작해야 하는가)를 하나로 합친 것입니다.
@@ -93,7 +106,7 @@
 | ID | 목표 |
 |---|---|
 | G1 | 설치 후 **60초 안에** 첫 카드를 스와이프한다 |
-| G2 | 사용자가 한 세션(기본 20장)을 **5분 안에** 끝낸다 |
+| G2 | 사용자가 한 세트(10장)를 **3분 안에** 끝내고, 원하면 바로 다음 세트를 이어서 한다 |
 | G3 | 7일 동안 사용한 사용자가 핵심 간판 표현 **50개 이상**을 "익힘" 상태로 만든다 |
 | G4 | 학습한 표현을 실제 거리에서 알아보는 경험을 제공한다 (정성 지표) |
 
@@ -181,6 +194,8 @@
 | US-09 | 여행자로서, 관심 있는 주제(음식, 교통 등)만 골라 학습하고 싶다 | FR-03, FR-42 | Should |
 | US-10 | 바쁜 사용자로서, 정해진 시간에 학습 알림을 받고 싶다 | FR-50 | Should |
 | US-11 | 스크린 리더 사용자로서, 스와이프 없이 버튼으로도 모든 학습을 하고 싶다 | FR-13, NFR-A1 | Must |
+| US-12 | 학습자로서, 배운 간판을 정말 아는지 객관식 퀴즈로 확인하고 싶다 | FR-60~FR-64 | Should |
+| US-14 | 학습자로서, 내가 고른 동물이 공부할수록 자라는 걸 보며 꾸준히 공부할 동기를 얻고 싶다 | FR-80~FR-87 | Could |
 
 ---
 
@@ -196,7 +211,9 @@
 - 세션 요약, 홈 대시보드(오늘 할 카드, 연속 학습 일수, 진행률)
 - My Signs (저장한 카드, 모르는 카드 목록, 검색)
 - 카테고리 둘러보기
-- 설정 (세션 길이, 알림, 로마자 표시, 오디오 자동 재생, 진동, 학습 기록 초기화, 이미지 출처)
+- 설정 (세션 길이, 알림, 다크 모드, 로마자 표시, 오디오 자동 재생, 진동, 학습 기록 초기화, 이미지 출처)
+- 3지선다 퀴즈 (사진을 보고 영어 뜻 3개 중 고르기, 10문항, 최고 점수 기록)
+- 동물 친구 키우기 (호랑이·다람쥐·토끼·여우 중 선택, 학습·퀴즈 XP로 레벨업하는 게이미피케이션, 기기 안에서만 동작)
 - 내장 콘텐츠 **120장 / 8개 카테고리**
 - 완전 오프라인 동작, 계정·서버 없음
 
@@ -205,6 +222,7 @@
 |---|---|---|
 | 카메라로 간판 찍어 번역(OCR) | 정확도·범위가 커서 핵심 루프 검증과 무관 | v2 검토 |
 | 계정·클라우드 동기화 | 진입 장벽 증가, 서버 필요 | v1.1 |
+| 친구 추가·진행 상황 공유 | 사용자 결정으로 제외(D31). 서버와 개인정보 수집이 필요 | 검토 안 함 |
 | 영어 외 언어 (UI·설명 모두) | 출시 시점 언어는 영어로 확정(D6), 번역·검수 비용 | 출시 후 사용자 국가 분포를 보고 검토 (문자열은 리소스로 분리해 둠) |
 | 한글 자모 읽기 강좌 | 대상 사용자가 이미 읽을 수 있음 | 검토 안 함 |
 | 사용자 제작 카드 / 커뮤니티 | 콘텐츠 검수·저작권 이슈 | v2 검토 |
@@ -402,7 +420,9 @@ com.signswipe
 - AC1: 위로 스와이프 후 카드는 현재 위치에 그대로 있고, 별 아이콘이 채워진다.
 
 **FR-19 세션 중단과 재개** · Must
-- 세션 중 뒤로 가기를 누르면 "End session? Your progress so far is saved." 확인 대화상자를 띄운다.
+- 세션 중 X 또는 뒤로 가기를 누르면 **확인 없이 바로 홈(메뉴)**으로 돌아간다(D27). 판정한 카드가 있으면 스낵바 "Progress saved · {n} cards"를 보여 준다. 세션을 끝까지 마친 경우에만 요약 화면(SC-05)으로 간다.
+- 카드 애니메이션 도중이나 요약으로 넘어가는 도중에 X를 눌러도 바로 홈으로 가며, 끝난 세션의 남은 처리(다음 카드로 넘기기, 요약 전환)는 실행하지 않는다.
+- 마지막 카드를 넘긴 직후(요약으로 전환되는 0.3초 사이)에 종료해도 한 번만 처리되어야 한다.
 - 판정 결과는 스와이프마다 즉시 저장되므로, 앱이 종료돼도 이미 판정한 카드의 진도는 유지된다.
 - 앱이 백그라운드에서 돌아오면 같은 세션의 같은 카드에서 이어진다(프로세스가 종료된 경우에는 홈으로 돌아간다).
 - AC1: 10장 판정 후 앱을 강제 종료하고 다시 열면, 그 10장의 진도가 반영되어 있다.
@@ -411,11 +431,17 @@ com.signswipe
 
 **FR-20 진도 상태** · Must — 카드마다 `box`(0~5)와 `dueAt`(다음 출제 시각)을 저장한다. 규칙은 9장에 따른다.
 
-**FR-21 세션 구성** · Must — 세션을 시작할 때 9.3의 알고리즘으로 카드 목록을 만든다.
+**FR-21 세션 구성** · Must — 세션은 항상 **최대 10장**이다. 시작할 때 9.3의 알고리즘으로 카드 목록을 만든다.
 
 **FR-22 세션 내 재출제** · Must — 왼쪽 판정 카드를 9.4 규칙으로 세션 뒤쪽에 다시 넣는다.
 
-**FR-23 일일 신규 카드 한도** · Should — 하루에 새로 소개하는 카드 수를 제한한다(기본 15, 설정 5~30). 한도에 도달하면 복습 카드만으로 세션을 구성하고, 복습할 카드도 없으면 홈에 "All done for today" 상태를 보여 준다. 이 상태에서도 **Extra practice**로 한도를 무시한 추가 세션을 시작할 수 있다.
+**FR-23 원하는 만큼 이어서 학습 (Next set)** · Must — 하루에 볼 수 있는 카드 수에 **제한이 없다**. 학습은 단어 세트(FR-33) 순서대로 진행한다.
+- 홈의 대표 카드는 "Up next · Set {n}"으로, 아직 학습하지 않은 카드가 남은 첫 세트를 보여 주고 **Start Set {n}** 으로 시작한다. 온보딩 직후 첫 세션은 Set 1이다.
+- 세션이 끝나면 요약 화면의 **Next set** 으로 이어서 학습한다. 이미 학습한 단어를 복습하는 것이 아니라 **다음 세트**(방금 한 세트 + 1)로 넘어간다. 마지막 세트였으면 남은 첫 세트로, 모든 세트를 학습했으면 **Study again**(같은 세트 다시)이다. 세트가 아닌 세션(복습·카테고리 등) 뒤의 Next set은 남은 첫 세트로 가고, 남은 세트가 없으면 **Extra practice**이다.
+- 모든 세트를 학습하면 홈의 학습 카드를 숨긴다. 별도의 진행 상황 카드는 두지 않는다(v1.10 삭제: 복습 카드·오늘 통계 타일·세트/주제 격자의 진행 막대와 정보가 겹침). 진행은 SC-03a·SC-07의 진행 막대에서 본다(SC-03).
+- AC1: 새로 시작해 Next set을 반복하면 Set 1 → 2 → … → 6(프로토타입 60장 기준 10장씩) 순서로 새 단어만 나온다.
+
+**FR-34 복습 (Review)** · Must — 간격 반복(9장)으로 복습할 때가 된 카드가 있으면 홈에 **Review** 항목("{n} signs due · about {m} min")을 따로 보여 준다. 누르면 복습할 카드만으로(최대 10장) 세션을 시작한다. 복습할 카드가 없으면 항목을 숨긴다.
 
 **FR-24 익힘(Mastered) 상태** · Must — `box ≥ 4`인 카드를 "익힘"으로 간주하고 통계에 사용한다.
 
@@ -426,7 +452,8 @@ AC (FR-20~24 공통): 9장의 예시 표(9.5)를 단위 테스트로 그대로 �
 **FR-30 세션 요약** · Must
 - 세션이 끝나면 요약 화면: 알아요 수, 다시 볼래요 수, 이번 세션에서 "익힘"이 된 카드 수, 연속 학습 일수, 이번에 틀린 카드 목록(탭하면 상세).
 - 버튼: `Keep going`(같은 길이의 새 세션) · `Done`(홈).
-- AC1: 요약의 알아요 + 다시 볼래요 수는 세션에서 판정한 카드 수(재출제 포함)와 같다.
+- 집계는 **카드 기준**이다. 재출제(Second look)된 카드도 한 장으로 세고, 그 카드의 **마지막 판정**으로 Knew / To review를 나눈다. "Review these"에는 마지막 판정이 다시 볼래요인 카드만 넣는다.
+- AC1: 요약의 "{n} cards"는 세션에서 본 서로 다른 카드 수이고, Knew + To review = n 이다. 예: 10장 세트에서 2장을 모른다고 했다가 재출제에서 알면 "10 cards · Knew 10 · To review 0".
 
 **FR-31 연속 학습 일수 (Streak)** · Should
 - 하루에 카드를 1장 이상 판정하면 그날은 "학습한 날"이다. 날짜는 기기의 **현지 시간대 기준 자정**으로 나눈다.
@@ -434,8 +461,15 @@ AC (FR-20~24 공통): 9장의 예시 표(9.5)를 단위 테스트로 그대로 �
 - AC1: 시간대가 바뀌어도(예: 런던 → 서울 이동) 이미 기록된 날짜는 다시 계산하지 않는다. 각 로그에 판정 당시의 현지 날짜(`localDate`)를 함께 저장한다.
 
 **FR-32 홈 대시보드** · Must
-- 표시 항목: 오늘 할 카드 수(복습 대기 + 오늘 남은 신규 한도), 연속 학습 일수, 전체 진행률(익힘 / 전체 카드), 카테고리별 진행 막대, 큰 **Start** 버튼.
+- 표시 항목: 다음 세트("Up next · Set {n}", 새 카드 수, 앞 단어 미리보기)와 **Start Set {n}** 버튼, 복습 항목(FR-34, 복습할 카드가 있을 때만), 퀴즈 입구, 연속 학습 일수, 전체 진행률(익힘 / 전체 카드), 단어 세트(FR-33), 카테고리별 진행 막대.
 - AC1: 세션을 마치고 홈으로 돌아오면 수치가 즉시 갱신된다.
+
+**FR-33 단어 세트** · Must
+- 전체 카드를 출제 순서(`order`)대로 **10장씩 묶어** Set 1, Set 2, …로 보여 준다(마지막 세트는 10장보다 적을 수 있다).
+- 각 세트 행: 번호, 앞 단어 4개 미리보기, 학습한 카드 진행 막대, 상태(New / {학습}/{전체} / 모두 익힘 시 체크).
+- 세트를 누르면 그 세트의 카드로 세션을 시작한다. 복습할 카드와 새 카드를 먼저, 아직 복습할 때가 안 된 카드도 앞당겨 넣어 **세트 전체**를 본다. 앞당긴 카드를 알아요로 넘겨도 box는 올리지 않는다(9.3-5).
+- 세트 세션의 요약에서는 이어서 하기 버튼이 **Next set**(다음 세트)이다(FR-23).
+- AC1: Set 2를 누르면 Set 2의 10장만 나오고, 모두 알아요로 넘겨도 진도(box)는 그대로다.
 
 ### 8.5 My Signs와 둘러보기 (FR-40 ~ FR-42)
 
@@ -465,10 +499,8 @@ AC (FR-20~24 공통): 9장의 예시 표(9.5)를 단위 테스트로 그대로 �
 **FR-51 설정 항목** · Must
 | 항목 | 값 | 기본값 |
 |---|---|---|
-| Session length | 10 / 20 / 30 | 20 |
-| New cards per day | 5 ~ 30 (5 단위) | 15 |
 | Topics | 카테고리 다중 선택 | 온보딩 선택값 |
-| Theme | System default / Light / Dark | System default |
+| Dark mode | on / off | off (라이트) |
 | Show romanization | on / off | on |
 | Auto-play audio | on / off | off |
 | Haptics | on / off | on |
@@ -490,6 +522,104 @@ AC (FR-20~24 공통): 9장의 예시 표(9.5)를 단위 테스트로 그대로 �
 - 온보딩을 건너뛴 사용자도 조작법을 다시 확인할 수 있게 하기 위해서다.
 - AC1: 세션 중 시트를 열었다 닫아도 현재 카드와 진행 상태가 그대로 유지된다.
 
+### 8.7 3지선다 퀴즈 (FR-60 ~ FR-64)
+
+**FR-60 퀴즈 시작** · Should
+- Home의 **Quiz** 항목("By set or mixed · 3 choices · {전체 정답률}% correct")을 누르면 **퀴즈 선택 화면(SC-11a)**이 열린다. 여기서 **Mixed quiz** 또는 **Set {n} quiz**를 고른다.
+- **세트 퀴즈**: 그 세트의 카드 전부를 한 번씩 출제한다(10장 세트 = 10문항, 마지막 세트는 그보다 적을 수 있음). 학습하지 않은 카드가 섞여 있으면 첫 문항에 안내를 보여 준다.
+- **Mixed quiz**: 학습한 카드(box ≥ 1)가 5장 이상이면 그중에서, 아니면 전체 카드에서 10문항. 전체에서 낼 때는 첫 문항에 "Includes signs you haven't studied yet." 안내를 보여 준다.
+- 같은 카드는 한 퀴즈에 한 번만 나온다.
+- AC2: Set 2 퀴즈는 Set 2의 10장만, 중복 없이 출제된다.
+- AC1: 학습한 카드가 6장이면 6문항이 나오고 모두 그 6장에서 출제된다.
+
+**FR-61 문항 구성** · Should
+- 사진(강조 박스 포함)을 보여 주고 "What does this sign mean?"을 묻는다. 보기는 영어 뜻 3개, 정답 1개 + 오답 2개.
+- 오답은 같은 카테고리 카드를 먼저 쓰고, 부족하면 다른 카테고리에서 채운다. 세 보기의 뜻은 서로 달라야 한다. 보기 순서는 무작위.
+- AC1: 어떤 문항이든 보기는 정확히 3개이고, 정답을 포함하며, 뜻이 중복되지 않는다(무작위 생성 300회 이상 검증).
+
+**FR-62 답하기와 피드백** · Should
+- 보기를 누르면(또는 키 1·2·3) 즉시 채점한다. 정답 보기는 초록 테두리 + 체크, 고른 오답은 주황 테두리 + ✕, 나머지는 흐리게 표시한다. 한 문항에 한 번만 답할 수 있다.
+- 피드백: "Correct!" 또는 "Not quite" + "{한글} · {로마자} · {뜻}".
+- 답하기 전에는 **Next** 버튼이 비활성이다. 마지막 문항의 버튼은 "See results".
+- 진동 설정이 켜져 있으면 정답은 짧게 1회, 오답은 2회 진동한다.
+
+**FR-63 결과** · Should
+- 결과 화면: 퀴즈 이름("Set 2 quiz" / "Mixed quiz"), 이번 정답률(큰 글씨 "{pct}%"), "{n} of {total} correct · Best {같은 퀴즈 최고}%", 같은 퀴즈의 최고 기록을 넘으면 "New best!", 맞힌 수·틀린 수·**그 퀴즈의 누적 정답률과 도전 횟수**.
+- **Try again**은 같은 세트(또는 Mixed)를 다시 낸다. **Done**과 뒤로 가기는 퀴즈 선택 화면으로 돌아간다.
+- 틀린 카드 목록과 **Practice these**(틀린 카드로 학습 세션 시작). 버튼: Done · Try again.
+- 퀴즈 기록(날짜, 점수, 문항 수)을 저장하고, 퀴즈를 푼 날도 연속 학습 일수(FR-31)에 포함한다.
+- 중간에 닫으면(답한 문항이 있으면 확인 대화상자 D-10) 그 퀴즈는 기록하지 않는다.
+
+**FR-65 정답률 표시** · Should
+- 정답률 = 맞힌 문항 수 ÷ 푼 문항 수(끝까지 푼 퀴즈만, 중간에 닫은 퀴즈는 제외).
+- 표시 위치: 퀴즈 선택 화면 맨 위 **전체 정답률**(원형 그래프 + "{맞힘} of {전체} correct" + 푼 퀴즈 수·전체 최고 점수), 각 퀴즈 행의 **정답률·도전 횟수·최고 점수**, 푸는 중 상단 바 오른쪽 **"✓ {맞힘}/{푼 문항}"**과 다음 문항 전 "{n}% correct so far", 결과 화면의 누적 정답률, 홈 Quiz 항목의 전체 정답률.
+- 퀴즈 기록에는 세트 번호(Mixed는 없음)를 함께 저장한다. 전체 최고 점수는 퀴즈 선택 화면(SC-11a)에 표시한다.
+
+**FR-64 학습 일정과의 관계** · Should
+- 퀴즈 결과는 간격 반복 진도(9장)를 바꾸지 않는다(D23). 틀린 카드는 결과 화면의 Practice these로 학습 세션에서 다시 판정한다.
+- 기록 초기화(FR-52) 시 퀴즈 기록과 최고 점수도 지운다.
+- 마지막 문항 뒤 다음 버튼을 두 번 눌러도 결과·XP는 한 번만 기록한다.
+
+### 8.8 동물 친구 키우기 (FR-80 ~ FR-87)
+
+학습 동기를 높이기 위한 게이미피케이션. 사용자가 **동물 4종 중 하나를 "study buddy"로 골라** 키운다(D32). 학습과 퀴즈로 얻은 XP(경험치)가 별도 조작 없이 바로 동물에게 들어가 자란다. 쉬어도 벌칙(XP 감소·레벨 하락)은 없다.
+
+| 동물 | 이름 | 함께 표시하는 한국어 |
+|---|---|---|
+| 호랑이 | Tiger | 호랑이 |
+| 다람쥐 | Squirrel | 다람쥐 |
+| 토끼 | Rabbit | 토끼 |
+| 여우 | Fox | 여우 |
+
+이름은 영어 단어 그대로 쓰고, 한국어 이름을 옆에 작게 보여 준다. 문장 안에서는 "Your {동물}"로 부른다(예: "Your fox is happy").
+
+**FR-80 XP 지급** · Could
+| 행동 | XP | 비고 |
+|---|---|---|
+| 세션에서 Know | +10 | 복습일 전 앞당겨 본 카드(세트 학습의 advanced 카드)는 +3 |
+| 세션에서 Didn't know | +2 | 시도 자체를 인정 |
+| 세션 완료 | +20 | 요약 화면이 열릴 때 |
+| 퀴즈 정답 | 문항당 +5 | 끝까지 푼 퀴즈만 |
+| 퀴즈 만점 | +20 | 정답 XP에 추가 |
+| 그날 첫 XP | +10 | 하루 1회, 날짜 경계는 기기 자정 |
+- 세션 중 같은 카드가 재출제되어 다시 판정해도 판정마다 XP를 준다(재출제는 한 번뿐이라 남용 여지가 작다).
+- Undo(FR-17)로 판정을 되돌리면 그 판정으로 얻은 XP(그날 첫 XP 보너스 포함)도 함께 되돌린다.
+- 중간에 닫은 세션은 이미 판정한 카드의 XP는 유지하고, 세션 완료 XP는 주지 않는다. 중간에 닫은 퀴즈는 XP를 주지 않는다.
+
+**FR-81 레벨과 성장 단계** · Could
+- Lv n에서 n+1이 되려면 **50 + 25 × (n − 1)** XP가 필요하다(Lv1→2: 50, Lv2→3: 75, Lv3→4: 100 …). 레벨 상한은 없다.
+- 성장 단계(알 단계 없음): **Baby**(Lv 1~2) → **Little**(Lv 3~4) → **Young**(Lv 5~7) → **Adult**(Lv 8 이상). 단계마다 그 나이의 동물 그림으로 바뀐다(15.5). 표시는 "{단계} {동물}"(예: Baby fox, Adult rabbit).
+
+**FR-82 기분** · Could
+| 상태 | 조건(마지막으로 공부·퀴즈한 날 기준) | 문구 | 표정 |
+|---|---|---|---|
+| new | 기록 없음 | "Study a set to feed your {동물}!" | 기본 |
+| happy | 오늘 | "Your {동물} is happy — you studied today!" | 위아래로 살짝 흔들림(2.4초 주기, 동작 줄이기 시 정지) + 분홍 하트 말풍선 |
+| ok | 어제 | "Your {동물} is waiting for today's study." | 기본 |
+| hungry | 2일 이상 전 | "Your {동물} is hungry! Study to feed it XP." | 채도 75% + 빨간 밥그릇(`restaurant`) 말풍선 |
+- 말풍선: 그림 오른쪽 위 26 원, `surface` 배경, 그림자 e1.
+
+**FR-83 홈 호랑이 카드** · Could
+- 홈 맨 위(SC-03 ②)에 동물 그림·이름·Lv·단계·XP 막대("{현재}/{필요} XP to Lv {n+1}")·기분 문구를 보여 준다. 누르면 동물 화면(SC-15)이 열린다.
+- 아직 동물을 고르지 않았으면 "Choose your study buddy" / "Pick an animal. It grows as you earn XP." + 4종 아기 그림(52)을 보여 주고, 누르면 SC-15의 고르기 화면이 열린다.
+
+**FR-84 보상 표시** · Could
+- 세션 중 판정 직후 카드 위에 "+N XP" 배지가 0.9초 동안 떠올랐다 사라진다(동작 줄이기 설정이면 표시하지 않음).
+- 세션 요약(SC-05)과 퀴즈 결과(SC-12) 통계 위에 **보상 카드**: 동물 그림 + "+{이번에 얻은 XP} XP" + 진행 막대. 레벨이 오르면 "Level up! Your {동물} is now Lv {n}"(단계가 바뀌면 "Your {동물} grew into a {단계 동물}!", 예: "Your tiger grew into a little tiger!")와 "↑ Lv {n}" 배지를 표시하고 카드가 살짝 튀는 애니메이션을 한다.
+
+**FR-85 초기화** · Could
+- 기록 초기화(FR-52) 시 XP·기록을 지워 Lv 1(Baby)로 돌아간다. 고른 동물은 설정이므로 유지한다.
+
+**FR-86 동물 고르기** · Could
+- 동물 화면(SC-15)에서 4종 중 하나를 고른다. 고르기 전에도 XP는 쌓이며, 보상 카드에는 기본값 호랑이를 표시한다.
+- 언제든 바꿀 수 있고, 바꿔도 **레벨·XP는 그대로** 새 동물에게 이어진다. 처음 고르면 스낵바 "Say hi to your {동물}!", 바꾸면 "The {동물} is your study buddy now".
+
+**FR-87 모습(단계) 고르기** · Could
+- 한 번 도달한 성장 단계는 동물 화면(SC-15)의 Growth 칸을 눌러 **보여 줄 모습으로 고를 수 있다**(예: Lv 8이어도 Baby 모습). 고른 모습은 홈 카드·동물 화면·보상 카드·동물 고르기 칸에 똑같이 쓰인다. 레벨·XP·문구의 Lv은 바뀌지 않는다.
+- 지금 단계를 고르면 "자동"으로 돌아가 자랄 때마다 새 모습으로 바뀐다. 이전 단계를 골라 둔 상태에서 새 단계에 도달하면 보상 카드에만 새 모습을 보여 주고 "… grew into a {단계 동물}! New look unlocked."로 알린다(고른 모습은 유지).
+- 아직 도달하지 않은 단계를 누르면 스낵바 "Reach Lv {n} to unlock the {단계} look". 고르면 "Showing the {단계} {동물}".
+- 동물을 바꿔도 고른 단계는 유지한다. 기록 초기화(FR-52) 시 단계 선택도 자동으로 돌아간다.
+
 ---
 
 ## 9. 학습 알고리즘 명세
@@ -510,24 +640,24 @@ AC (FR-20~24 공통): 9장의 예시 표(9.5)를 단위 테스트로 그대로 �
 
 | 현재 box | 판정 | 뒤집어 봤는가(`revealed`) | 새 box | 비고 |
 |---|---|---|---|---|
-| 0 (신규) | KNOW | 아니오 | 3 | 처음부터 알던 표현은 빠르게 뒤로 보낸다 |
-| 0 (신규) | KNOW | 예 | 1 | 뜻을 보고 안 경우는 아직 학습 중 |
-| 1~4 | KNOW | 무관 | box + 1 | |
+| 0~3 | KNOW | 무관 | **4 (Mastered)** | Know를 누르면 바로 익힘(D29). 재출제(Second look)에서 알아도 같다 |
+| 4 | KNOW | 무관 | 5 | |
 | 5 | KNOW | 무관 | 5 | |
-| 임의 | AGAIN | 무관 | 1 | 세션 내 재출제(9.4) |
+| 임의 | AGAIN | 무관 | 1 (Learning) | 세션 내 재출제(9.4) |
 
 - `dueAt = 판정 시각의 현지 날짜 + 간격(일)`의 **현지 시간 04:00**. 자정 직후 학습한 카드가 몇 시간 만에 다시 나오는 것을 막기 위해 하루의 경계를 04시로 둔다.
-- 세션 내 재출제에서의 판정은 **진도를 바꾸지 않는다**. 재출제는 단기 확인용이며, 장기 간격은 첫 판정으로 결정한다. 단, 재출제 판정도 `review_log`에는 `isRequeue = true`로 남긴다.
+- 세션 내 재출제에서 KNOW면 위 규칙대로 익힘(box 4)이 된다. 재출제에서 또 AGAIN이면 이미 box 1이므로 그대로다. 재출제 판정은 `review_log`에 `isRequeue = true`로 남긴다.
+- 복습일 전에 앞당겨 본 카드(9.3-5, 단어 세트의 이미 학습한 카드)는 KNOW여도 **익힘(box 4)까지만** 올리고, 이미 익힌 카드의 복습 간격은 늘리지 않는다.
 - 확인 배너의 "I didn't know"(FR-11)는 해당 판정을 AGAIN으로 바꾼 것과 같게 처리한다.
 
 ### 9.3 세션 구성 알고리즘
-입력: 세션 길이 `N`, 오늘 남은 신규 한도 `R`, 선택 카테고리 `C`(비어 있으면 전체), 현재 시각 `now`.
+입력: 세션 크기 `N = 10`(고정), 선택 카테고리 `C`(비어 있으면 전체), 현재 시각 `now`. 하루 신규 한도는 없다(FR-23).
 
 1. **복습 카드**: `box ≥ 1`이고 `dueAt ≤ now`인 카드를 `dueAt` 오름차순(오래 밀린 것 먼저), 같으면 `box` 오름차순으로 정렬해 최대 `N`장 고른다. 복습 카드는 카테고리 필터를 적용하지 **않는다**(관심사가 바뀌어도 이미 배운 카드는 복습한다).
-2. **신규 카드**: 남은 자리 `N − (복습 수)`와 `R` 중 작은 수만큼 `box = 0` 카드를 고른다. 순서는 ① `C`에 속한 카드 우선 ② 콘텐츠의 `order`(난이도·빈도 기준으로 미리 매긴 순서) 오름차순.
+2. **신규 카드**: 남은 자리 `N − (복습 수)`만큼 `box = 0` 카드를 고른다. 순서는 ① `C`에 속한 카드 우선 ② 콘텐츠의 `order`(난이도·빈도 기준으로 미리 매긴 순서) 오름차순.
 3. 복습과 신규를 섞는다. 신규가 연속 3장을 넘지 않도록 복습 카드 사이에 고르게 배치한다(복습이 부족하면 연속 허용).
-4. 결과가 0장이면 세션을 시작하지 않고 "All done for today" 상태를 보여 준다.
-5. **Extra practice**(FR-23)와 카테고리 세션(FR-42), Practice these(FR-40)는 한도 `R`를 무시하고 해당 범위에서 위 규칙으로 고른다. 범위 내 카드가 모두 미래 복습이면 `dueAt`이 가까운 순으로 앞당겨 출제하되, 이 경우 KNOW 판정으로는 box를 올리지 않는다(앞당긴 복습으로 간격이 과도하게 늘어나는 것 방지).
+4. 결과가 0장이면 세션을 시작하지 않는다. 복습(Review) 세션은 1단계의 복습 카드만 쓴다(FR-34).
+5. **Extra practice**(FR-23), 카테고리 세션(FR-42), Practice these(FR-40)는 해당 범위에서 위 규칙으로 고른다. 단어 세트(FR-33)는 범위 안의 카드를 모두(최대 10장) 넣는다. 범위 내 카드가 모두 미래 복습이면 `dueAt`이 가까운 순으로 앞당겨 출제하되, 이 경우 KNOW 판정으로는 box를 올리지 않는다(앞당긴 복습으로 간격이 과도하게 늘어나는 것 방지).
 
 ### 9.4 세션 내 재출제
 - AGAIN 판정 카드는 현재 위치에서 **4장 뒤**에 다시 넣는다. 남은 카드가 4장 미만이면 맨 끝에 넣는다.
@@ -539,13 +669,13 @@ AC (FR-20~24 공통): 9장의 예시 표(9.5)를 단위 테스트로 그대로 �
 
 | # | 카드 상태 | 동작 | 기대 결과 |
 |---|---|---|---|
-| E1 | box 0 | 앞면에서 바로 KNOW | box 3, dueAt 2026-11-09 04:00 |
-| E2 | box 0 | 뒤집은 뒤 KNOW | box 1, dueAt 2026-11-03 04:00 |
-| E3 | box 2 | KNOW | box 3, dueAt 2026-11-09 04:00 |
+| E1 | box 0 | 앞면에서 바로 KNOW | box 4 (Mastered), dueAt 2026-11-16 04:00 |
+| E2 | box 0 | 뒤집은 뒤 KNOW | box 4 (Mastered), dueAt 2026-11-16 04:00 |
+| E3 | box 2 | KNOW | box 4, dueAt 2026-11-16 04:00 |
 | E4 | box 4 | AGAIN | box 1, dueAt 2026-11-03 04:00, 4장 뒤 재출제 |
-| E5 | E4의 재출제 | KNOW | box 1 유지, 로그 `isRequeue = true` |
+| E5 | E4의 재출제 | KNOW | box 4, dueAt 2026-11-16 04:00, 로그 `isRequeue = true` |
 | E6 | box 5 | KNOW | box 5, dueAt 2026-12-02 04:00 |
-| E7 | box 2, 01:30에 판정 | KNOW | 현지 날짜는 11-02 → dueAt 2026-11-09 04:00 |
+| E7 | box 2, 01:30에 판정 | KNOW | 현지 날짜는 11-02 → dueAt 2026-11-16 04:00 |
 | E8 | box 2 | KNOW → Undo | box 2, dueAt 원래 값, 로그 0건 |
 
 > E7: 04:00은 **출제 가능 시각**에만 쓰고, 간격 계산의 기준 날짜와 연속 학습 일수(FR-31)는 **달력상 현지 날짜**를 쓴다. 따라서 01:30에 판정해도 기준 날짜는 11-02다.
@@ -714,7 +844,7 @@ Figma에서는 아래 이름으로 컴포넌트를 만들고, "변형"은 Varian
 |---|---|---|---|
 | C-01 | **TopAppBar** | 높이 64. 아이콘 버튼은 터치 48 / 아이콘 24, 좌우 여백 4 | `title`(headline 제목, x16) · `back`(뒤로 + titleSmall 제목) · `session`(닫기 + 가운데 진행 표시 + 도움말) · `search`(뒤로 + 입력창) |
 | C-02 | **NavigationBar** | 높이 80, 항목 4개 균등 분할. 아이콘 24, 라벨 caption. 활성 표시기 64×32 `accentContainer` 알약 | 항목 상태: 활성(채움 아이콘 `accent`, 라벨 `textPrimary`) · 비활성(외곽선 아이콘·라벨 `textSecondary`) |
-| C-03 | **Button** | 높이 52, `radius.md`, 라벨 labelLarge. 기본은 전체 폭(328), 두 개 나란히 놓을 때 각 156 + 간격 16 | `primary`(배경 `accent`, 글자 `onAccent`) · `secondary`(테두리 1 `outline`, 글자 `textPrimary`) · `text`(높이 40, 글자 `accent`) · `dangerText`(글자 `danger`). 상태: 기본 · 눌림(글자색 12% 오버레이) · 비활성(배경 `surfaceVariant`, 글자 `textTertiary`) |
+| C-03 | **Button** | 높이 52, `radius.md`, 라벨 labelLarge. 기본은 전체 폭(328), 두 개 나란히 놓을 때 각 156 + 간격 16. 주요 동작 버튼은 라벨 왼쪽에 아이콘 24(간격 8)를 붙인다: Start·Keep going `play_arrow`(채움), Extra practice `bolt`, Practice these·Study this category `school`, Try again `refresh`, Done `check`, Add friend `person_add`. "Next card"는 라벨 오른쪽에 `arrow_forward` | `primary`(배경 `accent`, 글자 `onAccent`) · `secondary`(테두리 1 `outline`, 글자 `textPrimary`) · `text`(높이 40, 글자 `accent`) · `dangerText`(글자 `danger`). 상태: 기본 · 눌림(글자색 12% 오버레이) · 비활성(배경 `surfaceVariant`, 글자 `textTertiary`) |
 | C-04 | **IconButton** | 터치 48 | `plain`(배경 없음) · `tonal`(48 원, `surfaceVariant`, 아이콘 `textSecondary`) · `onPhoto`(40 원, `#000` 35%, 흰 아이콘) |
 | C-05 | **JudgeButton** | 64 원, 테두리 1.5, 아이콘 28. 아래 8dp에 caption 라벨 | `again`(테두리·아이콘 `again`) · `know`(테두리·아이콘 `know`). 상태: 기본 · 눌림(배경 각 Container 색) · 비활성(테두리 `outline`, 아이콘 `textTertiary`) |
 | C-06 | **ProgressBar** | 알약형, 트랙 `surfaceVariant` | `session`(높이 4, 채움 `accent`) · `category`(높이 6, 채움 `know`) |
@@ -726,14 +856,15 @@ Figma에서는 아래 이름으로 컴포넌트를 만들고, "변형"은 Varian
 | C-12 | **ConfirmBanner** | 328×56, `inverseSurface`, `radius.md`, `elevation.2`, 좌우 여백 16 | 왼쪽: 한글 titleSmall + " · " + 뜻 bodySmall(`inverseText` 80%, 한 줄 말줄임). 오른쪽: text 버튼 "I didn't know"(`inverseAccent`) |
 | C-13 | **Snackbar** | ConfirmBanner와 같은 모양, 표시 2초 | 메시지만 · 메시지 + 동작 버튼 |
 | C-14 | **SignListItem** | 높이 72, 좌우 16. 썸네일 48×60 `radius.sm` → 간격 12 → 한글 titleSmall / 뜻 bodySmall `textSecondary`(한 줄 말줄임) | 오른쪽 요소: 없음 · 저장 별(`IconButton plain`, 채움 `save`) · `status` 칩 · 캡션 텍스트 |
-| C-15 | **SignGridTile** | 폭 156(2열, 열 간격 16, 행 간격 20). 사진 156×195 `radius.md` → 아래 8 → 한글 titleSmall → 뜻 caption `textSecondary` 한 줄 | Mastered이면 사진 좌상단(8,8)에 24 원형 흰 배경 + `check`(`know`) 배지 |
+| C-15 | **SignGridTile** | 폭 156(2열, 열 간격 16, 행 간격 20). 사진 156×195 `radius.md` → 아래 8 → 한글 titleSmall → 뜻 caption `textSecondary` 한 줄 | Mastered이면 사진 좌상단(8,8)에 24 원형 흰 배경 + `check`(`know`) 배지, Learning(학습 중)이면 같은 자리에 `school`(`accent`) 배지 |
 | C-16 | **StatTile** | `surfaceVariant`, `radius.lg`, 안쪽 여백 16, 높이 88. 2열이면 폭 156, 3열이면 101(간격 12) | 수치 title(색 지정 가능) + 라벨 caption `textSecondary`, 선택 아이콘 20 |
-| C-17 | **CategoryRow** | | `browse`(높이 72: 40 원 `surfaceVariant` 안에 이모지 20 → 이름 titleSmall / "20 signs · 6 mastered" bodySmall → `chevron_right`) · `home`(높이 56: 이모지 20 → 이름 label + 그 아래 4dp에 `category` 진행 막대(폭 가변) → 오른쪽 "6/20" caption) |
+| C-17 | **CategoryRow** | | `browse`(높이 72: 40 원 `surfaceVariant` 안에 이모지 20 → 이름 titleSmall / "20 signs · 9 studied · 6 mastered" bodySmall / 두 색 진행 막대 → `chevron_right`) · `home`(높이 56: 이모지 20 → 이름 label + 그 아래 4dp에 두 색 진행 막대(폭 가변) → 오른쪽 "{학습}/{전체}" caption). **두 색 진행 막대**: 높이 6, 익힘(box ≥ 4) `know` + 학습 중(box 1~3) `accent`, 나머지는 트랙. 진행도는 학습한 카드(box ≥ 1) 기준이라 처음 학습한 직후부터 올라간다 |
+| C-17a | **RowThumb** (목록 썸네일) | 52×52, `radius` 12, `elevation.1`. 그 묶음의 **첫 단어 간판 사진**을 강조 박스(간판 글자) 주변 정사각형으로 확대해 보여 준다(강조 박스·스크림 없음). 왼쪽 아래 모서리에 배지(22, 흰 원, 테두리 2 `bg`): 세트는 번호(`accent`), 카테고리는 이모지 | 세트 행(홈·SC-03a·퀴즈 선택)과 카테고리 행(홈 Topics·Browse)의 번호 원·이모지 원을 대체한다. 카드가 없는 카테고리는 이모지 원 유지 |
 | C-18 | **SearchField** | 높이 48, `radius.full`, `surfaceVariant`, 왼쪽 `search` 20(`textTertiary`), 플레이스홀더 bodySmall `textTertiary` "Search signs" | `static`(누르면 SC-10 이동) · `input`(입력 중, 오른쪽 `close` 지우기 버튼) |
 | C-19 | **Tabs** | 높이 48, 2개 균등 분할, 라벨 label | 활성(글자 `textPrimary`, 아래 3dp `accent` 표시기, 라벨 폭) · 비활성(`textSecondary`) |
 | C-20 | **Dialog** | 폭 312, `radius.xl`, `surface`, 안쪽 여백 24. 제목 title, 본문 bodySmall `textSecondary`, 버튼은 오른쪽 정렬 text 버튼 | 기본 · 단일 선택(라디오 목록, 행 높이 48) · 체크박스 포함 · 파괴적(확인 버튼 `dangerText`) |
 | C-21 | **BottomSheet** | 상단 `radius.xl`, 핸들 32×4 `outline`, 안쪽 여백 24, `elevation.2`, 뒤 배경 `#000` 32% | — |
-| C-22 | **SettingsRow** | 1줄 56 / 2줄 72, 좌우 16. 제목 body, 보조 bodySmall `textSecondary` | 오른쪽: 스위치 · 값 텍스트 · `chevron_right` · 없음. 비활성(글자 `textTertiary`). 섹션 머리글: label `accent`, 위 24 / 아래 8 |
+| C-22 | **SettingsRow** | 1줄 56 / 2줄 72, 좌우 16. 왼쪽 아이콘 타일 36×36(`radius` 10, 아이콘 20) → 간격 16 → 제목 body, 보조 bodySmall `textSecondary`. 타일 색은 섹션별: Study `accentContainer`/`accent` · Display & sound `knowContainer`/`know` · Reminder `save` 16%/`save` · Data `danger` 12%/`danger` · About `surfaceVariant`/`textSecondary` | 오른쪽: 스위치 · 값 텍스트 · `chevron_right` · 없음. 비활성(글자 `textTertiary`). 섹션 머리글: label `accent`, 위 24 / 아래 8 |
 | C-23 | **EmptyState** | 가운데 정렬, 최대 폭 280. 아이콘 48 `textTertiary` → 16 → 제목 titleSmall → 8 → 본문 bodySmall `textSecondary` → 24 → (선택) 버튼 | — |
 | C-24 | **PhotoFallback** | 카드·썸네일 크기 그대로, 배경 `surfaceVariant`. `image_not_supported` 24 `textTertiary` → 한글 photoFallback → "Photo unavailable" caption `textTertiary` | — |
 | C-25 | **PageDots** | 점 8×8 `outline`, 활성 24×8 `accent` 알약, 간격 8 | 3개 |
@@ -779,6 +910,8 @@ SC-00 Splash ─► SC-03 Home
 [하단 탭 — 탭 루트 화면에서만 보임]
  Home(SC-03) │ My Signs(SC-06) │ Browse(SC-07) │ Settings(SC-09)
 
+SC-03 Home ──Quick quiz──► SC-11 Quiz ──► SC-12 Quiz result ──Practice these──► SC-04
+
 SC-03 Home ──Start / Extra practice──► SC-04 Session ──► SC-05 Summary ──Keep going──► SC-04
                                                                      └──Done──► SC-03
 SC-03 Home ──카테고리 행──► SC-07b Category
@@ -802,7 +935,7 @@ SC-04 Session ──? 아이콘──► SC-04b Help 시트
 | SC-01a~c | Onboarding 1~3 | 없음 | 이전 페이지. 1페이지에서는 앱 종료 |
 | SC-02 | Topics | 없음 | 온보딩 모드: SC-01c로. 편집 모드: Settings로(선택은 즉시 저장됨) |
 | SC-03 | Home | 있음 | 앱 종료 |
-| SC-04 | Session | 없음 | 종료 확인 대화상자(D-01). 단, Help 시트가 열려 있으면 시트만 닫음 |
+| SC-04 | Session | 없음 | 바로 홈으로(진행 저장됨). 단, Help 시트가 열려 있으면 시트만 닫음 |
 | SC-04b | Help 시트 | — | 시트 닫기 |
 | SC-05 | Summary | 없음 | Home으로 (Done과 같음) |
 | SC-06 | My Signs | 있음 | Home 탭으로 |
@@ -813,7 +946,11 @@ SC-04 Session ──? 아이콘──► SC-04b Help 시트
 | SC-09 | Settings | 있음 | Home 탭으로 |
 | SC-09b | Image credits | 있음 | Settings로 |
 | SC-10 | Search | 없음 | 키보드가 열려 있으면 키보드 닫기, 아니면 이전 화면 |
+| SC-11 | Quiz | 없음 | 답한 문항이 있으면 확인 대화상자(D-10), 없으면 바로 닫기 |
+| SC-12 | Quiz result | 없음 | 퀴즈를 시작한 화면으로 |
+| SC-15 | Study buddy (동물) | 있음(Home 탭) | Home으로 |
 
+- 기기(Android)의 뒤로 가기 버튼·제스처는 위 표의 "뒤로 가기"와 똑같이 동작한다. 홈 탭 루트에서만 앱을 벗어난다.
 - 하단 탭은 탭마다 자기 화면 스택과 스크롤 위치를 기억한다. 이미 선택된 탭을 다시 누르면 그 탭의 루트 화면으로 돌아가고 맨 위로 스크롤한다.
 - Session과 Summary는 하단 탭이 없는 전체 화면이다.
 
@@ -826,7 +963,7 @@ SC-04 Session ──? 아이콘──► SC-04b Help 시트
 #### SC-00 Splash
 - Android 12+ SplashScreen API를 사용한다. 배경 `color.bg`, 가운데 앱 아이콘(아이콘 영역 240dp 중 보이는 영역 160dp).
 - 표시 시간은 콘텐츠 로딩이 끝날 때까지이며 최대 1초를 목표로 한다(NFR-P1). 별도의 로고 애니메이션은 없다.
-- **앱 아이콘 콘셉트**(최종 디자인은 디자이너 재량): `accent` 배경 위에 −8° 기울어진 흰 둥근 카드, 카드 안에 `accent` 색 한글 "간". 적응형 아이콘(전경/배경)과 단색(테마 아이콘) 버전을 함께 만든다.
+- **앱 아이콘 콘셉트**(최종 디자인은 디자이너 재량): 파란 그라데이션 배경 위에 겹친 단어 카드 두 장 — 앞 흰 카드에 한글 "가", 뒤 노란 카드에 영어 "A". 한국어↔영어 단어 카드로 단어 학습 앱임을 바로 알 수 있게 한다(D33). 홈 상단 로고에도 같은 그림을 쓴다. 적응형 아이콘(전경/배경)과 단색(테마 아이콘) 버전을 함께 만든다.
 
 ---
 
@@ -912,11 +1049,28 @@ SC-01a / SC-01b                      SC-01c (연습 카드)
 
 #### SC-03 Home
 
+> **v1.5 개정 — 카드형 홈 (아래 v1 와이어프레임을 대체한다).** 글자만으로는 눈에 잘 띄지 않고 외국인 사용자가 친근하게 느끼지 못한다는 의견에 따라, 색 배경 카드와 그림을 쓰는 구성으로 바꿨다(D30). 위에서 아래 순서:
+>
+> | # | 요소 | 사양 | 내용 / 문구 |
+> |---|---|---|---|
+> | ① | 상단 | 왼쪽 로고: **앱 아이콘과 같은 마크** 36(모서리 10, 그림자 0 2 6 파랑 25%) + "SignSwipe" 20 ExtraBold `accent`. 마크는 파란 그라데이션(#4C6FFF→#2B44C9) 위에 단어 카드 두 장: 앞 흰 카드(−8°)에 파란 "가", 뒤 노란 카드(#FFC53D, +12°)에 남색 "A"(D33) / 오른쪽 연속 학습 알약(높이 36, 테두리 1, 불꽃 아이콘 주황 #FF7A1A + 일수) | — |
+> | ② | 동물 카드 | 주황 그라데이션 배경(#FFF4E2→#FFE9CF, 다크 #3A2A16→#2E2213), 테두리 없음. 왼쪽 동물 그림 92(+기분 말풍선) → 이름 18 ExtraBold + Lv 배지(주황 #F28C28, 흰 글자) → "{단계 동물} · {한국어 이름}" caption → XP 막대(높이 8, 주황 그라데이션) → "{현재} / {필요} XP to Lv {n+1}" → 기분 문구(FR-82 색: happy 초록, hungry 빨강) + 오른쪽 `chevron_right` | FR-83, 누르면 SC-15. 동물을 고르기 전에는 고르기 안내(FR-83) |
+> | ③ | 복습 카드 | 복습할 카드 ≥ 1: 분홍 배경(#FFE8EC). 왼쪽 "{n} signs"(28 ExtraBold) / "Review due"(28 ExtraBold 빨강 #E5484D) / "Review now so you don't forget!" + 오른쪽 마스코트 108(분홍 간판 캐릭터) → 입체 버튼(높이 54, 빨강, 아래 4dp 진한 그림자, 누르면 3dp 내려감) `replay` "Start review". 복습할 카드 0 이고 학습한 카드가 있으면 초록 배경(#E7F6EE) "All reviewed" + "Nice work! Next review tomorrow / in {n} days." + 초록 마스코트, 버튼 없음. 아직 아무것도 학습하지 않았으면 숨김 | FR-34 |
+> | ④ | 학습 카드 | 흰 카드. "Start learning"(처음) / "Keep learning" title → "Set {n} · {k} new signs · about {m} min" → 앞 단어 4개 caption + 오른쪽 단어 카드 더미 그림(보라·노랑·파랑 카드에 세트 앞 단어 첫 글자 3개) → 입체 파랑 버튼 `play_arrow` "Start Set {n}". 모든 세트를 학습했으면 이 카드를 숨긴다(진행 상황 카드 없음) | FR-23 |
+> | ⑤ | 오늘 통계 타일 3개 | 3열, `radius` 18, 파스텔 배경 + 흰 원 아이콘 34 + 숫자 24 ExtraBold + caption | Reviewed today(분홍, `replay`: 오늘 판정한 카드 중 어제 이전에 배운 카드) · Learned today(노랑, `school`: 오늘 처음 배운 카드) · Total signs(초록, `style`: 학습한 카드) |
+> | ⑥ | 퀴즈 항목 | 흰 카드, 아이콘 타일 44(진한 보라 #7C5CE6 배경 + 흰색 채운 `quiz` 아이콘 26, 아래 3dp 그림자 #5B3FC4. 다크 #8B6CF0) | SC-11a로 이동 |
+> | ⑦ | Word sets · Topics | 각 섹션을 **2×2 격자**(테두리 1·`radius` 20 카드 안, 칸 간격 12)로 4개 표시. 칸: 첫 단어 간판 사진을 간판 글자 주변 정사각형으로 확대(`radius` 14) + 왼쪽 위 배지(세트 번호 / 카테고리 이모지) + 모두 익히면 오른쪽 위 초록 체크 → **사진 아래** 이름(14 SemiBold) · 보조(세트: 앞 단어 2개 / 카테고리: "{n} signs") · 두 색 진행 막대 + "{학습}/{전체}". Word sets는 지금 학습할 세트부터 4개, Topics는 고른 주제 먼저 4개. 칸을 누르면 세트 학습 시작 / 카테고리 화면. 항목이 4개보다 많을 때만 섹션 오른쪽에 "See all" | Word sets See all → SC-03a(전체 세트 목록), Topics See all → Browse 탭(SC-07) |
+>
+> 다크 모드 값: 분홍 #3A1F25 / 빨강 #FF7A85, 초록 #17321F / #5ED598, 입체 버튼은 빨강 #D9465A·파랑 #3D5BD9(흰 글자 대비 확보).
+>
+> 아래는 v1(텍스트 중심) 명세로, 참고용으로 남겨 둔다.
+
+
 ```
 ┌──────────────────────────────┐
 │ Today                      ① │
 │ ┌──────────────────────────┐ │
-│ │ 15 cards                 │ │ ②
+│ │ UP NEXT · Set 2          │ │ ②
 │ │ 5 to review · 10 new ·   │ │
 │ │ about 3 min              │ │
 │ │ ┌──────────────────────┐ │ │
@@ -943,7 +1097,7 @@ SC-01a / SC-01b                      SC-01c (연습 카드)
 | ② | 오늘의 카드 | 컨테이너: 테두리 1 `outline`, `radius.lg`, 안쪽 여백 20 | x16, y 96, 328×176 | 수치 display "{n} cards" → 4 → bodySmall `textSecondary` "{r} to review · {w} new · about {m} min" → 20 → Button `primary` "Start" | Start: 오늘의 세션(DAILY) 시작 |
 | ③ | 통계 타일 2개 | StatTile 2열 | y 288, 각 156×88 | 왼쪽: `local_fire_department`(`accent`) + "{n}" / "Day streak" · 오른쪽: `workspace_premium`(`know`) + "{m} / {total}" / "Mastered" | 탭 동작 없음 |
 | ④ | 섹션 머리 | titleSmall + Button `text` | y 400 | "Topics" / "See all" | See all: Browse 탭으로 |
-| ⑤ | 카테고리 진행 | CategoryRow `home` × 8 | y 432부터 행 높이 56 | 이모지, 카테고리 이름, 진행 막대(익힘 / 전체), "{m}/{total}" | 탭: SC-07b 해당 카테고리 |
+| ⑤ | 카테고리 진행 | CategoryRow `home` × 8 | y 432부터 행 높이 56 | 이모지, 카테고리 이름, 두 색 진행 막대(익힘 + 학습 중), "{학습}/{전체}" | 탭: SC-07b 해당 카테고리 |
 | ⑥ | 하단 탭 | NavigationBar | y 696~776 | "Home" · "My Signs" · "Browse" · "Settings" | 탭 전환 |
 
 - 화면 전체가 세로 스크롤된다(①은 스크롤 시 함께 올라감). 하단 탭 위에 마지막 행이 가리지 않도록 아래 여백 16을 둔다.
@@ -955,9 +1109,10 @@ SC-01a / SC-01b                      SC-01c (연습 카드)
 | 상태 | 조건 | 표시 |
 |---|---|---|
 | 기본 | 오늘 할 카드 ≥ 1 | 위 와이어프레임 |
-| 복습만 남음 | 신규 한도 소진, 복습 ≥ 1 | 보조 문구 "{r} to review · about {m} min" |
-| 오늘 끝 | 오늘 할 카드 0, 미익힘 카드 있음 | `check_circle` 32 `know` → 8 → title "All done for today" → 4 → bodySmall `textSecondary` "Next up: {n} cards tomorrow." (내일 0장이면 "Come back anytime for extra practice.") → 20 → Button `secondary` "Extra practice" |
-| 전부 익힘 | 모든 카드 box ≥ 4 | `workspace_premium` 32 `know` → title "You've mastered every sign!" → bodySmall "Keep them fresh with extra practice." → Button `secondary` "Extra practice" |
+| 기본 | 학습하지 않은 카드가 남은 세트 있음 | overline "Up next" → display "Set {n}" → bodySmall "{k} signs · {new} new · about {m} min" → caption 앞 단어 4개 → Button `primary` + `play_arrow` "Start Set {n}" |
+| 복습 있음 | 복습할 카드 ≥ 1 | ② 아래에 Review 항목(퀴즈 입구와 같은 모양, 아이콘 `history`): "Review" / "{n} signs due · about {m} min" |
+
+**단어 세트 섹션** (통계 타일 아래, Topics 위): 섹션 제목 "Word sets" + 오른쪽 caption "10 signs each" → 세트 행(높이 ≥ 72): 번호 원 32(`accentContainer`/`accent`) → 제목 label "Set {n} · {k} signs" / 앞 단어 4개 caption("편의점 · 약국 · 환승 · 카페 …") / ProgressBar `session`(학습한 카드 비율) → 오른쪽 상태(`Chip status` New · "{학습}/{전체}" · 모두 익힘 시 `check_circle` `know`).
 
 **작은 화면(높이 < 700dp)**: ② 안의 수치를 title 크기로 줄이고 영역 높이를 152로 줄인다. 나머지는 스크롤로 해결한다.
 
@@ -991,7 +1146,7 @@ y   ┌────────────────────────�
 
 | # | 요소 | 컴포넌트 | 위치·크기 | 내용 / 문구 | 동작 |
 |---|---|---|---|---|---|
-| ① | 닫기 | IconButton `plain` `close` | 좌상단 | 접근성 라벨 "End session" | 종료 확인 대화상자 D-01 |
+| ① | 닫기 | IconButton `plain` `close` | 좌상단 | 접근성 라벨 "End session" | 바로 홈으로 이동(FR-19). 상단 바는 카드보다 위 레이어(z-index)에 둬서 카드가 가리지 않게 한다 |
 | ② | 진행 표시 | titleSmall + caption `textTertiary` | 상단 바 가운데 | "{현재 순번} / {N}", 재출제가 있으면 뒤에 " (+{k})" | — |
 | ③ | 도움말 | IconButton `plain` `help` | 우상단 | 접근성 라벨 "How it works" | SC-04b Help 시트 |
 | ④ | 진행 막대 | ProgressBar `session` | x16, y 82, 328×4 | 채움 = 첫 판정 완료 수 / N (재출제 제외) | — |
@@ -1139,7 +1294,7 @@ SC-07 Browse                         SC-07b Category
 |---|---|---|---|---|---|
 | ① | 제목 | TopAppBar `title` | y 24~88 | "Browse" | — |
 | ② | 검색창 | SearchField `static` | x16, y 96 | "Search signs" | SC-10 |
-| ③ | 카테고리 목록 | CategoryRow `browse` × 8 | y 160부터 행 72 | 이모지, 전체 이름, "{n} signs · {m} mastered" | SC-07b |
+| ③ | 카테고리 목록 | CategoryRow `browse` × 8 | y 160부터 행 72 | 이모지, 전체 이름, "{n} signs · {s} studied · {m} mastered" + 두 색 진행 막대 | SC-07b |
 | ④ | 합계 | caption `textTertiary`, 가운데 | 목록 아래 24 | "{total} signs in total" | — |
 
 **SC-07b Category**
@@ -1147,7 +1302,7 @@ SC-07 Browse                         SC-07b Category
 | # | 요소 | 컴포넌트 | 위치·크기 | 내용 / 문구 | 동작 |
 |---|---|---|---|---|---|
 | ① | 상단 바 | TopAppBar `back` | y 24~88 | "{이모지} {카테고리 전체 이름}" | 뒤로 |
-| ② | 요약 | bodySmall `textSecondary` + ProgressBar `category` | x16, y 88 / 아래 8에 328×6 | "{n} signs · {m} mastered" | — |
+| ② | 요약 | bodySmall `textSecondary` + 두 색 진행 막대 + 범례(Mastered · Learning · New) | x16, y 88 / 아래 8에 328×6 | "{n} signs · {s} studied · {m} mastered" | — |
 | ③ | 카드 그리드 | SignGridTile 2열 | y 128부터 | `order` 순서 | 타일 탭: SC-08 |
 | ④ | 학습 시작 | Button `primary` | 하단 탭 위 12, 떠 있음 | "Study this category" | CATEGORY 세션 시작(9.3의 5) |
 
@@ -1198,10 +1353,6 @@ SC-07 Browse                         SC-07b Category
 ┌──────────────────────────────┐
 │ Settings                     │
 │ STUDY                        │
-│ Session length               │
-│ 20 cards                   › │
-│ New cards per day            │
-│ 15                         › │
 │ Topics                       │
 │ 3 selected                 › │
 │ How it works               › │
@@ -1222,13 +1373,13 @@ SC-07 Browse                         SC-07b Category
 └──────────────────────────────┘
 ```
 
+행 왼쪽 아이콘(C-22): Topics `category` · How it works `help` · Dark mode `dark_mode` · Show romanization `translate` · Auto-play audio `volume_up` · Haptics `vibration` · Daily reminder `notifications` · Reminder time `schedule` · Reset progress `restart_alt` · Image credits `photo_library` · Open-source licenses `description` · Version `info`. My Signs 탭 라벨 앞에는 `star`(Saved, 선택 시 채움)와 `history`(Need review) 아이콘 18을 붙인다.
+
 | 섹션 머리글 | 행 (SettingsRow) | 보조 텍스트 / 오른쪽 | 동작 |
 |---|---|---|---|
-| "Study" | "Session length" | "{n} cards" / `chevron_right` | D-03 단일 선택 대화상자 |
-| | "New cards per day" | "{n}" / `chevron_right` | D-04 단일 선택 대화상자 |
-| | "Topics" | "{n} selected" 또는 "All topics" / `chevron_right` | SC-02 편집 모드 |
+| "Study" | "Topics" | "{n} selected" 또는 "All topics" / `chevron_right` | SC-02 편집 모드 |
 | | "How it works" | — / `chevron_right` | SC-04b |
-| "Display & sound" | "Theme" | "System default" / "Light" / "Dark" / `chevron_right` | 단일 선택 대화상자(제목 "Theme"), 확인 즉시 적용. System default는 기기의 다크 모드 설정을 따른다 |
+| "Display & sound" | "Dark mode" | "Use a dark background" / 스위치 | 즉시 적용. 기본값 꺼짐(라이트) |
 | | "Show romanization" | "Show how to say each sign in Latin letters" / 스위치 | 즉시 적용 |
 | | "Auto-play audio" | "Play the sound when you flip a card" / 스위치 | 즉시 적용 |
 | | "Haptics" | "Vibrate when a swipe counts" / 스위치 | 즉시 적용 |
@@ -1277,25 +1428,75 @@ SC-07 Browse                         SC-07b Category
 
 ---
 
+#### SC-11 Quiz / SC-12 Quiz result
+
+**SC-11 Quiz** (위에서 아래, 기준 프레임)
+
+| # | 요소 | 사양 | 내용 / 문구 |
+|---|---|---|---|
+| ① | 상단 바 | Session과 같은 `s-bar`. 왼쪽 닫기, 가운데 퀴즈 이름 caption + 진행, 오른쪽 맞힌 수 | "Set 2 quiz" / "{n} / {total}" / `check_circle`(`know`) "{맞힘}/{푼 문항}", 닫기 접근성 라벨 "End quiz" |
+| ② | 진행 막대 | ProgressBar `session` | 채움 = 답한 문항 / 전체 |
+| ③ | 사진 | SwipeCardFront의 사진·강조 박스만, 4:5, 최대 높이 300, `radius.lg`, `elevation.1`. 남는 높이에 맞춰 줄어듦 | — |
+| ④ | 질문 | titleSmall, 가운데 | "What does this sign mean?" |
+| ⑤ | 보기 3개 | 높이 ≥ 56, 테두리 1 `outline`, `radius.md`, 간격 8. 왼쪽 번호 원(28) + 뜻 body | 상태: 기본 · 정답(테두리 2 `know` + `knowContainer` + `check`) · 고른 오답(테두리 2 `again` + `againContainer` + `close`) · 나머지(불투명도 50%) |
+| ⑥ | 피드백 | 가운데, 최소 높이 48 | 답 전: (전체 출제 시 첫 문항만) "Includes signs you haven't studied yet." / 답 후: "Correct!"(`know`) 또는 "Not quite"(`again`) + "{한글} · {로마자} · {뜻}" |
+| ⑦ | 다음 | Button `primary`, 하단 | "Next" / 마지막 "See results". 답하기 전 비활성 |
+
+**SC-11a Quiz picker**: TopAppBar `back` "Quiz" → 전체 정답률 카드(테두리 1, `radius.lg`: 원형 그래프 72 `accent` + overline "Overall accuracy" / title "{맞힘} of {전체} correct"(기록 없으면 "No quizzes yet") / bodySmall "{n} quizzes taken · Best {n}%") → 섹션 "Choose a quiz" + caption "3 choices each" → 행(높이 ≥ 72): Mixed quiz(아이콘 `shuffle`) 1개 + Set 1~n quiz(번호 원) — 제목 "Set {n} quiz · {k} questions", 앞 단어 미리보기, "{정답률}% correct · {n} tries"(없으면 "Not tried yet"), 오른쪽 최고 점수 "{n}% best"(없으면 `Chip status` New).
+
+**SC-12 Quiz result**: overline 퀴즈 이름 → 제목 "Quiz complete" → 점수 48/56 Bold "{pct}%" → "{n} of {total} correct · Best {같은 퀴즈 최고}%" → 최고 기록 갱신 시 `Chip status`(Mastered 색) "New best!" → StatTile 3열(Correct `know` · Missed `again` · "{누적 정답률}%" / "Accuracy · {n} tries" `accent`) → "Missed signs" 섹션(+ Button `text` "Practice these") 또는 EmptyState("Perfect score!", "You got every question right.") → 하단 고정 Button `secondary` "Done" + `primary` "Try again".
+
+---
+
+#### SC-15 Study buddy (동물 화면)
+
+```
+고르기 전                          고른 뒤
+┌──────────────────────────────┐ ┌──────────────────────────────┐
+│ ←  Study buddy               │ │ ←  Fox                     ① │
+│ Choose your study buddy    ④ │ │ ┌──────────────────────────┐ │
+│ ┌────────────┐┌────────────┐ │ │ │      (여우 그림 176)  ♥  │ │ ②
+│ │  (호랑이)  ││  (다람쥐)  │ │ │ │      Fox 여우             │ │
+│ │   Tiger    ││  Squirrel  │ │ │ │ Lv 5 · Young fox · 370 XP│ │
+│ │   호랑이   ││   다람쥐   │ │ │ ▓▓░░░░░░░░ 20/150 XP     │ │
+│ └────────────┘└────────────┘ │ │ └──────────────────────────┘ │
+│ ┌────────────┐┌────────────┐ │ │ Growth                     ③ │
+│ │   (토끼)   ││   (여우)   │ │ │ [Baby][Little][Young][▒Adult🔒]│
+│ └────────────┘└────────────┘ │ │ Change animal              ④ │
+│ How to earn XP             ⑤ │ │ [Tiger][Squirrel][Rabbit][✓Fox]│
+│ …                            │ │ How to earn XP · Recent XP ⑤⑥│
+└──────────────────────────────┘ └──────────────────────────────┘
+```
+
+| # | 요소 | 사양 |
+|---|---|---|
+| ① | 상단 바 | 뒤로 가기 + 동물 이름(고르기 전 "Study buddy") titleSmall |
+| ② | 히어로 | 주황 그라데이션 카드(`radius` 24). 동물 그림 176(+기분 말풍선), 이름 headline + 한국어 이름, "Lv {n} · {단계 동물} · {누적} XP total", XP 막대(높이 12), "{현재} / {필요} XP to Lv {n+1}", 기분 문구 |
+| ③ | Growth | 4열 칸(`surfaceVariant`, `radius` 16, 간격 6): 고른 동물의 나이별 그림 60 + 단계 이름 + "Lv 1–2" / "Lv 3–4" / "Lv 5–7" / "Lv 8+". 아직 도달하지 않은 단계는 **실루엣**(검은색 18%, 다크 모드는 흰색 14%) 위에 자물쇠 아이콘. 제목 아래 caption "Tap a stage you've reached to change how your {동물} looks." 도달한 칸은 버튼(FR-87): 지금 보여 주는 칸은 주황 테두리 2·주황 그라데이션 배경·오른쪽 위 체크 20 |
+| ④ | 동물 고르기 | 2×2 칸(테두리 2 `outline`, `radius` 18): 그림 96(고른 뒤에는 현재 단계 나이의 그림) + 영어 이름 15 Bold + 한국어 이름 12. 고른 칸은 주황 테두리·그라데이션 배경·오른쪽 위 체크. 고른 뒤 아래에 "Your level and XP stay the same when you switch." |
+| ⑤ | How to earn XP | FR-80 표의 7가지를 아이콘 타일 행(C-22)으로, 오른쪽에 "+N"(주황 #C76A12) |
+| ⑥ | Recent XP | (고른 뒤에만) 최근 8건: 사유("Knew {한글}", "Tried {한글}", "Finished a session", "Quiz: {n} correct", "Perfect quiz", "First study today") + Today / Yesterday / {n} days ago, 오른쪽 "+N". 없으면 "No XP yet. Study a set or take a quiz to start." |
+
+- 그림 접근성 라벨: "{이름}, {단계 동물}"(예: "Rabbit, Adult rabbit").
+
 ### 11.6 대화상자·스낵바·알림 문구
 
 **대화상자 (C-20)**
 
 | ID | 상황 | 제목 | 본문 | 버튼 (왼쪽 → 오른쪽) |
 |---|---|---|---|---|
-| D-01 | 세션 중 닫기·뒤로 | "End this session?" | "Your progress so far is saved." | "Keep studying" · "End session" |
-| D-03 | 세션 길이 | "Session length" | 라디오: "10 cards · about 2 min" / "20 cards · about 4 min" / "30 cards · about 6 min" | "Cancel" · "OK" |
-| D-04 | 신규 한도 | "New cards per day" | 라디오: "5" / "10" / "15 (recommended)" / "20" / "25" / "30" | "Cancel" · "OK" |
 | D-05 | 초기화 1단계 | "Reset all progress?" | "This deletes your study history, streak and review schedule." + 체크박스 "Also remove saved signs" (기본 체크) | "Cancel" · "Continue" |
 | D-06 | 초기화 2단계 | "This can't be undone" | "All your progress will be deleted now." | "Cancel" · "Reset" (`danger`) |
 | D-07 | 알림 권한 거부 | "Notifications are off" | "To get daily reminders, allow notifications for SignSwipe in your phone's settings." | "Not now" · "Open settings" |
+| D-10 | 퀴즈 중 닫기 (답한 문항 있음) | "End this quiz?" | "Your answers so far won't be scored." | "Keep going" · "End quiz" |
 
-> D-03의 시간은 11.5 SC-03의 계산식(장당 12초)으로 구한 값이다. D-02는 결번.
+> D-01(세션 종료 확인), D-11~D-13(친구 기능, 삭제), D-02, D-03(세션 길이), D-04(신규 한도)는 결번. 세션 크기 고정(10장)과 하루 한도 제거(D11)로 삭제했다.
 
 **스낵바 (C-13)**
 
 | 상황 | 메시지 | 동작 버튼 |
 |---|---|---|
+| 세션 중간 종료 (판정 있음) | "Progress saved · {n} cards" | — |
 | 저장 | "Saved to My Signs" | — |
 | 저장 해제 (세션·상세) | "Removed from My Signs" | — |
 | 저장 해제 (My Signs 목록) | "Removed from My Signs" | "Undo" |
@@ -1310,7 +1511,7 @@ SC-07 Browse                         SC-07b Category
 | 채널 이름 / 설명 | "Daily reminder" / "A daily nudge when cards are waiting for you" |
 | 제목 | "Time for a quick review" |
 | 본문 | "{n} signs are waiting · about {m} min" |
-| 작은 아이콘 | 앱 아이콘의 카드 모양 단색 실루엣 |
+| 작은 아이콘 | 앱 아이콘의 겹친 카드 두 장 단색 실루엣 |
 | 탭 동작 | 앱 열기 → Home |
 
 ### 11.7 접근성 설계 규칙
@@ -1340,10 +1541,10 @@ SC-07 Browse                         SC-07b Category
 
 | 화면 | 예시 값 |
 |---|---|
-| Home | 15 cards (5 to review · 10 new · about 3 min), Day streak 3, Mastered 24 / 120 |
+| Home | Up next Set 2 (10 signs · 6 new · about 2 min), Review (3 signs due), Day streak 3, Mastered 24 / 120, Word sets: Set 1 10/10 · Set 2 4/10 · Set 3 New · Set 4 New |
 | Home 카테고리 | Food & Cafe 6/20, Transit 2/18, Shopping 0/16, Health 4/14, Notices 5/16, Facilities 3/12, Services 1/12, Stay 3/12 (합계 24) |
-| Session | 7 / 20 (+1), 현재 카드 S2, 다음 카드 S3 |
-| Summary | 20 cards · 4 min, Knew 15, To review 5, +3 Mastered, 3-day streak, Review these: S5, S6, S4, S7, S8 |
+| Session | 7 / 10 (+1), 현재 카드 S2, 다음 카드 S3 |
+| Summary | Set 1 · 10 cards · 2 min, 이어서 하기 "Next set", Knew 15, To review 5, +3 Mastered, 3-day streak, Review these: S5, S6, S4, S7, S8 |
 | My Signs | Saved 12 (S3, S4, S8 …), Need review 5 |
 | Card Detail | S3, Learning, Next review in 3 days |
 
@@ -1363,17 +1564,18 @@ SC-07 Browse                         SC-07b Category
 | SC-00 | 기본 | 1 |
 | SC-01 | a, b, c, c 드래그 중(KNOW 스탬프), c 판정 후 메시지 | 5 |
 | SC-02 | 미선택, 3개 선택, 편집 모드 | 3 |
-| SC-03 | 기본, 오늘 끝, 전부 익힘, 작은 화면(360×640) | 4 |
-| SC-04 | S-1 앞면(힌트), S-2 오른쪽·왼쪽·위 드래그(3장), S-3 뒷면, S-4 정답 확인, S-5 확인 배너, S-6 사진 실패, 재출제 카드, 저장 스낵바, D-01 대화상자, 작은 화면 | 12 |
+| SC-03 | 기본(단어 세트 포함), 모두 학습함(학습 카드 없음), 작은 화면(360×640) | 3 |
+| SC-04 | S-1 앞면(힌트), S-2 오른쪽·왼쪽·위 드래그(3장), S-3 뒷면, S-4 정답 확인, S-5 확인 배너, S-6 사진 실패, 재출제 카드, 저장 스낵바, 작은 화면 | 11 |
 | SC-04b | Help 시트 | 1 |
 | SC-05 | 기본, 완벽한 세션 | 2 |
 | SC-06 | Saved, Need review, Saved 비어 있음, Need review 비어 있음 | 4 |
 | SC-07 / 07b | Browse, Category | 2 |
 | SC-08 / 08b | Learning 카드, New 카드, Photo Viewer | 3 |
-| SC-09 / 09b | Settings 기본, 알림 켬, D-03, D-05, D-06, D-07, 시간 선택, Image credits | 8 |
+| SC-09 / 09b | Settings 기본, 알림 켬, D-05, D-06, D-07, 시간 선택, Image credits | 7 |
 | SC-10 | 입력 전, 결과, 결과 없음 | 3 |
+| SC-15 | 고르기 전, 기본(Baby), Adult, 배고픔 | 4 |
 | 알림 | 알림 영역 미리보기 | 1 |
-| **합계** | | **49** |
+| **합계** | | **52** |
 
 **완료 기준**
 - 모든 프레임이 컴포넌트 인스턴스와 색·글자 스타일만으로 구성된다(분리된 임의 값 없음).
@@ -1489,7 +1691,35 @@ session
 - DB 스키마 변경 시 Room Migration을 작성하며, 파괴적 마이그레이션(`fallbackToDestructiveMigration`)은 쓰지 않는다.
 
 ### 12.4 설정 (DataStore)
-`onboardingDone`, `sessionLength`, `newPerDay`, `topics`, `theme`, `showRomanization`, `autoPlayAudio`, `haptics`, `reminderEnabled`, `reminderTime`, `sessionsCompleted`(힌트 표시용).
+`onboardingDone`, `topics`, `petAnimal`, `petLook`, `darkMode`, `showRomanization`, `autoPlayAudio`, `haptics`, `reminderEnabled`, `reminderTime`, `sessionsCompleted`(힌트 표시용).
+
+
+### 12.5 퀴즈 데이터
+**로컬 (Room)**
+```
+quiz_result
+ ├─ id        INTEGER PK autoincrement
+ ├─ takenAt   INTEGER (epoch millis)
+ ├─ localDate TEXT    (연속 학습 계산용)
+ ├─ score     INT
+ ├─ total     INT
+ └─ setIndex  INT (nullable: Mixed 퀴즈)
+```
+- 퀴즈 최고 점수는 `quiz_result`에서 계산한다(`MAX(score * 100 / total)`).
+
+### 12.6 호랑이(펫) 데이터
+**로컬 (Room)**
+```
+xp_event
+ ├─ id        INTEGER PK autoincrement
+ ├─ earnedAt  INTEGER (epoch millis)
+ ├─ localDate TEXT    (그날 첫 XP 보너스 판정용)
+ ├─ amount    INT
+ └─ reason    TEXT    (KNOW / AGAIN / SESSION / QUIZ / PERFECT / DAILY + 카드 ID)
+```
+- 누적 XP = `SUM(amount)`, 레벨은 FR-81 공식으로 계산한다(저장하지 않음). 기분은 `review_log`·`quiz_result`의 마지막 날짜로 계산한다.
+- 고른 동물은 설정(DataStore) `petAnimal`(`tiger` / `squirrel` / `rabbit` / `fox`, 고르기 전 null)에, 고른 모습은 `petLook`(0~3 단계 번호, null이면 자동)에 저장한다.
+- Undo는 해당 판정으로 생긴 `xp_event` 행을 지운다.
 
 ---
 
@@ -1587,6 +1817,8 @@ session
 | US-09 | FR-03, 42 | 단위: 카테고리 우선 출제 |
 | US-10 | FR-50 | 수동: 알림 수신, 권한 거부 흐름 |
 | US-11 | FR-13, NFR-A1 | 접근성 점검 |
+| US-12 | FR-60~64 | 단위: 문항 생성 규칙(보기 3개·정답 포함·뜻 중복 없음) / UI: 채점·결과·최고 점수 |
+| US-14 | FR-80~85 | 단위: XP 지급·레벨 공식·Undo 시 XP 복원·하루 보너스 1회 / UI: 레벨업 보상 카드, 기분 상태 |
 
 ---
 
@@ -1618,8 +1850,15 @@ session
 ### 15.4 발음 오디오
 - MVP는 한국어 원어민 녹음을 우선하고, 일정상 어려우면 상업적 이용이 허용된 TTS로 생성한다(라이선스 확인 필수). 기기 내장 TTS는 외국인 기기에 한국어 음성이 없을 수 있어 쓰지 않는다(D8).
 - 앞뒤 무음 100ms 이하로 자르고 음량을 −16 LUFS로 맞춘다.
+- 생성 도구: `prototype/tools/gen-audio.mjs` — Microsoft Azure Speech 공식 API(신경망 음성 `ko-KR-SunHiNeural`, 남성은 `ko-KR-InJoonNeural`)로 카드마다 `{카드 ID}.mp3`(24kHz 48kbps 모노)를 만든다. 단어 끝에 마침표를 붙여 평서 억양으로 끝나게 하고, 속도는 −8%. 키는 환경 변수(`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`)로만 받는다. 무료 등급(F0)으로 120장 전체를 충분히 만들 수 있다. 상업 출시 시 해당 음성의 이용 약관을 다시 확인한다.
+- 프로토타입 재생 순서: ① `assets/audio/{카드 ID}.mp3` → ② 파일이 없으면 브라우저 TTS 중 가장 자연스러운 한국어 음성(이름에 Natural·Online·Neural > Google > 그 밖, 자연 음성은 속도 0.92, 오래된 음성은 1.0) → ③ 실패 시 스낵바 "Couldn't play the sound". 연습 카드는 같은 단어의 파일을 쓴다.
 
 ---
+
+### 15.5 동물 캐릭터 그림
+- 동물 4종 × 나이 4단계 = 16장. 사용자 제공 3D 일러스트(흰 배경, 4열 × 4행 한 장)를 칸별로 잘라 쓴다. 이웃 줄에서 넘어온 귀 끝·발끝 조각은 지운다.
+- 흰 배경은 투명으로 처리하고, 바닥 그림자는 반투명으로 남겨 라이트·다크 배경 모두에서 자연스럽게 보이게 한다. 한 장당 정사각형 320×320 WebP(알파 포함), 약 20~30KB.
+- 파일 이름: `pet_{animal}_{1|2|3|4}.webp`(앱), 프로토타입은 `assets/pets/{animal}-{n}.webp`.
 
 ## 16. 위험과 대응
 
@@ -1666,18 +1905,29 @@ session
 | D8 | 발음은 사전 녹음 오디오 포함, 기기 TTS 미사용 | 외국 기기에 한국어 TTS 음성이 없을 수 있음 |
 | D9 | 카드 1장 = 사진 1장 + 표현 1개, 강조 박스로 대상 지정 | 학습 단위를 단순하게 유지하고, 글자가 많은 간판에서 모호함 제거 |
 | D10 | 콘텐츠 120장 / 8개 카테고리 | 과제 기간 내 제작 가능한 양이면서 여행 핵심 상황을 포괄 |
-| D11 | 세션 기본 20장, 신규 한도 하루 15장 | 1장당 약 10~15초 → 약 4~5분(G2) |
-| D12 | 재출제 판정은 장기 진도를 바꾸지 않음 | 같은 세션에서 방금 본 답을 맞힌 것을 장기 기억으로 보지 않기 위함 |
+| D11 | 세션은 10장 고정, 하루 신규 한도 없음 | 사용자 결정. 10장은 약 2분이라 짧게 끊어 하기 좋고, 학습량은 Next set을 반복해 사용자가 정한다(G2) |
+| D12 | ~~재출제 판정은 장기 진도를 바꾸지 않음~~ → D29로 대체 | 사용자 결정으로 재출제에서 Know도 익힘으로 처리 |
 | D13 | 하루 경계(출제 가능 시각)는 04:00 | 자정 무렵 학습 시 간격이 사실상 짧아지는 문제 방지 |
 | D14 | 분석·크래시 SDK 미포함 | 개인정보 수집 0, 권한 최소화. 출시 단계에서 동의 기반으로 재검토 |
 | D15 | 세로 고정, 휴대폰 우선 | 한 손 스와이프 사용 맥락 |
-| D16 | 비주얼 톤은 깔끔·미니멀(흰 배경, 포인트 색 파랑 1개, 그림자 최소) | 사용자 결정. 간판 사진이 가장 돋보이고 학습 도구다운 신뢰감 |
-| D17 | 화면 설계는 라이트 테마만 그리고, 다크는 색 토큰 값으로만 정의. 사용자는 Settings > Theme에서 System default / Light / Dark를 고른다 | 사용자 결정. 설계 작업량 절반, 앱은 토큰 교체로 다크 지원 유지 |
-| D18 | 메인 내비게이션은 하단 탭 4개(Home · My Signs · Browse · Settings), Session·Summary는 탭 없는 전체 화면 | 사용자 결정. 현장에서 저장·검색 카드에 바로 접근, 학습 중에는 집중 |
+| D16 | 비주얼 톤은 깔끔·미니멀(흰 배경, 포인트 색 파랑 1개, 그림자 최소). 단, 홈 화면은 D30에 따라 색 카드·그림을 쓴다 | 사용자 결정. 간판 사진이 가장 돋보이고 학습 도구다운 신뢰감 |
+| D17 | 화면 설계는 라이트 테마만 그리고, 다크는 색 토큰 값으로만 정의. 기본은 라이트이고, 사용자가 Settings > Dark mode 스위치로 켜고 끈다 | 사용자 결정. 설계 작업량 절반, 앱은 토큰 교체로 다크 지원 유지 |
+| D18 | 메인 내비게이션은 하단 탭 4개(Home · My Signs · Browse · Settings), Session·Summary·Quiz는 탭 없는 전체 화면 | 사용자 결정. 현장에서 저장·검색 카드에 바로 접근, 학습·퀴즈 중에는 집중 (v1.3에서 Friends 탭을 더해 5개였다가 v1.6에서 제거) |
 | D19 | 기준 프레임 360×800dp, 축소 확인 360×640dp | 가장 흔한 Android 휴대폰 논리 해상도. 작은 화면 대응을 함께 검증 |
 | D20 | 글꼴은 Pretendard 단일 | 영문·한글을 한 글꼴로 맞춰 굵기·높이가 일관되고, OFL로 앱 포함 가능 |
 | D21 | 액션 바 순서는 Again · Undo · Listen · Save · Know (판정 버튼을 양 끝에) | 버튼 위치를 스와이프 방향과 일치시켜 직관성 확보 |
 | D22 | 강조 박스는 흰 테두리 + 박스 바깥 35% 어둡게(스포트라이트) | 사진 배경 색과 관계없이 항상 눈에 띄고, 학습 대상이 즉시 구분됨 |
+| D23 | 퀴즈는 3지선다·10문항, 결과는 간격 반복 진도를 바꾸지 않음 | 사용자 결정(3지선다). 빠르게 풀 수 있고, 같은 카드를 세션과 퀴즈에서 이중으로 판정해 일정이 흔들리는 것을 막음 |
+| D24 | ~~친구 기능(친구 코드 + 최소 서버 동기화)~~ — v1.6에서 철회(D31) | — |
+| D27 | 학습 중 X·뒤로 가기는 확인 창 없이 바로 홈으로 | 사용자 요청. 판정은 넘길 때마다 저장되므로 확인 단계가 필요 없고, 확인 창 때문에 "멈춘 것처럼" 보이는 문제를 없앰 |
+| D33 | 로고·앱 아이콘을 새로 디자인: 파란 바탕에 겹친 단어 카드("가" 앞, "A" 뒤) | 사용자 결정(기존 "간" 타일을 변형하지 말고 새로, 단어 학습 앱인 걸 알 수 있게). 단어 카드와 "가↔A" 글자 짝은 플래시카드·번역 앱에서 익숙한 단어 학습 표현이고, 카드를 넘기는 앱의 핵심 동작과도 맞음. 검토한 시안: 스와이프 S(환전 앱처럼 보임), 간판 핀(채팅 말풍선처럼 보임), 호랑이 마스코트·단어장(단어 학습이 덜 드러남) |
+| D32 | 게이미피케이션은 사람 캐릭터 대신 **동물 4종(호랑이·다람쥐·토끼·여우) 중 하나를 골라** XP로 키우는 방식. 알 단계 없이 Baby·Little·Young·Adult 4단계(3D 일러스트). 이름은 영어 단어 그대로 쓰고 한국어 이름을 함께 표시. XP는 자동으로 들어가고(먹이 주기 조작 없음), 쉬어도 벌칙 없음 | 사용자 결정(동물, 4종 선택, 알 제거, 제공 3D 일러스트, 영어 이름). 직접 고른 동물이라 애착이 생기고, 한국어 이름을 함께 보여 단어 학습과도 이어짐. 조작을 늘리지 않아 핵심 루프(스와이프)를 방해하지 않고, 벌칙이 없어 부담 없이 돌아올 수 있음 |
+| D31 | 친구 추가·진행 상황 공유 기능 제거 | 사용자 결정. 필요성이 낮고, 빼면 서버·계정·개인정보 수집 없이 완전 오프라인 앱을 유지할 수 있음 |
+| D30 | 홈 화면은 복습·학습 카드와 오늘 통계 타일, 마스코트·카드 그림을 쓰는 카드형 디자인 | 사용자 결정. 글자만 있는 홈은 가시성이 떨어지고 외국인 사용자에게 친근하지 않음. 학습 앱에서 익숙한 구성(연속 학습·큰 버튼)으로 동기 부여. 레벨 카드는 진행 상황 카드와 정보가 겹쳐 넣지 않음 |
+| D29 | Know를 누르면 바로 익힘(Mastered, box 4), 모르면 학습 중(box 1). 요약은 카드 기준·마지막 판정으로 집계 | 사용자 결정. 누른 결과가 진행도에 바로 보여야 함. 재출제를 두 번 세어 10장 세트가 "18 cards"로 보이던 오류를 함께 해결 |
+| D28 | 이어서 하기는 "Next set"으로 다음 세트로 진행, 복습은 홈의 Review 항목으로 분리 | 사용자 결정. 이어서 하면 새 단어가 나와 진도가 눈에 보이고, 복습은 필요할 때 따로 함 |
+| D26 | 카드를 출제 순서대로 10장씩 묶은 단어 세트를 홈에 보여 주고, 세트를 고르면 그 세트 전체를 학습 | 사용자 결정. "어디까지 했는지"가 한눈에 보이고, 원하는 묶음을 골라 반복할 수 있음 |
+| D25 | ~~친구에게 공유하는 정보 범위~~ — v1.6에서 철회(D31) | — |
 
 ---
 
@@ -1709,6 +1959,6 @@ session
 | 재출제(Requeue) | AGAIN 판정 카드를 같은 세션 안에서 다시 보여 주는 것 |
 | 익힘(Mastered) | box 4 이상인 카드 |
 | 세션 | Start부터 요약 화면까지의 한 번의 학습 단위 |
-| 신규 한도 | 하루에 처음 소개되는 카드 수의 상한 |
+| 단어 세트 | 카드를 출제 순서대로 10장씩 묶은 학습 단위(Set 1, Set 2, …) |
 | Streak | 하루 1장 이상 학습한 날의 연속 일수 |
 | MoSCoW | 우선순위 분류: Must(필수) / Should(중요) / Could(있으면 좋음) / Won't(이번엔 안 함) |
