@@ -129,6 +129,11 @@ input{font:inherit;color:inherit}
 .pbar.cat{height:6px;border-radius:3px}
 .pbar i{display:block;height:100%;background:var(--accent);border-radius:inherit;transition:width .3s}
 .pbar.cat i{background:var(--know)}
+.pbar.two{height:6px;border-radius:3px;display:flex}
+.pbar.two i{border-radius:0;transition:width .3s}
+.pbar.two i.m{background:var(--know)}
+.pbar.two i.l{background:var(--accent)}
+.tile .badge.learning{color:var(--accent)}
 /* C-07 Chip */
 .chip{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
 .chip.onphoto{background:var(--photoOverlay);color:#fff}
@@ -154,6 +159,7 @@ button.chip{cursor:pointer}
 .photo{position:relative;overflow:hidden;background-color:#2A2A2D;background-repeat:no-repeat}
 .hl{position:absolute;border:2.5px solid var(--highlightStroke);border-radius:var(--r-xs);box-shadow:0 0 0 2000px var(--photoScrim);pointer-events:none;transition:opacity .2s}
 .photo.nohl .hl{opacity:0}
+.photo .ovl{position:absolute;pointer-events:none}
 /* C-24 PhotoFallback */
 .fallback{position:absolute;inset:0;background:var(--surfaceVariant);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--textTertiary)}
 .fallback .ko{font-size:40px;line-height:48px;font-weight:700;color:var(--textPrimary)}
@@ -196,7 +202,7 @@ button.chip{cursor:pointer}
 .tipbox .ms{color:var(--textSecondary)}
 
 /* SC-04 Session */
-.s-bar{height:56px;flex:none;display:flex;align-items:center;padding:0 4px}
+.s-bar{height:56px;flex:none;display:flex;align-items:center;padding:0 4px;position:relative;z-index:10;background:var(--bg)}
 .s-bar .counter{flex:1;text-align:center}
 .s-prog{margin:2px 16px 14px;flex:none}
 .legend{height:40px;flex:none;display:flex;justify-content:space-between;align-items:flex-start;padding:0 20px;color:var(--textTertiary)}
@@ -240,10 +246,30 @@ button.chip{cursor:pointer}
 .catrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:0 16px}
 .catrow.browse{height:72px}
 .catrow.browse .emo{width:40px;height:40px;border-radius:20px;background:var(--surfaceVariant);display:grid;place-items:center;font-size:20px;flex:none}
-.catrow.home{height:56px}
+.catrow.home{min-height:72px;padding-top:8px;padding-bottom:8px}
+.catrow.browse{min-height:80px}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 16px 0;padding:12px;border-radius:20px;border:1px solid var(--outline);background:var(--surface)}
+.gtile{display:flex;flex-direction:column;text-align:left;min-width:0;border-radius:14px;padding:0 0 4px}
+.gtile:active{background:var(--press)}
+.gphoto{position:relative;display:block;width:100%;aspect-ratio:1/1}
+.gphoto .photo{position:absolute;inset:0;border-radius:14px;box-shadow:var(--e1)}
+.gbadge{position:absolute;left:6px;top:6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--surface);display:grid;place-items:center;font-size:12px;line-height:1;font-weight:700;color:var(--accent);box-shadow:var(--e1)}
+.gdone{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:12px;background:var(--know);color:#fff;display:grid;place-items:center}
+.gname{margin-top:8px;font-size:14px;line-height:18px;font-weight:600;color:var(--textPrimary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsub{font-size:12px;line-height:16px;color:var(--textTertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gprog{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;font-weight:600;color:var(--textSecondary)}
+.gprog .pbar{flex:1}
+.rthumb{position:relative;width:52px;height:52px;flex:none;margin:2px 4px 2px 2px}
+.rthumb .photo{width:100%;height:100%;border-radius:12px;box-shadow:var(--e1)}
+.rbadge{position:absolute;left:-6px;bottom:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--surface);border:2px solid var(--bg);display:grid;place-items:center;font-size:12px;line-height:1;font-weight:700;color:var(--accent);box-shadow:var(--e1)}
 .catrow.home .emo{font-size:20px;width:24px;text-align:center}
 .catrow .mid{flex:1;min-width:0}
 .catrow.home .pbar{margin-top:4px}
+.catrow.browse .pbar{margin-top:6px}
+.setrow{min-height:72px;padding-top:8px;padding-bottom:8px}
+.setrow .pbar{margin-top:6px}
+.setrow .setwords{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.setno{width:32px;height:32px;border-radius:16px;background:var(--accentContainer);color:var(--accent);display:grid;place-items:center;font-size:14px;font-weight:700;flex:none}
 .catrow:disabled{opacity:.5;cursor:default}
 .catrow:not(:disabled):active{background:var(--press)}
 /* C-18 SearchField */
@@ -266,7 +292,6 @@ button.chip{cursor:pointer}
 .radio.on .ms{color:var(--accent)}
 .checkrow{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;cursor:pointer}
 .checkrow .ms{color:var(--accent)}
-.timeinput{margin-top:16px;width:100%;height:56px;border:1px solid var(--outline);border-radius:var(--r-md);padding:0 16px;font-size:24px;background:var(--surface)}
 .sheetscrim{position:absolute;inset:0;background:rgba(0,0,0,.32);display:flex;align-items:flex-end;animation:fadeIn .2s}
 .sheet{width:100%;background:var(--surface);border-radius:28px 28px 0 0;padding:12px 24px 24px;box-shadow:var(--e2);animation:sheetIn .25s ease-out;color:var(--textPrimary)}
 .sheet .handle{width:32px;height:4px;border-radius:2px;background:var(--outline);margin:0 auto 16px}
@@ -284,6 +309,15 @@ button.srow:not(:disabled):active{background:var(--press)}
 .srow:disabled{cursor:default}
 .srow:disabled .t-body,.srow:disabled .val{color:var(--textTertiary)}
 .srow .val{font-size:14px;color:var(--textSecondary)}
+.sico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.sico .ms{font-size:20px}
+.sico.study{background:var(--accentContainer);color:var(--accent)}
+.sico.display{background:var(--knowContainer);color:var(--know)}
+.sico.reminder{background:color-mix(in srgb,var(--save) 16%,transparent);color:var(--save)}
+.sico.data{background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
+.sico.about{background:var(--surfaceVariant);color:var(--textSecondary)}
+.srow:disabled .sico{opacity:.5}
+.tabs button .ms{font-size:18px;vertical-align:-4px;margin-right:4px}
 .switch{width:52px;height:32px;border-radius:16px;border:2px solid #79747E;background:var(--surfaceVariant);position:relative;flex:none;transition:background .2s,border-color .2s}
 .switch::after{content:"";position:absolute;left:6px;top:6px;width:16px;height:16px;border-radius:8px;background:#79747E;transition:all .2s}
 .switch.on{background:var(--accent);border-color:var(--accent)}
@@ -298,8 +332,63 @@ button.srow:not(:disabled):active{background:var(--press)}
 .dots i.on{width:24px;background:var(--accent)}
 
 /* SC-03 Home */
-.hero{margin:8px 16px 0;border:1px solid var(--outline);border-radius:var(--r-lg);padding:20px}
-.hero .btn{margin-top:20px}
+/* SC-03 Home (카드형) */
+:root{--revBg:#FFE8EC;--revFg:#E5484D;--revDeep:#B92F3A;--calmBg:#E7F6EE;--calmFg:#1F8F55;--blueDeep:#1D3BA8;
+  --tPink:#FDECEE;--tPinkFg:#D93A4C;--tAmber:#FFF4DB;--tAmberFg:#B7791F;--tGreen:#E3F5EA;--tGreenFg:#1A7048}
+:root[data-theme="dark"]{--revBg:#3A1F25;--revFg:#FF7A85;--revDeep:#C7303A;--calmBg:#17321F;--calmFg:#5ED598;--blueDeep:#5F7DE0;
+  --tPink:#3A1F25;--tPinkFg:#FF8A96;--tAmber:#3A2E14;--tAmberFg:#F2B544;--tGreen:#16301F;--tGreenFg:#5ED598}
+.hm-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
+.logo{display:flex;align-items:center;gap:6px}
+/* 로고 마크 = 앱 아이콘: 파란 바탕에 단어 카드 두 장(앞 "가", 뒤 "A") — 단어 학습 앱임을 한눈에 */
+.logo-mark{display:block;width:36px;height:36px;flex:none;border-radius:10px;box-shadow:0 2px 6px rgba(43,68,201,.25)}
+.logo-txt{font-size:20px;font-weight:800;color:var(--accent);letter-spacing:-.3px}
+.streak-pill{display:flex;align-items:center;gap:4px;height:36px;padding:0 12px 0 8px;border-radius:18px;border:1px solid var(--outline);background:var(--surface);font-weight:700;font-size:16px}
+.streak-pill .ms{color:#FF7A1A;font-size:22px}
+.hcard{margin:12px 16px 0;padding:18px;border-radius:20px;background:var(--surface);border:1px solid var(--outline)}
+.hcard.review{background:var(--revBg);border-color:transparent}
+.hcard.calm{background:var(--calmBg);border-color:transparent}
+.hc-body{display:flex;align-items:center;gap:8px}
+.hc-text{flex:1;min-width:0}
+.hc-num{font-size:28px;line-height:34px;font-weight:800;color:var(--textPrimary)}
+.hc-big{font-size:28px;line-height:34px;font-weight:800;color:var(--revFg)}
+.hc-big.green{color:var(--calmFg)}
+.hc-sub{color:var(--textSecondary);margin-top:6px}
+.mascot{width:108px;height:108px;flex:none}
+.stackart{width:112px;height:94px;flex:none}
+.btn.chunky{margin-top:16px;border-radius:14px;height:54px;color:#fff;transition:transform .08s,box-shadow .08s}
+.btn.chunky.red{background:var(--revFg);box-shadow:0 4px 0 var(--revDeep)}
+.btn.chunky.blue{background:var(--accent);box-shadow:0 4px 0 var(--blueDeep)}
+.btn.chunky:active{transform:translateY(3px);box-shadow:0 1px 0 var(--revDeep)}
+.btn.chunky.blue:active{box-shadow:0 1px 0 var(--blueDeep)}
+.btn.chunky:active::after{opacity:0}
+:root[data-theme="dark"] .btn.chunky.red{background:#D9465A;box-shadow:0 4px 0 #8E2633}
+:root[data-theme="dark"] .btn.chunky.blue{background:#3D5BD9;box-shadow:0 4px 0 #22378F}
+.htiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 16px 0}
+.htile{border-radius:18px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.htile b{font-size:24px;line-height:28px;font-weight:800}
+.htile .t-caption{color:var(--textSecondary)}
+.ht-ico{width:34px;height:34px;border-radius:17px;display:grid;place-items:center;background:var(--surface)}
+.htile.pink{background:var(--tPink)}.htile.pink b,.htile.pink .ht-ico{color:var(--tPinkFg)}
+.htile.amber{background:var(--tAmber)}.htile.amber b,.htile.amber .ht-ico{color:var(--tAmberFg)}
+.htile.green{background:var(--tGreen)}.htile.green b,.htile.green .ht-ico{color:var(--tGreenFg)}
+.home2 .entry{margin-top:12px;border-radius:20px;background:var(--surface);border:1px solid var(--outline);padding:16px 12px 16px 16px}
+.home2 .entry .ico{width:44px;height:44px;border-radius:14px;background:#7C5CE6;color:#fff;box-shadow:0 3px 0 #5B3FC4}
+.home2 .entry .ico .ms{font-size:26px}
+:root[data-theme="dark"] .home2 .entry .ico{background:#8B6CF0;box-shadow:0 3px 0 #5B3FC4}
+.ph-head{display:flex;align-items:center;gap:16px}
+.ph-head .mid{flex:1;min-width:0}
+.ring{width:72px;height:72px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring-track{stroke:var(--surfaceVariant)}
+.ring-fill{stroke:var(--know);stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring text{transform:rotate(90deg);transform-origin:32px 32px;font-size:15px;font-weight:700;fill:var(--textPrimary)}
+.legend3 .m{background:var(--know)}
+.legend3 .l{background:var(--accent)}
+.legend3 .n{background:var(--outline)}
+.legend3{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12px;line-height:16px;color:var(--textSecondary)}
+.legend3 span{display:inline-flex;align-items:center;gap:6px}
+.legend3 i{width:8px;height:8px;border-radius:4px;display:inline-block}
+.legend3 b{color:var(--textPrimary);font-weight:600}
 .sectitle{display:flex;align-items:center;justify-content:space-between;padding:24px 8px 8px 16px;min-height:40px}
 /* 떠 있는 하단 버튼 */
 .floatbtn{position:absolute;left:16px;right:16px;bottom:92px;width:auto;z-index:3}
@@ -315,6 +404,98 @@ button.srow:not(:disabled):active{background:var(--press)}
 .viewer .vbar{position:absolute;inset:0 0 auto 0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;z-index:2;color:#fff}
 .viewer .vbar .iconbtn,.viewer .vbar .btn.text{color:#fff}
 .viewer .vhint{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:12px}
+
+/* SC-11 Quiz */
+.entry{display:flex;align-items:center;gap:12px;margin:12px 16px 0;padding:14px 12px 14px 16px;border-radius:var(--r-lg);background:var(--surfaceVariant);width:calc(100% - 32px);text-align:left}
+.entry .ico{width:40px;height:40px;border-radius:20px;background:var(--accentContainer);color:var(--accent);display:grid;place-items:center;flex:none}
+.entry .mid{flex:1;min-width:0}
+.entry:active{background:var(--press)}
+.qstage{flex:1;min-height:0;display:flex;justify-content:center;padding:4px 16px 0}
+.quiz-photo{height:100%;max-height:300px;aspect-ratio:4/5;border-radius:var(--r-lg);box-shadow:var(--e1)}
+.qtext{padding:16px 16px 12px;text-align:center}
+.choices{display:flex;flex-direction:column;gap:8px;padding:0 16px}
+.choice{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border:1px solid var(--outline);border-radius:var(--r-md);width:100%;text-align:left;font-size:16px;line-height:22px;background:var(--surface);color:var(--textPrimary);transition:background .15s,border-color .15s}
+.choice .key{width:28px;height:28px;border-radius:14px;background:var(--surfaceVariant);color:var(--textSecondary);display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+.choice .txt{flex:1}
+.choice .ms{opacity:0}
+.choice:not(:disabled):active{background:var(--press)}
+.choice.correct{border:2px solid var(--know);background:var(--knowContainer);padding:7px 13px}
+.choice.correct .ms{opacity:1;color:var(--know)}
+.choice.wrong{border:2px solid var(--again);background:var(--againContainer);padding:7px 13px}
+.choice.wrong .ms{opacity:1;color:var(--again)}
+.choice.dim{opacity:.5}
+.choice:disabled{cursor:default}
+.qfeedback{min-height:48px;padding:10px 16px 0;text-align:center}
+.qbottom{padding:8px 16px 16px;flex:none}
+.bigscore{font-size:48px;line-height:56px;font-weight:700}
+.qscore{width:48px;margin-right:8px;display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:13px;font-weight:600;color:var(--know)}
+.s-bar .counter .t-caption{line-height:14px}
+.qacc{margin:4px 16px 0;padding:16px;border-radius:var(--r-lg);border:1px solid var(--outline)}
+.ring-fill.acc{stroke:var(--accent)}
+.setno.mix{background:var(--surfaceVariant);color:var(--textSecondary)}
+.qbest{display:flex;flex-direction:column;align-items:flex-end;flex:none;line-height:1.1}
+.qbest b{font-size:16px;color:var(--textPrimary)}
+.qbest span{font-size:11px;color:var(--textTertiary)}
+
+/* 동물 친구 (FR-80~86) */
+.petcard{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);text-align:left;background:linear-gradient(135deg,#FFF4E2,#FFE9CF);border-color:transparent;padding:14px 12px 14px 14px}
+:root[data-theme="dark"] .petcard{background:linear-gradient(135deg,#3A2A16,#2E2213)}
+.petcard:active{filter:brightness(.97)}
+.petpic{position:relative;flex:none;display:block}
+.petpic img{width:100%;height:100%;object-fit:contain;display:block;user-select:none}
+.petpic.happy img{animation:petBob 2.4s ease-in-out infinite}
+@keyframes petBob{0%,100%{transform:none}50%{transform:translateY(-3%)}}
+.petpic.hungry img{filter:saturate(.75)}
+.mbub{position:absolute;right:-2px;top:2px;width:26px;height:26px;border-radius:13px;display:grid;place-items:center;background:var(--surface);box-shadow:var(--e1)}
+.mbub.happy{color:#FF5C7A}.mbub.hungry{color:var(--again)}
+.petcard.pick{padding:16px 12px 14px 16px}
+.pc-faces{display:flex;gap:4px;margin-top:8px}
+.pc-faces img{width:52px;height:52px;object-fit:contain;border-radius:14px;background:rgba(255,255,255,.6)}
+:root[data-theme="dark"] .pc-faces img{background:rgba(255,255,255,.06)}
+.petpick{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.pp{position:relative;display:flex;flex-direction:column;align-items:center;padding:10px 8px 12px;border-radius:18px;border:2px solid var(--outline);background:var(--surface)}
+.pp:active{background:var(--press)}
+.pp.on{border-color:#F28C28;background:linear-gradient(160deg,#FFF4E2,#FFE9CF)}
+:root[data-theme="dark"] .pp.on{background:linear-gradient(160deg,#3A2A16,#2E2213)}
+.pp img{width:96px;height:96px;object-fit:contain}
+.pp b{font-size:15px;color:var(--textPrimary);margin-top:2px}.pp span{font-size:12px;color:var(--textTertiary)}
+.ppchk{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:12px;background:#F28C28;color:#fff;display:grid;place-items:center;font-style:normal}
+.pc-text{flex:1;min-width:0}
+.pc-name{font-size:18px;font-weight:800;color:var(--textPrimary)}
+.pc-lv{display:inline-block;padding:1px 8px;border-radius:10px;background:#F28C28;color:#fff;font-size:12px;font-weight:700;vertical-align:2px}
+.xpbar{height:8px;border-radius:4px;background:rgba(242,140,40,.2);overflow:hidden;margin:6px 0 4px}
+.xpbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#FFB547,#F28C28);transition:width .5s}
+.xpbar.big{height:12px;border-radius:6px;width:100%;margin:12px 0 6px}
+.xpnum{color:#C76A12}
+.pc-mood{margin-top:2px;font-weight:600}
+.pc-mood.happy{color:var(--know)}.pc-mood.ok{color:var(--textSecondary)}.pc-mood.hungry{color:var(--again)}.pc-mood.new{color:#C76A12}
+.pethero{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 16px;padding:12px 20px 20px;border-radius:24px;background:linear-gradient(160deg,#FFF4E2,#FFE9CF)}
+:root[data-theme="dark"] .pethero{background:linear-gradient(160deg,#3A2A16,#2E2213)}
+.pc-stage{font-size:14px;color:var(--textSecondary);margin-top:4px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 16px}
+.pstage{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:16px;background:var(--surfaceVariant);text-align:center}
+.pstage b{font-size:12px;color:var(--textPrimary)}.pstage span{font-size:11px;color:var(--textTertiary)}
+.stpic{position:relative;width:60px;height:60px}
+.stpic img{width:100%;height:100%;object-fit:contain}
+.pstage.locked .stpic img{filter:brightness(0);opacity:.18}
+:root[data-theme="dark"] .pstage.locked .stpic img{filter:brightness(0) invert(1);opacity:.14}
+.pstage .lock{position:absolute;inset:0;display:grid;place-items:center;color:var(--textTertiary)}
+.pstage.locked b{color:var(--textTertiary)}
+.pstage{position:relative;border:2px solid transparent}
+.pstage:not(.locked):active{background:var(--press)}
+.pstage.on{border-color:#F28C28;background:linear-gradient(160deg,#FFF4E2,#FFE9CF)}
+:root[data-theme="dark"] .pstage.on{background:linear-gradient(160deg,#3A2A16,#2E2213)}
+.pschk{position:absolute;right:4px;top:4px;width:20px;height:20px;border-radius:10px;background:#F28C28;color:#fff;display:grid;place-items:center;font-style:normal}
+.xpv{color:#C76A12;font-size:15px;flex:none}
+.reward{display:flex;align-items:center;gap:12px;text-align:left;margin:20px 16px 0;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#FFF4E2,#FFE9CF)}
+:root[data-theme="dark"] .reward{background:linear-gradient(135deg,#3A2A16,#2E2213)}
+.reward .mid{flex:1;min-width:0}
+.rw-xp{font-size:22px;font-weight:800;color:#C76A12}
+.rw-up{display:flex;align-items:center;gap:2px;padding:4px 10px;border-radius:12px;background:#F28C28;color:#fff;font-size:13px;font-weight:700;flex:none}
+.reward.up{animation:rwPop .5s ease-out}
+@keyframes rwPop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:none}}
+.xpfloat{position:absolute;right:20px;top:24px;z-index:20;padding:4px 10px;border-radius:12px;background:#F28C28;color:#fff;font-size:14px;font-weight:800;pointer-events:none;animation:xpUp .9s ease-out forwards}
+@keyframes xpUp{0%{opacity:0;transform:translateY(8px) scale(.9)}20%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-36px)}}
 
 /* 동작 줄이기 */
 .reduce .card-inner{transition:none!important}
@@ -342,13 +523,24 @@ button.srow:not(:disabled):active{background:var(--press)}
 <script>
 /* =====================================================================
    SignSwipe 인터랙티브 프로토타입
-   - 기준: docs/PRD-SRS.md v1.2 (8~11장)
-   - 간판 사진: assets/signs.webp, signs2.webp (여러 간판이 모인 이미지에서 칸별로 잘라 표시, 흰 라벨은 제외)
+   - 기준: docs/PRD-SRS.md v1.3 (8~11장)
+   - 간판 사진: assets/ 아래 이미지 (여러 간판이 모인 이미지는 칸별로 잘라 표시, 흰 라벨은 제외)
    - 학습 기록은 이 브라우저의 localStorage에만 저장 (Settings > Reset progress로 초기화)
    ===================================================================== */
-// 간판 사진 원본 (둘 다 1536×1024). 카드의 sheet 값으로 고른다
-const SHEETS = { 1: 'assets/signs.webp', 2: 'assets/signs2.webp' };
-const SPRITE = { W: 1536, H: 1024 };
+// 간판 사진 원본. 카드의 sheet 값으로 고른다 (W·H는 원본 px)
+const SHEETS = {
+  1: { src: 'assets/signs.webp', W: 1536, H: 1024 },
+  2: { src: 'assets/signs2.webp', W: 1536, H: 1024 },
+  3: { src: 'assets/signs3.webp', W: 1536, H: 1024 },
+  gate: { src: 'assets/gwanghwamun.webp', W: 1000, H: 666 },
+  passport: { src: 'assets/passport.jpg', W: 1080, H: 1440 },
+  tower: { src: 'assets/namsan-tower.webp', W: 741, H: 1259 },
+  river: { src: 'assets/hangang.jpg', W: 387, H: 516 },
+  4: { src: 'assets/signs4.webp', W: 1536, H: 1024 },
+  5: { src: 'assets/signs5.webp', W: 1536, H: 1024 },
+  6: { src: 'assets/signs6.webp', W: 1536, H: 1024 },
+  7: { src: 'assets/signs7.webp', W: 1536, H: 1024 },
+};
 
 // 12.2 카테고리 (short는 Topics 칩용 짧은 이름)
 const CATS = [
@@ -451,6 +643,327 @@ const CARDS = [
     tip: 'Look for 커트 (cut) and 펌 (perm) on the window.',
     tags: ['hair', 'haircut', 'beauty salon', 'barber'],
     crop: [490, 517, 320.8, 401], tile: [419, 517, 407, 401], hl: [561, 570, 184, 58] },
+  // ── 세 번째 사진 (signs3.webp, 카페는 이미 있어서 제외) ──
+  { id: 'food-002', sheet: 3, cat: 'food', order: 15, ko: '분식', rom: 'bunsik', meaning: 'Korean snack bar',
+    breakdown: [['분', 'flour'], ['식', 'food']],
+    context: 'On casual eateries selling 떡볶이 (spicy rice cakes), 김밥 (rice rolls) and 라면 (ramen).',
+    tip: 'Cheap and fast. You can often order by pointing at the menu on the wall.',
+    tags: ['street food', 'snack', 'tteokbokki', 'kimbap'],
+    crop: [92, 0, 336, 420], tile: [0, 0, 506, 420], hl: [190, 40, 186, 86] },
+  { id: 'food-003', sheet: 3, cat: 'food', order: 16, ko: '한식', rom: 'hansik', meaning: 'Korean food',
+    breakdown: [['한', 'Korean'], ['식', 'food']],
+    context: 'On restaurants serving Korean meals like 비빔밥 (bibimbap) and 불고기 (bulgogi).',
+    tip: 'Side dishes (반찬) usually come free, and you can ask for refills.',
+    tags: ['korean restaurant', 'bibimbap', 'bulgogi'],
+    crop: [644, 0, 336, 420], tile: [515, 0, 507, 420], hl: [740, 80, 146, 74] },
+  { id: 'service-002', sheet: 3, cat: 'service', order: 17, ko: '은행', rom: 'eunhaeng', meaning: 'Bank',
+    breakdown: [['은', 'silver'], ['행', 'firm']],
+    context: 'On bank branches. Look for 외환 (foreign exchange) if you need to change money.',
+    tip: 'Most banks close at 4 PM on weekdays and are closed on weekends.',
+    tags: ['atm', 'money', 'exchange'],
+    crop: [1112, 0, 336, 420], tile: [1029, 0, 507, 420], hl: [1205, 70, 156, 90] },
+  { id: 'transit-005', sheet: 3, cat: 'transit', order: 18, ko: '공항', rom: 'gonghang', meaning: 'Airport',
+    breakdown: [['공', 'air'], ['항', 'port']],
+    context: 'On road signs, subway lines and inside terminals, as in 인천공항 (Incheon Airport).',
+    tip: 'The AREX train runs between Seoul Station and Incheon Airport.',
+    tags: ['flight', 'plane', 'incheon', 'terminal'],
+    crop: [600, 516, 319.2, 399], tile: [515, 516, 507, 399], hl: [725, 555, 100, 54] },
+  { id: 'health-003', sheet: 3, cat: 'health', order: 19, ko: '경찰서', rom: 'gyeongchalseo', meaning: 'Police station',
+    breakdown: [['경찰', 'police'], ['서', 'office']],
+    context: 'On police stations. Smaller local posts may say 지구대 or 파출소.',
+    tip: 'In an emergency, call 112 for the police.',
+    tags: ['police', 'emergency', 'lost and found'],
+    crop: [1180, 516, 319.2, 399], tile: [1029, 516, 507, 399], hl: [1297, 583, 138, 50] },
+  // ── 단독 사진 ──
+  { id: 'stay-002', sheet: 'gate', cat: 'stay', order: 20, ko: '광화문', rom: 'Gwanghwamun', meaning: 'Gwanghwamun Gate',
+    breakdown: [['광화', 'spreading light'], ['문', 'gate']],
+    context: 'The main gate of Gyeongbokgung Palace in central Seoul. Its name board is written in hanja (Chinese characters): 光化門.',
+    tip: 'Old name boards are read from right to left. The nearest subway stop is 광화문역.',
+    tags: ['palace', 'gyeongbokgung', 'gate', 'landmark'],
+    crop: [297, 90, 400, 500], tile: [0, 0, 1000, 666], hl: [446, 229, 102, 36] },
+  { id: 'transit-006', sheet: 'passport', cat: 'transit', order: 21, ko: '여권', rom: 'yeogwon', meaning: 'Passport',
+    breakdown: [['여', 'travel'], ['권', 'document']],
+    context: 'At airport check-in, immigration and hotel front desks. Staff may say 여권 보여 주세요 (Please show your passport).',
+    tip: 'Show your passport at shops with a Tax Free sign to get a tax refund.',
+    tags: ['passport', 'immigration', 'id', 'tax free'],
+    crop: [0, 45, 1080, 1350], tile: [0, 0, 1080, 1440], hl: [372, 392, 190, 86],
+    // 표지의 영어 PASSPORT를 가리고 한글 여권을 표지 글씨처럼 얹는다 (한글을 보고 뜻을 맞히는 앱이므로)
+    overlay: { rect: [246, 384, 440, 100], text: '여권', bg: ['#1C2B42', '#2A4160'], color: '#D9B45A' } },
+  // ── 글자가 없는 풍경 사진: 관광지 안내 표지판(갈색 바탕·흰 글씨) 모양으로 한글을 얹는다 ──
+  { id: 'stay-003', sheet: 'tower', cat: 'stay', order: 22, ko: '남산타워', rom: 'namsan tawo', meaning: 'N Seoul Tower (Namsan Tower)',
+    breakdown: [['남산', 'Namsan (South Mountain)'], ['타워', 'tower']],
+    context: 'The landmark tower on top of Namsan in central Seoul. Its official name is N서울타워 (N Seoul Tower).',
+    tip: 'Take the Namsan cable car (남산 케이블카) or walk up. The view is best at sunset.',
+    tags: ['n seoul tower', 'seoul tower', 'namsan', 'landmark'],
+    crop: [0, 80, 741, 926.25], tile: [0, 0, 741, 1259], hl: [50, 250, 360, 96],
+    overlay: { rect: [50, 250, 360, 96], text: '남산타워', bg: '#6E3B22', color: '#FFFFFF', radius: 10, border: '#FFFFFF' } },
+  { id: 'stay-004', sheet: 'river', cat: 'stay', order: 23, ko: '한강', rom: 'hangang', meaning: 'Han River',
+    breakdown: [['한', 'great'], ['강', 'river']],
+    context: 'The wide river that runs through the middle of Seoul, lined with parks (한강공원) and bridges.',
+    tip: 'Rent a bike or have fried chicken delivered to a Han River park. It is a classic Seoul evening.',
+    tags: ['han river', 'river', 'hangang park', 'bridge'],
+    crop: [0, 16, 387, 483.75], tile: [0, 0, 387, 516], hl: [170, 84, 160, 68],
+    overlay: { rect: [170, 84, 160, 68], text: '한강', bg: '#6E3B22', color: '#FFFFFF', radius: 7, border: '#FFFFFF' } },
+  // ── 네 번째 사진 (signs4.webp). 흰 라벨이 아니라 사진 속 글자를 학습 단어로 쓴다 ──
+  { id: 'transit-007', sheet: 4, cat: 'transit', order: 24, ko: '택시 승강장', rom: 'taeksi seunggangjang', meaning: 'Taxi stand',
+    breakdown: [['택시', 'taxi'], ['승강장', 'boarding area']],
+    context: 'At airports, train stations and large hotels, where taxis line up for passengers.',
+    tip: 'Show the driver your destination written in Korean. The Kakao T app also works here.',
+    tags: ['taxi', 'cab', 'taxi rank'],
+    crop: [246, 1, 223.2, 279], tile: [4, 1, 507, 279], hl: [266, 16, 184, 48] },
+  { id: 'food-004', sheet: 4, cat: 'food', order: 25, ko: '메뉴', rom: 'menyu', meaning: 'Menu',
+    breakdown: [],
+    context: 'On restaurant menus and on boards outside cafes and eateries.',
+    tip: 'Point at the menu and say 이거 주세요 (igeo juseyo, "this one, please").',
+    tags: ['menu', 'food list'],
+    crop: [648, 1, 223.2, 279], tile: [523, 1, 493, 279], hl: [706, 14, 90, 44] },
+  { id: 'store-003', sheet: 4, cat: 'store', order: 26, ko: '영수증', rom: 'yeongsujeung', meaning: 'Receipt',
+    breakdown: [['영수', 'receiving money'], ['증', 'proof']],
+    context: 'Printed after you pay at shops and restaurants. Cashiers may ask 영수증 드릴까요? (Do you want the receipt?)',
+    tip: 'To ask for the bill at a restaurant, say 계산서 주세요 (gyesanseo juseyo).',
+    tags: ['receipt', 'bill', 'check'],
+    crop: [1146, 1, 223.2, 279], tile: [1027, 1, 507, 279], hl: [1209, 14, 98, 42] },
+  { id: 'food-005', sheet: 4, cat: 'food', order: 27, ko: '물', rom: 'mul', meaning: 'Water',
+    breakdown: [],
+    context: 'On bottles, menus and water dispensers. Restaurants usually serve 물 for free.',
+    tip: 'If you see 물은 셀프, the water is self-service.',
+    tags: ['water', 'drink', 'bottle'],
+    crop: [161, 352, 201.6, 252], tile: [4, 352, 507, 252], hl: [216, 480, 94, 42],
+    // 상표명(삼다수) 자리를 일반 단어 물로 덮는다
+    overlay: { rect: [216, 480, 94, 42], text: '물', bg: '#F2F7FC', color: '#1D4FA8', radius: 18 } },
+  { id: 'stay-005', sheet: 4, cat: 'stay', order: 28, ko: '지도', rom: 'jido', meaning: 'Map',
+    breakdown: [['지', 'land'], ['도', 'drawing']],
+    context: 'On tourist maps and information boards, as in 서울 관광 지도 (Seoul tourist map).',
+    tip: 'Korean map apps like Naver Map and Kakao Map work better here than global ones.',
+    tags: ['map', 'tourist map'],
+    crop: [545, 352, 201.6, 252], tile: [523, 352, 493, 252], hl: [652, 372, 40, 28] },
+  { id: 'transit-008', sheet: 4, cat: 'transit', order: 29, ko: '매표소', rom: 'maepyoso', meaning: 'Ticket office',
+    breakdown: [['매표', 'selling tickets'], ['소', 'place']],
+    context: 'At train stations, bus terminals, museums and theme parks.',
+    tip: 'Most stations also have ticket machines (발매기) with an English menu.',
+    tags: ['ticket', 'box office', 'ticket booth'],
+    crop: [1199, 352, 201.6, 252], tile: [1027, 352, 507, 252], hl: [1233, 368, 134, 46] },
+  { id: 'stay-006', sheet: 4, cat: 'stay', order: 30, ko: '체크인', rom: 'chekeuin', meaning: 'Check-in',
+    breakdown: [],
+    context: 'At hotel front desks and airport counters. It is the English word written in Hangul.',
+    tip: 'Hotel check-in is often at 3 PM, but most hotels will hold your bags if you arrive early.',
+    tags: ['check in', 'hotel', 'front desk'],
+    crop: [128, 678, 212.8, 266], tile: [4, 678, 507, 266], hl: [172, 752, 124, 34],
+    // 영어 Check-in(벽 글씨·책상 명패)을 한글로 덮는다
+    overlay: [
+      { rect: [172, 752, 124, 34], text: '체크인', bg: ['#593516', '#603817'], color: '#F1E6D2', weight: 600, size: .8 },
+      { rect: [124, 872, 64, 26], text: '체크인', bg: '#C99D65', color: '#2B2118', weight: 600, size: .66 },
+    ] },
+  { id: 'stay-007', sheet: 4, cat: 'stay', order: 31, ko: '체크아웃', rom: 'chekeuaut', meaning: 'Check-out',
+    breakdown: [],
+    context: 'At hotel front desks. Check-out time is usually 11 AM or noon.',
+    tip: 'To ask for a later check-out, say 레이트 체크아웃 돼요? (Is late check-out possible?)',
+    tags: ['check out', 'hotel', 'front desk'],
+    crop: [663, 678, 212.8, 266], tile: [523, 678, 493, 266], hl: [718, 777, 110, 32],
+    overlay: [
+      { rect: [718, 777, 110, 32], text: '체크아웃', bg: '#4E321B', color: '#F1E6D2', weight: 600, size: .8 },
+      { rect: [714, 861, 92, 26], text: '체크아웃', bg: '#D7C0A0', color: '#2B2118', weight: 600, size: .66 },
+    ] },
+  { id: 'facility-002', sheet: 4, cat: 'facility', order: 32, ko: '화장실', rom: 'hwajangsil', meaning: 'Restroom',
+    breakdown: [['화장', 'grooming'], ['실', 'room']],
+    context: 'In stations, malls and building hallways. 남자 (men) and 여자 (women) signs point the way.',
+    tip: 'Subway stations almost always have free restrooms.',
+    tags: ['toilet', 'bathroom', 'wc'],
+    crop: [1153, 678, 212.8, 266], tile: [1027, 678, 507, 266], hl: [1208, 702, 98, 42] },
+  // ── 다섯 번째 사진 (signs5.webp, 4열 × 2행). 사진 속 영어는 같은 색으로 덮고, 글자 없는 사진은 관광 안내 표지판을 얹는다 ──
+  { id: 'service-003', sheet: 5, cat: 'service', order: 33, ko: '시청', rom: 'sicheong', meaning: 'City hall',
+    breakdown: [['시', 'city'], ['청', 'government office']],
+    context: 'On city government buildings. 서울시청 (Seoul City Hall) faces Seoul Plaza in the city center.',
+    tip: 'District offices are called 구청 (gucheong), as in 강남구청.',
+    tags: ['city hall', 'government', 'seoul city hall'],
+    // 아래 표석의 영어(Seoul City Hall)가 보이지 않도록 건물 간판까지만 자른다
+    crop: [30, 9, 260, 325], tile: [8, 9, 373, 497], hl: [161, 76, 66, 46] },
+  { id: 'facility-003', sheet: 5, cat: 'facility', order: 34, ko: '안내소', rom: 'annaeso', meaning: 'Information center',
+    breakdown: [['안내', 'guidance'], ['소', 'place']],
+    context: 'At stations, airports, tourist spots and malls. Look for the "i" symbol.',
+    tip: 'Tourist information centers are called 관광안내소. You can also call 1330 for travel help in English.',
+    tags: ['information', 'info desk', 'tourist information', 'help desk'],
+    crop: [408, 9, 336.8, 421], tile: [390, 9, 373, 497], hl: [570, 84, 121, 40],
+    overlay: { rect: [568, 121, 124, 31], text: '', bg: ['#284478', '#1F386A'], color: '#FFFFFF' } },
+  { id: 'health-004', sheet: 5, cat: 'health', order: 35, ko: '소방서', rom: 'sobangseo', meaning: 'Fire station',
+    breakdown: [['소방', 'firefighting'], ['서', 'station']],
+    context: 'On fire station buildings. Fire trucks are marked 119, the number for fire and ambulance.',
+    tip: 'Call 119 for fire or medical emergencies and 112 for the police.',
+    tags: ['fire station', 'fire', 'firefighter', '119'],
+    crop: [790, 9, 336.8, 421], tile: [772, 9, 373, 497], hl: [936, 79, 150, 61] },
+  { id: 'notice-003', sheet: 5, cat: 'notice', order: 36, ko: '출입금지', rom: 'churip geumji', meaning: 'No entry',
+    breakdown: [['출입', 'going in and out'], ['금지', 'prohibited']],
+    context: 'On fences, construction sites and doors that visitors may not use.',
+    tip: 'You will also see 관계자 외 출입금지, meaning "Authorized personnel only".',
+    tags: ['no entry', 'keep out', 'do not enter', 'restricted'],
+    crop: [1173, 9, 336.8, 421], tile: [1155, 9, 373, 497], hl: [1268, 319, 170, 41],
+    overlay: { rect: [1284, 366, 141, 33], text: '', bg: ['#C80201', '#BA0201'], color: '#FFFFFF' } },
+  { id: 'facility-004', sheet: 5, cat: 'facility', order: 37, ko: '도서관', rom: 'doseogwan', meaning: 'Library',
+    breakdown: [['도서', 'books'], ['관', 'building']],
+    context: 'On public libraries and university libraries.',
+    tip: 'Many public libraries are free to enter and have quiet reading rooms (열람실).',
+    tags: ['library', 'books'],
+    crop: [33, 517, 322.4, 403], tile: [8, 517, 373, 482], hl: [179, 587, 154, 59] },
+  { id: 'facility-005', sheet: 5, cat: 'facility', order: 38, ko: '학교', rom: 'hakgyo', meaning: 'School',
+    breakdown: [['학', 'learning'], ['교', 'school']],
+    context: 'On school gates and buildings. 초등학교 is elementary school, 중학교 middle school and 고등학교 high school.',
+    tip: 'Text on tall stone pillars is written top to bottom, so read 학 then 교.',
+    tags: ['school', 'elementary school', 'high school'],
+    crop: [415, 517, 322.4, 403], tile: [390, 517, 373, 482], hl: [446, 765, 55, 84] },
+  { id: 'stay-008', sheet: 5, cat: 'stay', order: 39, ko: '놀이공원', rom: 'nori gongwon', meaning: 'Amusement park',
+    breakdown: [['놀이', 'play'], ['공원', 'park']],
+    context: 'Theme parks with rides, such as Lotte World in Seoul and Everland near Yongin.',
+    tip: 'A 자유이용권 is an all-day pass that covers every ride.',
+    tags: ['amusement park', 'theme park', 'rides'],
+    crop: [797, 517, 322.4, 403], tile: [772, 517, 373, 482], hl: [818, 846, 180, 56],
+    overlay: { rect: [818, 846, 180, 56], text: '놀이공원', bg: '#6E3B22', color: '#FFFFFF', radius: 8, border: '#FFFFFF' } },
+  { id: 'transit-009', sheet: 5, cat: 'transit', order: 40, ko: '다리', rom: 'dari', meaning: 'Bridge',
+    breakdown: [],
+    context: 'Bridges over rivers and roads. In names it usually becomes 대교 (big bridge), as in 한강대교.',
+    tip: '다리 also means "leg", so the meaning depends on context.',
+    tags: ['bridge', 'river', 'overpass'],
+    crop: [1180, 517, 322.4, 403], tile: [1155, 517, 373, 482], hl: [1192, 540, 120, 56],
+    overlay: { rect: [1192, 540, 120, 56], text: '다리', bg: '#6E3B22', color: '#FFFFFF', radius: 8, border: '#FFFFFF' } },
+  // ── 여섯 번째 사진 (signs6.webp, 4열 × 3행) · 일곱 번째 사진 (signs7.webp, 4열 × 2행). 영어·상표는 같은 색으로 덮는다 ──
+  { id: 'service-004', sheet: 6, cat: 'service', order: 41, ko: '우체국', rom: 'ucheguk', meaning: 'Post office',
+    breakdown: [['우체', 'mail'], ['국', 'office']],
+    context: 'On post offices, marked with a red swallow logo. You can send letters and parcels home from here.',
+    tip: 'Post offices also sell boxes and tape, and many have an ATM inside.',
+    tags: ['post office', 'mail', 'parcel', 'korea post'],
+    crop: [100, 2, 220.8, 276], tile: [2, 2, 381, 336], hl: [182, 42, 129, 58],
+    overlay: { rect: [194, 96, 106, 31], text: '', bg: ['#FC2B1D', '#FE2A20'], color: '#FFFFFF' } },
+  { id: 'health-005', sheet: 6, cat: 'health', order: 42, ko: '보건소', rom: 'bogeonso', meaning: 'Public health center',
+    breakdown: [['보건', 'health care'], ['소', 'place']],
+    context: 'A public health clinic run by the local district. It offers vaccinations and basic medical services.',
+    tip: 'For an emergency, go to a hospital emergency room (응급실) instead.',
+    tags: ['health center', 'clinic', 'public health'],
+    crop: [495, 2, 220.8, 276], tile: [387, 2, 377, 336], hl: [552, 55, 147, 47],
+    overlay: { rect: [559, 108, 133, 24], text: '', bg: ['#E0DCE2', '#DFDAE0'], color: '#FFFFFF' } },
+  { id: 'facility-006', sheet: 6, cat: 'facility', order: 43, ko: '비상구', rom: 'bisanggu', meaning: 'Emergency exit',
+    breakdown: [['비상', 'emergency'], ['구', 'opening']],
+    context: 'On green signs over doors and stairways in buildings, stations and theaters.',
+    tip: 'An ordinary exit is 출구. 비상구 is only for emergencies.',
+    tags: ['emergency exit', 'fire exit', 'exit'],
+    crop: [915, 2, 220.8, 276], tile: [771, 2, 378, 336], hl: [979, 105, 143, 53],
+    overlay: { rect: [1013, 168, 82, 34], text: '', bg: ['#009657', '#03834C'], color: '#FFFFFF' } },
+  { id: 'service-005', sheet: 6, cat: 'service', order: 44, ko: '현금인출기', rom: 'hyeongeum inchulgi', meaning: 'ATM',
+    breakdown: [['현금', 'cash'], ['인출', 'withdrawal'], ['기', 'machine']],
+    context: 'On cash machines in banks, subway stations and convenience stores.',
+    tip: 'Look for machines marked "Global" or "Foreign Card" to use an overseas card.',
+    tags: ['atm', 'cash machine', 'withdraw'],
+    crop: [1270, 2, 220.8, 276], tile: [1156, 2, 378, 336], hl: [1313, 34, 140, 32],
+    overlay: { rect: [1348, 72, 56, 23], text: '', bg: ['#106AD0', '#0669D0'], color: '#FFFFFF' } },
+  { id: 'facility-007', sheet: 6, cat: 'facility', order: 45, ko: '사물함', rom: 'samulham', meaning: 'Locker',
+    breakdown: [['사물', 'personal things'], ['함', 'box']],
+    context: 'Coin and card lockers in subway stations, train stations and tourist spots.',
+    tip: 'Many station lockers take a transit card or show an English menu on the screen.',
+    tags: ['locker', 'storage', 'luggage'],
+    crop: [124, 345, 207.2, 259], tile: [2, 345, 381, 319], hl: [171, 369, 117, 40] },
+  { id: 'transit-010', sheet: 6, cat: 'transit', order: 46, ko: '교통카드', rom: 'gyotong kadeu', meaning: 'Transit card',
+    breakdown: [['교통', 'transportation'], ['카드', 'card']],
+    context: 'A rechargeable card for subways, buses and taxis. You tap it at the gate when you get on and off.',
+    tip: 'Buy and top up (충전) a card at convenience stores or station machines.',
+    tags: ['transit card', 't-money', 'subway card', 'bus card'],
+    crop: [496, 345, 207.2, 259], tile: [387, 345, 377, 319], hl: [506, 356, 150, 46],
+    overlay: [
+      { rect: [557, 476, 91, 42], text: '', bg: ['#563CA2', '#573496'], color: '#FFFFFF' },
+      { rect: [506, 356, 150, 46], text: '교통카드', bg: '#1F3A6E', color: '#FFFFFF', radius: 8, border: '#FFFFFF' },
+    ] },
+  { id: 'store-004', sheet: 6, cat: 'store', order: 47, ko: '매진', rom: 'maejin', meaning: 'Sold out',
+    breakdown: [['매', 'selling'], ['진', 'used up']],
+    context: 'On shop windows, ticket offices and menus when an item or ticket is all gone.',
+    tip: 'At ticket offices, 매진 means no seats are left for that time.',
+    tags: ['sold out', 'out of stock', 'no tickets'],
+    crop: [858, 345, 207.2, 259], tile: [771, 345, 378, 319], hl: [888, 419, 153, 74] },
+  { id: 'notice-004', sheet: 6, cat: 'notice', order: 48, ko: '휴업', rom: 'hyueop', meaning: 'Closed (day off)',
+    breakdown: [['휴', 'rest'], ['업', 'business']],
+    context: 'On shop doors when the business is closed for the day or for a holiday.',
+    tip: '정기휴일 means a regular closing day, such as every Monday.',
+    tags: ['closed', 'day off', 'holiday'],
+    crop: [1246, 345, 207.2, 259], tile: [1156, 345, 378, 319], hl: [1276, 437, 150, 73] },
+  { id: 'notice-005', sheet: 6, cat: 'notice', order: 49, ko: '영업', rom: 'yeongeop', meaning: 'Open (for business)',
+    breakdown: [['영', 'run'], ['업', 'business']],
+    context: 'On shop doors and signs. 영업중 means "Open now" and 영업시간 means business hours.',
+    tip: '24시간 영업 means open 24 hours.',
+    tags: ['open', 'business hours', 'open now'],
+    crop: [90, 672, 215.2, 269], tile: [2, 672, 381, 334], hl: [96, 742, 204, 98] },
+  { id: 'store-005', sheet: 6, cat: 'store', order: 50, ko: '할인', rom: 'harin', meaning: 'Discount',
+    breakdown: [['할', 'cut'], ['인', 'pull down']],
+    context: 'On price tags and shop windows, often with a percentage such as 30% 할인.',
+    tip: '세일 is also common and means the same thing.',
+    tags: ['discount', 'sale', 'percent off'],
+    crop: [482, 672, 215.2, 269], tile: [387, 672, 377, 334], hl: [494, 735, 191, 99],
+    overlay: { rect: [512, 843, 165, 70], text: '', bg: ['#F8211A', '#F72623'], color: '#FFFFFF' } },
+  { id: 'store-006', sheet: 6, cat: 'store', order: 51, ko: '환불', rom: 'hwanbul', meaning: 'Refund',
+    breakdown: [['환', 'return'], ['불', 'payment']],
+    context: 'At shop counters and on receipts that explain the return policy.',
+    tip: 'Keep your receipt (영수증). Most shops need it for a refund.',
+    tags: ['refund', 'money back', 'return'],
+    crop: [925, 672, 215.2, 269], tile: [771, 672, 378, 334], hl: [971, 756, 126, 79] },
+  { id: 'store-007', sheet: 6, cat: 'store', order: 52, ko: '교환', rom: 'gyohwan', meaning: 'Exchange',
+    breakdown: [['교', 'swap'], ['환', 'change']],
+    context: 'At shop counters, for swapping an item for another size or color.',
+    tip: '교환·환불 불가 means no exchanges or refunds.',
+    tags: ['exchange', 'swap', 'return'],
+    crop: [1307, 672, 215.2, 269], tile: [1156, 672, 378, 334], hl: [1351, 753, 128, 72] },
+  { id: 'store-008', sheet: 7, cat: 'store', order: 53, ko: '현금', rom: 'hyeongeum', meaning: 'Cash',
+    breakdown: [['현', 'present'], ['금', 'money']],
+    context: 'At counters and on signs such as 현금 결제 (cash payment) or 현금만 (cash only).',
+    tip: 'Some buses no longer take cash, so carry a transit card too.',
+    tags: ['cash', 'money', 'won', 'bills'],
+    crop: [25, 5, 336, 420], tile: [6, 5, 375, 503], hl: [210, 24, 140, 54],
+    overlay: { rect: [210, 24, 140, 54], text: '현금', bg: '#1F3A6E', color: '#FFFFFF', radius: 8, border: '#FFFFFF' } },
+  { id: 'store-009', sheet: 7, cat: 'store', order: 54, ko: '신용카드', rom: 'sinyong kadeu', meaning: 'Credit card',
+    breakdown: [['신용', 'credit'], ['카드', 'card']],
+    context: 'At card readers and shop counters. Almost every shop and taxi in Korea accepts cards.',
+    tip: 'Cashiers may ask 일시불이요? (paying in full?). Just say 네 (yes).',
+    tags: ['credit card', 'card', 'pay by card'],
+    crop: [408, 5, 336, 420], tile: [388, 5, 377, 503], hl: [420, 22, 170, 54],
+    overlay: [
+      { rect: [443, 156, 108, 35], text: '', bg: ['#0349A8', '#0E59B9'], color: '#FFFFFF', radius: 4 },
+      { rect: [628, 249, 78, 38], text: '', bg: ['#014395', '#053C7E'], color: '#FFFFFF', radius: 4 },
+      { rect: [420, 22, 170, 54], text: '신용카드', bg: '#1F3A6E', color: '#FFFFFF', radius: 8, border: '#FFFFFF' },
+    ] },
+  { id: 'service-006', sheet: 7, cat: 'service', order: 55, ko: '서명', rom: 'seomyeong', meaning: 'Signature',
+    breakdown: [['서', 'write'], ['명', 'name']],
+    context: 'On forms, receipts and card payment screens. 여기에 서명해 주세요 means "Please sign here".',
+    tip: 'Many card readers ask you to sign on the screen with your finger.',
+    tags: ['signature', 'sign here', 'autograph'],
+    crop: [790, 5, 336, 420], tile: [771, 5, 378, 503], hl: [800, 22, 120, 54],
+    overlay: { rect: [800, 22, 120, 54], text: '서명', bg: '#1F3A6E', color: '#FFFFFF', radius: 8, border: '#FFFFFF' } },
+  { id: 'stay-009', sheet: 7, cat: 'stay', order: 56, ko: '충전기', rom: 'chungjeongi', meaning: 'Charger',
+    breakdown: [['충전', 'charging'], ['기', 'device']],
+    context: 'At cafes, hotels and stations. Phone charging stations are labeled 충전.',
+    tip: 'Korea uses 220V and round two-pin plugs (Type C/F), so bring an adapter.',
+    tags: ['charger', 'phone charger', 'charging'],
+    crop: [1175, 5, 336, 420], tile: [1156, 5, 376, 503], hl: [1180, 330, 150, 54],
+    overlay: { rect: [1180, 330, 150, 54], text: '충전기', bg: '#1F3A6E', color: '#FFFFFF', radius: 8, border: '#FFFFFF' } },
+  { id: 'stay-010', sheet: 7, cat: 'stay', order: 57, ko: '비밀번호', rom: 'bimilbeonho', meaning: 'Password (PIN)',
+    breakdown: [['비밀', 'secret'], ['번호', 'number']],
+    context: 'On door locks, Wi-Fi notices and card machines. Wi-Fi signs often show 비밀번호: followed by the code.',
+    tip: 'Many Korean homes and guesthouses use a keypad door lock instead of a key.',
+    tags: ['password', 'pin', 'code', 'wifi password'],
+    crop: [30, 513, 327.2, 409], tile: [6, 513, 375, 493], hl: [36, 530, 150, 52],
+    overlay: { rect: [36, 530, 150, 52], text: '비밀번호', bg: '#1F3A6E', color: '#FFFFFF', radius: 8, border: '#FFFFFF' } },
+  { id: 'facility-008', sheet: 7, cat: 'facility', order: 58, ko: '경비실', rom: 'gyeongbisil', meaning: 'Security office',
+    breakdown: [['경비', 'guarding'], ['실', 'room']],
+    context: 'At the entrance of apartment complexes and office buildings, where the security guard works.',
+    tip: 'Apartment guards often keep parcels for residents.',
+    tags: ['security office', 'guard', 'security'],
+    crop: [412, 513, 327.2, 409], tile: [388, 513, 377, 493], hl: [510, 553, 158, 67] },
+  { id: 'notice-006', sheet: 7, cat: 'notice', order: 59, ko: '공사', rom: 'gongsa', meaning: 'Construction',
+    breakdown: [['공', 'work'], ['사', 'matter']],
+    context: 'On construction sites and road works. 공사중 means "under construction".',
+    tip: 'If a station exit says 공사중, use another exit.',
+    tags: ['construction', 'road work', 'under construction'],
+    crop: [796, 513, 327.2, 409], tile: [771, 513, 378, 493], hl: [806, 528, 120, 54],
+    overlay: { rect: [806, 528, 120, 54], text: '공사', bg: '#FFC400', color: '#1A1A1A', radius: 6, border: '#1A1A1A' } },
+  { id: 'store-010', sheet: 7, cat: 'store', order: 60, ko: '무료', rom: 'muryo', meaning: 'Free (of charge)',
+    breakdown: [['무', 'without'], ['료', 'fee']],
+    context: 'On signs for free samples, free Wi-Fi (무료 와이파이) and free entry.',
+    tip: '유료 is the opposite and means "paid".',
+    tags: ['free', 'no charge', 'complimentary'],
+    crop: [1180, 513, 327.2, 409], tile: [1156, 513, 376, 493], hl: [1239, 685, 238, 110] },
 ];
 const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
 // 온보딩 연습 카드 (FR-02, 기록에 반영하지 않음). 사진은 출구 카드의 것을 함께 쓴다
@@ -458,24 +971,22 @@ const PRACTICE = { ko: '출구', rom: 'chulgu', meaning: 'Exit' };
 
 /* ───────────── 저장 (브라우저에만, 실패해도 동작) ───────────── */
 const STORE_KEY = 'signswipe-proto-v1';
-const DEFAULT_SETTINGS = { sessionLength: 20, newPerDay: 15, topics: [], romanization: true, autoplay: false, haptics: true, reminder: false, reminderTime: '09:00', theme: 'system' };
-const freshState = () => ({ onboarded: false, settings: { ...DEFAULT_SETTINGS }, progress: {}, log: [], sessionsCompleted: 0, dayOffset: 0, lastSummary: null });
+const DEFAULT_SETTINGS = { topics: [], romanization: true, autoplay: false, haptics: false, darkMode: false };
+const freshState = () => ({ onboarded: false, settings: { ...DEFAULT_SETTINGS }, progress: {}, log: [], sessionsCompleted: 0, dayOffset: 0, lastSummary: null,
+  quiz: { history: [], best: null }, pet: { xp: 0, history: [], lastBonusDate: null, animal: null, look: null } });
 let S = freshState();
 try { const raw = localStorage.getItem(STORE_KEY); if (raw) { S = { ...freshState(), ...JSON.parse(raw) }; S.settings = { ...DEFAULT_SETTINGS, ...S.settings }; } } catch (e) {}
 function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {} }
 
 // 상태 확인용 옵션 (화면 UI 없음, 기본값 꺼짐). reduce는 시스템 "동작 줄이기" 설정을 따름
-const SIM = { photoFail: false, permDenied: false, talkback: false, reduce: matchMedia('(prefers-reduced-motion: reduce)').matches };
+const SIM = { photoFail: false, talkback: false, reduce: matchMedia('(prefers-reduced-motion: reduce)').matches };
 
 /* ───────────── 테마 (Settings > Theme) ───────────── */
-const THEME_LABEL = { system: 'System default', light: 'Light', dark: 'Dark' };
-const darkMQ = matchMedia('(prefers-color-scheme: dark)');
-function applyTheme() {
-  const dark = S.settings.theme === 'dark' || (S.settings.theme === 'system' && darkMQ.matches);
+function applyTheme() { // 기본은 라이트, Settings > Dark mode를 켜면 다크
+  const dark = S.settings.darkMode;
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.querySelector('meta[name="color-scheme"]').content = dark ? 'dark' : 'light';
 }
-darkMQ.addEventListener('change', applyTheme);
 
 /* ───────────── 시간 ───────────── */
 const DAY = 86400000;
@@ -495,37 +1006,51 @@ const status = id => { const b = prog(id).box; return b === 0 ? 'new' : b >= 4 ?
 const STATUS_LABEL = { new: 'New', learning: 'Learning', mastered: 'Mastered' };
 const needsReview = id => { const p = prog(id); return p.box >= 1 && (p.box <= 1 || p.lastResult === 'AGAIN'); };
 
-function nextState(p, result, revealed) {
+// 9.2: Know를 누르면 바로 익힘(Mastered, box 4). 이미 익힌 카드는 한 단계 더(box 5)
+function nextState(p, result) {
   if (result === 'AGAIN') return { box: 1, due: dueAt(1) };
-  const box = p.box === 0 ? (revealed ? 1 : 3) : Math.min(5, p.box + 1);
+  const box = Math.min(5, Math.max(4, p.box + 1));
   return { box, due: dueAt(INTERVAL[box]) };
 }
-const introducedToday = () => CARDS.filter(c => prog(c.id).introduced === today()).length;
-const newRemaining = () => Math.max(0, S.settings.newPerDay - introducedToday());
+// 학습은 10장 단위로 한다. 하루 한도는 없어서 원하는 만큼 이어서 학습할 수 있다 (FR-21, FR-23)
+const SET_SIZE = 10;
+// 단어 세트: 카드를 출제 순서대로 10장씩 묶는다 (Set 1 = 1~10번, …)
+function wordSets() {
+  const ids = [...CARDS].sort((a, b) => a.order - b.order).map(c => c.id), sets = [];
+  for (let i = 0; i < ids.length; i += SET_SIZE) sets.push(ids.slice(i, i + SET_SIZE));
+  return sets;
+}
 const isDue = id => { const p = prog(id); return p.box >= 1 && p.due <= nowMs(); };
 const minutes = n => Math.max(1, Math.ceil(n * 12 / 60));
 
-function todayPlan() {
-  const N = S.settings.sessionLength;
-  const reviews = Math.min(N, CARDS.filter(c => isDue(c.id)).length);
-  const newAvail = CARDS.filter(c => prog(c.id).box === 0).length;
-  const fresh = Math.min(N - reviews, newRemaining(), newAvail);
-  return { reviews, fresh, total: reviews + fresh };
+// 지금 학습할 세트: 아직 학습하지 않은 카드가 남은 첫 세트 (모두 학습했으면 null)
+function currentSet() { const i = wordSets().findIndex(ids => ids.some(id => prog(id).box === 0)); return i < 0 ? null : i; }
+const dueCount = () => CARDS.filter(c => isDue(c.id)).length;
+// 요약 화면의 이어서 하기: 방금 한 세트의 다음 세트 → 남은 첫 세트 → (모두 끝났으면) 같은 세트 다시 / 추가 연습
+function nextAfter(r) {
+  const sets = wordSets(), cur = currentSet();
+  if (r.type === 'SET' && r.set + 1 < sets.length) return { label: 'Next set', icon: 'skip_next', set: r.set + 1 };
+  if (cur != null) return { label: 'Next set', icon: 'skip_next', set: cur };
+  if (r.type === 'SET') return { label: 'Study again', icon: 'refresh', set: r.set };
+  return { label: 'Extra practice', icon: 'bolt', set: null };
 }
 
 // 9.3 세션 구성
 function buildSession(type, ids = null) {
-  const N = S.settings.sessionLength;
+  const N = SET_SIZE;
   const pool = ids ? CARDS.filter(c => ids.includes(c.id)) : CARDS;
   let reviews = pool.filter(c => isDue(c.id)).sort((a, b) => prog(a.id).due - prog(b.id).due || prog(a.id).box - prog(b.id).box).slice(0, N);
-  let room = N - reviews.length;
-  if (type === 'DAILY') room = Math.min(room, newRemaining());
+  const room = N - reviews.length;
   const topics = S.settings.topics;
-  const news = pool.filter(c => prog(c.id).box === 0)
+  const news = type === 'REVIEW' ? [] : pool.filter(c => prog(c.id).box === 0)
     .sort((a, b) => (topics.length ? topics.includes(b.cat) - topics.includes(a.cat) : 0) || a.order - b.order)
     .slice(0, Math.max(0, room));
   const advanced = [];
-  if (type !== 'DAILY' && reviews.length + news.length === 0) { // 9.3-5: 범위 안이 모두 미래 복습이면 앞당겨 출제
+  if (type === 'SET') { // 세트 학습: 세트의 모든 카드를 본다. 아직 복습할 때가 안 된 카드는 앞당겨 출제
+    const ahead = pool.filter(c => prog(c.id).box >= 1 && !isDue(c.id)).sort((a, b) => prog(a.id).due - prog(b.id).due).slice(0, N - reviews.length - news.length);
+    ahead.forEach(c => advanced.push(c.id));
+    reviews = [...reviews, ...ahead];
+  } else if (type !== 'DAILY' && type !== 'REVIEW' && reviews.length + news.length === 0) { // 9.3-5: 범위 안이 모두 미래 복습이면 앞당겨 출제
     reviews = pool.filter(c => prog(c.id).box >= 1).sort((a, b) => prog(a.id).due - prog(b.id).due).slice(0, N);
     reviews.forEach(c => advanced.push(c.id));
   }
@@ -539,7 +1064,7 @@ function buildSession(type, ids = null) {
   if (!queue.length) return null;
   return {
     type, ids, queue: queue.map(c => ({ id: c.id, requeue: false })), idx: 0, N: queue.length,
-    advanced, mode: 'front', judged: [], requeued: [], history: [], know: 0, again: 0,
+    advanced, mode: 'front', judged: [], requeued: [], history: [], know: 0, again: 0, xpGained: 0, lvStart: petLevel().lv,
     startBoxes: Object.fromEntries(CARDS.map(c => [c.id, prog(c.id).box])), startedAt: Date.now(),
   };
 }
@@ -568,8 +1093,10 @@ function back() {
   if (UI.dialog) { closeDialog(); return; }
   if (UI.sheet) { UI.sheet = null; renderSheet(); return; }
   const r = route();
-  if (r.name === 'session') { openDialog({ type: 'endSession' }); return; }
+  if (r.name === 'session') { exitSession(); return; }
   if (r.name === 'summary') { finishToHome(); return; }
+  if (r.name === 'quiz') { if (quiz && quiz.answers.length) openDialog({ type: 'endQuiz' }); else closeQuiz(); return; }
+  if (r.name === 'quizResult') { closeQuiz(); return; }
   if (r.name === 'onboarding') { if (UI.obPage > 0) { UI.obPage--; UI.practiceDone = false; render(); } return; }
   if (r.name === 'topics' && r.mode === 'onboarding') { UI.overlay = [{ name: 'onboarding', full: true }]; UI.obPage = 2; UI.practiceDone = false; render(); return; }
   if (UI.overlay.length) { UI.overlay.pop(); render(); return; }
@@ -587,11 +1114,45 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 function photo(card, { rect = card.crop, hl = true, cls = '', style = '' } = {}) {
   if (SIM.photoFail) return `<div class="photo ${cls}" style="${style}"><div class="fallback">${ic('image_not_supported')}<div class="ko">${card.ko}</div><div class="t-caption">Photo unavailable</div></div></div>`;
   const [sx, sy, sw, sh] = rect;
-  const bg = `background-image:url(${SHEETS[card.sheet || 1]});background-size:${SPRITE.W / sw * 100}% ${SPRITE.H / sh * 100}%;background-position:${sx / (SPRITE.W - sw) * 100}% ${sy / (SPRITE.H - sh) * 100}%;`;
+  const { src, W, H } = SHEETS[card.sheet || 1];
+  const pos = (o, full, part) => full - part > 0.5 ? o / (full - part) * 100 : 0; // 원본 전체 폭/높이를 쓰면 0%
+  const bg = `background-image:url(${src});background-size:${W / sw * 100}% ${H / sh * 100}%;background-position:${pos(sx, W, sw)}% ${pos(sy, H, sh)}%;`;
   const [hx, hy, hw, hh] = card.hl;
   const box = hl ? `<div class="hl" style="left:calc(${(hx - sx) / sw * 100}% - 4px);top:calc(${(hy - sy) / sh * 100}% - 4px);width:calc(${hw / sw * 100}% + 8px);height:calc(${hh / sh * 100}% + 8px)"></div>` : '';
-  return `<div class="photo ${cls}" role="img" aria-label="Sign: ${card.ko}" style="${bg}${style}">${box}</div>`;
+  // 사진 위에 글자를 덮어 쓰는 영역 (SVG라 카드·썸네일·뷰어 어디서나 같은 비율로 커짐). 한 카드에 여러 개 가능
+  const cover = [].concat(card.overlay || []).map((o, i) => {
+    const { rect: [ox, oy, ow, oh], text, bg: obg, color, radius = 0, border, weight = 800, size = .74 } = o;
+    const gid = `og-${card.id}-${i}`;
+    const frame = border ? `<rect x="${oh * .07}" y="${oh * .07}" width="${ow - oh * .14}" height="${oh * .86}" rx="${radius * .7}" fill="none" stroke="${border}" stroke-width="${oh * .03}"/>` : '';
+    return `<svg class="ovl" viewBox="0 0 ${ow} ${oh}" preserveAspectRatio="none" style="left:${(ox - sx) / sw * 100}%;top:${(oy - sy) / sh * 100}%;width:${ow / sw * 100}%;height:${oh / sh * 100}%"><defs><linearGradient id="${gid}"><stop offset="0" stop-color="${[].concat(obg)[0]}"/><stop offset="1" stop-color="${[].concat(obg).at(-1)}"/></linearGradient></defs><rect width="${ow}" height="${oh}" rx="${radius}" fill="url(#${gid})"/>${frame}<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="${oh * size}" font-weight="${weight}" letter-spacing="${oh * .12 * size / .74}" fill="${color}" font-family="Pretendard Variable, Pretendard, Malgun Gothic, sans-serif">${text}</text></svg>`;
+  }).join('');
+  return `<div class="photo ${cls}" role="img" aria-label="Sign: ${card.ko}" style="${bg}${style}">${cover}${box}</div>`;
 }
+// 로고 마크 (SVG, 앱 아이콘과 같은 그림). 앞 카드는 한글 "가", 뒤 카드는 영어 "A" — 한국어 ↔ 영어 단어 카드
+const LOGO_FONT = `font-family="Pretendard Variable,Pretendard,Malgun Gothic,sans-serif" font-weight="800" text-anchor="middle"`;
+const logoMark = () => `<svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lm-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C6FFF"/><stop offset="1" stop-color="#2B44C9"/></linearGradient></defs>
+  <rect width="48" height="48" rx="13" fill="url(#lm-g)"/>
+  <g transform="rotate(12 30 22)"><rect x="21" y="8" width="19" height="24" rx="4" fill="#FFC53D"/><text x="30.5" y="25" font-size="13" fill="#1E2A78" ${LOGO_FONT}>A</text></g>
+  <g transform="rotate(-8 19 27)"><rect x="8" y="13" width="22" height="27" rx="4.5" fill="#fff"/><text x="19" y="32" font-size="14.5" fill="#2B44C9" ${LOGO_FONT}>가</text></g></svg>`;
+// 홈 2×2 격자 칸
+function gridTile({ act, data, cardId, badge, name, sub, st }) {
+  const done = st.mastered === st.total;
+  return `<button class="gtile" data-act="${act}" ${data} aria-label="${esc(name)}, ${st.studied} of ${st.total} studied">
+    <span class="gphoto">${photo(CARD[cardId], { hl: false, rect: focusRect(CARD[cardId]) })}<span class="gbadge">${badge}</span>${done ? `<span class="gdone">${ic('check', 's16')}</span>` : ''}</span>
+    <span class="gname">${name}</span><span class="gsub">${sub}</span>
+    <span class="gprog">${progBar(st)}<span>${st.studied}/${st.total}</span></span></button>`;
+}
+// 목록 행 썸네일: 첫 단어의 간판 사진 + 모서리 배지(세트 번호 또는 카테고리 이모지)
+// 썸네일은 간판 글자(강조 박스) 주변을 정사각형으로 확대해 보여 준다
+function focusRect(c) {
+  const [cx, cy, cw, ch] = c.crop, [hx, hy, hw, hh] = c.hl;
+  const side = Math.min(cw, ch, Math.max(hw * 1.3, hh * 2.4));
+  const x = Math.max(cx, Math.min(hx + hw / 2 - side / 2, cx + cw - side));
+  const y = Math.max(cy, Math.min(hy + hh / 2 - side / 2, cy + ch - side));
+  return [x, y, side, side];
+}
+const rowThumb = (cardId, badge) => `<span class="rthumb">${photo(CARD[cardId], { hl: false, rect: focusRect(CARD[cardId]) })}<span class="rbadge">${badge}</span></span>`;
+const firstOfCat = key => CARDS.filter(c => c.cat === key).sort((a, b) => a.order - b.order)[0].id;
 const statusChip = id => { const s = status(id); return `<span class="chip status st-${s}">${STATUS_LABEL[s]}</span>`; };
 function listItem(id, trailing = '') {
   const c = CARD[id];
@@ -604,7 +1165,7 @@ function navbar() {
   return `<nav class="navbar">${items.map(([t, i, l]) => `<button class="${UI.tab === t ? 'on' : ''}" data-act="tab" data-tab="${t}"><span class="ind">${ic(i, UI.tab === t ? 'fill' : '')}</span><span class="t-caption">${l}</span></button>`).join('')}</nav>`;
 }
 function streak() {
-  const days = new Set(S.log.map(l => l.date));
+  const days = new Set([...S.log.map(l => l.date), ...S.quiz.history.map(q => q.date)]);
   const d = new Date(nowMs());
   if (!days.has(localDate(d))) { d.setDate(d.getDate() - 1); if (!days.has(localDate(d))) return 0; }
   let n = 0; while (days.has(localDate(d))) { n++; d.setDate(d.getDate() - 1); }
@@ -666,30 +1227,109 @@ SCREENS.topics = r => {
 };
 
 /* SC-03 Home */
+// ── 홈 그림 (인라인 SVG) ──
+// 간판 캐릭터: 표지판 얼굴에 팔을 든 마스코트. tone = 'review'(분홍) | 'done'(초록)
+function mascot(tone) {
+  const c = tone === 'done' ? ['#3DBE7A', '#23965A'] : ['#F2687A', '#D9465A'];
+  return `<svg class="mascot" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M14 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFC53D"/><path d="M104 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFC53D"/><circle cx="108" cy="42" r="3" fill="#FFC53D"/>
+    <rect x="55" y="84" width="10" height="30" rx="3" fill="#A86B3C"/>
+    <path d="M24 56 Q10 44 12 30" stroke="${c[1]}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="12" cy="28" r="7" fill="${c[0]}"/>
+    <path d="M96 56 Q110 44 108 30" stroke="${c[1]}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="108" cy="28" r="7" fill="${c[0]}"/>
+    <rect x="22" y="34" width="76" height="56" rx="16" fill="${c[0]}" stroke="${c[1]}" stroke-width="4"/>
+    <rect x="30" y="41" width="60" height="9" rx="4.5" fill="#fff" opacity=".35"/>
+    <circle cx="47" cy="62" r="7" fill="#fff"/><circle cx="73" cy="62" r="7" fill="#fff"/>
+    <circle cx="48.5" cy="63.5" r="3.6" fill="#2A1A1A"/><circle cx="74.5" cy="63.5" r="3.6" fill="#2A1A1A"/>
+    <ellipse cx="36" cy="74" rx="5" ry="3" fill="#fff" opacity=".45"/><ellipse cx="84" cy="74" rx="5" ry="3" fill="#fff" opacity=".45"/>
+    <path d="M50 75 Q60 85 70 75" stroke="#2A1A1A" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`;
+}
+// 단어 카드 더미: 다음 세트의 앞 글자 3개
+function cardStack(words) {
+  const k = words.map(w => esc(w.charAt(0)));
+  return `<svg class="stackart" viewBox="0 0 120 100" aria-hidden="true">
+    <path d="M100 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFC53D"/>
+    <g transform="rotate(-14 40 60)"><rect x="12" y="30" width="52" height="64" rx="10" fill="#7C5CE6"/><text x="23" y="70" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">${k[2] || ''}</text></g>
+    <g transform="rotate(8 70 58)"><rect x="52" y="26" width="52" height="64" rx="10" fill="#FFB020"/><text x="95" y="66" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">${k[1] || ''}</text></g>
+    <rect x="30" y="20" width="56" height="70" rx="11" fill="#3D6BF2" stroke="#2A50C8" stroke-width="3"/>
+    <text x="58" y="66" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">${k[0] || ''}</text></svg>`;
+}
+// 오늘 기록: 복습한 카드(오늘 이전에 배운 카드), 새로 배운 카드
+function todayStats() {
+  const t = today(), judgedToday = new Set(S.log.filter(l => l.date === t).map(l => l.id));
+  const learned = CARDS.filter(c => prog(c.id).introduced === t).length;
+  const reviewed = [...judgedToday].filter(id => prog(id).introduced !== t).length;
+  return { reviewed, learned, total: CARDS.filter(c => prog(c.id).box >= 1).length };
+}
+
+// 홈 목록은 3개까지만 (See all → 전체 페이지)
+const HOME_LIST = 4; // 2×2 격자
+// 세트: 지금 학습할 세트부터 3개 (끝에 가까우면 마지막 3개)
+function homeSetIdx() {
+  const n = wordSets().length, cur = currentSet() ?? 0;
+  const start = Math.max(0, Math.min(cur, n - HOME_LIST));
+  return [...Array(Math.min(HOME_LIST, n)).keys()].map(k => start + k);
+}
+// 주제: 온보딩에서 고른 주제 먼저, 그다음 기본 순서
+function homeTopics() {
+  const sel = S.settings.topics;
+  return CATS.filter(c => CARDS.some(x => x.cat === c.key))
+    .sort((a, b) => sel.includes(b.key) - sel.includes(a.key)).slice(0, HOME_LIST);
+}
+
 SCREENS.home = () => {
-  const plan = todayPlan();
-  let hero;
-  if (plan.total > 0) {
-    const sub = plan.fresh ? `${plan.reviews} to review · ${plan.fresh} new · about ${minutes(plan.total)} min` : `${plan.reviews} to review · about ${minutes(plan.total)} min`;
-    hero = `<div class="t-display">${plural(plan.total, 'card', 'cards')}</div><div class="t-body-s c-sec" style="margin-top:4px">${sub}</div><button class="btn primary" data-act="start" data-type="DAILY">Start</button>`;
-  } else if (CARDS.every(c => prog(c.id).box >= 4)) {
-    hero = `${ic('workspace_premium', 's32 c-know')}<div class="t-title" style="margin-top:8px">You've mastered every sign!</div><div class="t-body-s c-sec" style="margin-top:4px">Keep them fresh with extra practice.</div><button class="btn secondary" data-act="start" data-type="EXTRA">Extra practice</button>`;
-  } else {
-    const tomorrow = CARDS.filter(c => prog(c.id).box >= 1 && prog(c.id).due < dueAt(2)).length + Math.min(S.settings.newPerDay, CARDS.filter(c => prog(c.id).box === 0).length);
-    hero = `${ic('check_circle', 's32 fill c-know')}<div class="t-title" style="margin-top:8px">All done for today</div><div class="t-body-s c-sec" style="margin-top:4px">${tomorrow ? `Next up: ${plural(tomorrow, 'card', 'cards')} tomorrow.` : 'Come back anytime for extra practice.'}</div><button class="btn secondary" data-act="start" data-type="EXTRA">Extra practice</button>`;
+  const cur = currentSet(), due = dueCount(), td = todayStats(), st = streak();
+  // 다음 복습까지 남은 날
+  const studiedCards = CARDS.filter(c => prog(c.id).box >= 1);
+  let nextDays = null;
+  if (studiedCards.length && !due) { const d0 = new Date(nowMs()), d1 = new Date(Math.min(...studiedCards.map(c => prog(c.id).due))); d0.setHours(0, 0, 0, 0); d1.setHours(0, 0, 0, 0); nextDays = Math.max(1, Math.round((d1 - d0) / DAY)); }
+  // ② 복습 카드
+  const reviewCard = due ? `<div class="hcard review"><div class="hc-body"><div class="hc-text"><div class="hc-num">${plural(due, 'sign', 'signs')}</div><div class="hc-big">Review due</div><div class="t-body-s hc-sub">Review now so you don't forget!</div></div>${mascot('review')}</div>
+      <button class="btn chunky red" data-act="start" data-type="REVIEW">${ic('replay')}Start review</button></div>`
+    : studiedCards.length ? `<div class="hcard calm"><div class="hc-body"><div class="hc-text"><div class="hc-big green">All reviewed</div><div class="t-body-s hc-sub">Nice work! Next review ${nextDays === 1 ? 'tomorrow' : `in ${nextDays} days`}.</div></div>${mascot('done')}</div></div>` : '';
+  // ③ 학습 카드 (모든 세트를 마쳤으면 표시하지 않음)
+  let learnCard = '';
+  if (cur != null) {
+    const ids = wordSets()[cur], fresh = ids.filter(id => prog(id).box === 0).length;
+    learnCard = `<div class="hcard learn"><div class="hc-body"><div class="hc-text"><div class="t-title">${studiedCards.length ? 'Keep learning' : 'Start learning'}</div>
+        <div class="t-body-s c-sec" style="margin-top:4px">Set ${cur + 1} · ${fresh} new ${fresh === 1 ? 'sign' : 'signs'} · about ${minutes(ids.length)} min</div>
+        <div class="t-caption c-ter setwords" style="margin-top:4px">${ids.slice(0, 4).map(id => CARD[id].ko).join(' · ')}${ids.length > 4 ? ' …' : ''}</div></div>${cardStack(ids.slice(0, 3).map(id => CARD[id].ko))}</div>
+      <button class="btn chunky blue" data-act="study-set" data-set="${cur}">${ic('play_arrow', 'fill')}Start Set ${cur + 1}</button></div>`;
   }
-  const mastered = CARDS.filter(c => prog(c.id).box >= 4).length;
-  return `<div class="screen"><div class="scroll">
-    <div class="topbar title"><div class="t-headline">Today</div></div>
-    <div class="hero">${hero}</div>
-    <div class="stats c2 pad" style="margin-top:16px">
-      <div class="stat"><div class="v">${ic('local_fire_department', 'fill c-acc s20')}${streak()}</div><div class="t-caption c-sec">Day streak</div></div>
-      <div class="stat"><div class="v">${ic('workspace_premium', 'c-know s20')}${mastered} / ${CARDS.length}</div><div class="t-caption c-sec">Mastered</div></div></div>
+  // ④ 통계 타일
+  const tile = (cls, icon, n, label) => `<div class="htile ${cls}"><span class="ht-ico">${ic(icon, 's20')}</span><b>${n}</b><span class="t-caption">${label}</span></div>`;
+  const tiles = `<div class="htiles">${tile('pink', 'replay', td.reviewed, 'Reviewed today')}${tile('amber', 'school', td.learned, 'Learned today')}${tile('green', 'style', td.total, 'Total signs')}</div>`;
+  return `<div class="screen home2"><div class="scroll">
+    <div class="hm-top"><div class="logo" role="img" aria-label="SignSwipe">${logoMark()}<span class="logo-txt" aria-hidden="true">SignSwipe</span></div>
+      <div class="streak-pill" aria-label="${st}-day streak">${ic('local_fire_department', 'fill')}${st}</div></div>
+    ${petCard()}${reviewCard}${learnCard}${tiles}
+    ${quizEntry()}
+    <div class="sectitle"><div class="t-title-s">Word sets</div>${wordSets().length > HOME_LIST ? '<button class="btn text" data-act="all-sets">See all</button>' : ''}</div>
+    <div class="ggrid">${homeSetIdx().map(i => { const ids = wordSets()[i];
+      return gridTile({ act: 'study-set', data: `data-set="${i}"`, cardId: ids[0], badge: i + 1, name: `Set ${i + 1}`, sub: ids.slice(0, 2).map(id => CARD[id].ko).join(' · ') + (ids.length > 2 ? ' …' : ''), st: groupStats(ids) }); }).join('')}</div>
     <div class="sectitle"><div class="t-title-s">Topics</div><button class="btn text" data-act="tab" data-tab="browse">See all</button></div>
-    ${CATS.filter(c => CARDS.some(x => x.cat === c.key)).map(c => { const ids = CARDS.filter(x => x.cat === c.key), m = ids.filter(x => prog(x.id).box >= 4).length;
-      return `<button class="catrow home" data-act="category" data-cat="${c.key}"><span class="emo">${c.emoji}</span><div class="mid"><div class="t-label">${c.full}</div><div class="pbar cat"><i style="width:${m / ids.length * 100}%"></i></div></div><span class="t-caption c-sec">${m}/${ids.length}</span></button>`; }).join('')}
+    <div class="ggrid">${homeTopics().map(c => { const ids = CARDS.filter(x => x.cat === c.key).map(x => x.id);
+      return gridTile({ act: 'category', data: `data-cat="${c.key}"`, cardId: firstOfCat(c.key), badge: c.emoji, name: c.full, sub: plural(ids.length, 'sign', 'signs'), st: groupStats(ids) }); }).join('')}</div>
     <div style="height:16px"></div></div>${navbar()}</div>`;
 };
+
+// 카드 묶음의 진행: 학습한 카드(box ≥ 1)와 그중 익힌 카드(box ≥ 4)
+function groupStats(ids) {
+  const studied = ids.filter(id => prog(id).box >= 1).length, mastered = ids.filter(id => prog(id).box >= 4).length;
+  return { total: ids.length, studied, mastered, learning: studied - mastered };
+}
+// 두 색 진행 막대: 익힘(초록) + 학습 중(파랑)
+const progBar = (st, style = '') => `<div class="pbar two" style="${style}" role="img" aria-label="${st.studied} of ${st.total} studied, ${st.mastered} mastered"><i class="m" style="width:${st.mastered / st.total * 100}%"></i><i class="l" style="width:${st.learning / st.total * 100}%"></i></div>`;
+
+// 단어 세트 행: 번호, 앞 단어 미리보기, 학습 진행 막대, 상태
+function setRow(ids, i) {
+  const st = groupStats(ids), { studied, mastered } = st;
+  const trail = mastered === ids.length ? ic('check_circle', 'fill c-know')
+    : studied === 0 ? '<span class="chip status st-new">New</span>' : `<span class="t-caption c-sec">${studied}/${ids.length}</span>`;
+  return `<button class="catrow setrow" data-act="study-set" data-set="${i}" aria-label="Set ${i + 1}, ${studied} of ${ids.length} studied">
+    ${rowThumb(ids[0], i + 1)}<div class="mid"><div class="t-label">Set ${i + 1} <span class="c-ter">· ${plural(ids.length, 'sign', 'signs')}</span></div>
+    <div class="t-caption c-sec setwords">${ids.slice(0, 4).map(id => CARD[id].ko).join(' · ')}${ids.length > 4 ? ' …' : ''}</div>
+    ${progBar(st, 'margin-top:6px')}</div>${trail}</button>`;
+}
 
 /* SC-04 Session */
 SCREENS.session = () => {
@@ -700,7 +1340,7 @@ SCREENS.session = () => {
   const reveal = s.mode === 'reveal';
   const savedNow = item && prog(item.id).saved;
   const actions = reveal
-    ? `<div class="actionbar reveal"><button class="smallact" data-act="undo" aria-label="Undo"><span class="iconbtn tonal">${ic('undo')}</span><span class="lbl">Undo</span></button><button class="btn primary" data-act="next-card">Next card</button></div>`
+    ? `<div class="actionbar reveal"><button class="smallact" data-act="undo" aria-label="Undo"><span class="iconbtn tonal">${ic('undo')}</span><span class="lbl">Undo</span></button><button class="btn primary" data-act="next-card">Next card${ic('arrow_forward', 's20')}</button></div>`
     : `<div class="actionbar">
       <button class="judge again" data-act="judge" data-r="AGAIN" aria-label="Show me again"><span class="circle">${ic('close', 's28')}</span><span class="lbl">Again</span></button>
       <button class="smallact" data-act="undo" ${s.history.length ? '' : 'disabled'} aria-label="Undo"><span class="iconbtn tonal">${ic('undo')}</span><span class="lbl">Undo</span></button>
@@ -751,10 +1391,11 @@ function backContent(c, inCard) {
 SCREENS.summary = () => {
   const r = S.lastSummary, st = streak();
   const streakRow = st >= 2 ? [`${st}-day streak`, 'Keep it going tomorrow.'] : ['Streak started!', 'Come back tomorrow to keep it going.'];
-  const canContinue = r.type !== 'DAILY' || todayPlan().total > 0;
+  const next = nextAfter(r);
   return `<div class="screen"><div class="scroll">
-    <div class="pad" style="padding-top:48px"><div class="t-headline">Session complete</div><div class="t-body-s c-sec" style="margin-top:4px">${plural(r.count, 'card', 'cards')} · ${r.minutes} min</div></div>
-    <div class="stats c3 pad" style="margin-top:24px">
+    <div class="pad" style="padding-top:48px"><div class="t-headline">Session complete</div><div class="t-body-s c-sec" style="margin-top:4px">${r.type === 'SET' ? `Set ${r.set + 1} · ` : ''}${plural(r.count, 'card', 'cards')} · ${r.minutes} min</div></div>
+    ${rewardCard(r.xp, r.lvStart ?? petLevel().lv)}
+    <div class="stats c3 pad" style="margin-top:16px">
       <div class="stat"><div class="v c-know">${r.know}</div><div class="t-caption c-sec">Knew</div></div>
       <div class="stat"><div class="v c-again">${r.again}</div><div class="t-caption c-sec">To review</div></div>
       <div class="stat"><div class="v c-acc">+${r.mastered}</div><div class="t-caption c-sec">Mastered</div></div></div>
@@ -762,7 +1403,7 @@ SCREENS.summary = () => {
     ${r.againIds.length ? `<div class="sectitle" style="padding-top:16px"><div class="t-title-s">Review these</div></div>${r.againIds.map(id => listItem(id)).join('')}`
       : `<div class="empty" style="margin-top:24px">${ic('check_circle', 's48 fill c-know')}<div class="t-title-s">Perfect session!</div><div class="t-body-s">You knew every sign in this round.</div></div>`}
     <div style="height:16px"></div></div>
-    <div class="bottombar btnrow"><button class="btn secondary" data-act="summary-done">Done</button><button class="btn primary" data-act="keep-going">${canContinue ? 'Keep going' : 'Extra practice'}</button></div></div>`;
+    <div class="bottombar btnrow"><button class="btn secondary" data-act="summary-done">${ic('check')}Done</button><button class="btn primary" data-act="keep-going">${ic(next.icon, next.icon === 'play_arrow' ? 'fill' : '')}${next.label}</button></div></div>`;
 };
 
 /* SC-06 My Signs */
@@ -780,18 +1421,22 @@ SCREENS.mysigns = () => {
   return `<div class="screen">
     <div class="topbar title"><div class="t-headline">My Signs</div></div>
     <div class="pad"><button class="search" data-act="search">${ic('search', 's20')}Search signs</button></div>
-    <div class="tabs" style="margin-top:8px"><button class="${isSaved ? 'on' : ''}" data-act="mytab" data-t="saved" style="--w:84px">Saved ${saved.length}</button><button class="${!isSaved ? 'on' : ''}" data-act="mytab" data-t="review" style="--w:124px">Need review ${review.length}</button></div>
+    <div class="tabs" style="margin-top:8px"><button class="${isSaved ? 'on' : ''}" data-act="mytab" data-t="saved" style="--w:108px">${ic('star', isSaved ? 'fill' : '')}Saved ${saved.length}</button><button class="${!isSaved ? 'on' : ''}" data-act="mytab" data-t="review" style="--w:148px">${ic('history')}Need review ${review.length}</button></div>
     <div class="scroll" style="padding-top:8px">${list.length ? rows + '<div style="height:84px"></div>' : empty}</div>
-    ${list.length ? `<button class="btn primary floatbtn" data-act="practice-these">Practice these (${list.length})</button>` : ''}
+    ${list.length ? `<button class="btn primary floatbtn" data-act="practice-these">${ic('school')}Practice these (${list.length})</button>` : ''}
     ${navbar()}</div>`;
 };
 
 /* SC-07 Browse / SC-07b Category */
+SCREENS.sets = () => `<div class="screen">
+  <div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${ic('arrow_back')}</button><div class="grow t-title-s">Word sets</div></div>
+  <div class="scroll"><div class="pad t-body-s c-sec" style="margin-bottom:8px">${plural(wordSets().length, 'set', 'sets')} · 10 signs each · ${groupStats(CARDS.map(c => c.id)).studied} of ${CARDS.length} signs studied</div>
+  ${wordSets().map((ids, i) => setRow(ids, i)).join('')}<div style="height:16px"></div></div>${navbar()}</div>`;
 SCREENS.browse = () => `<div class="screen">
   <div class="topbar title"><div class="t-headline">Browse</div></div>
   <div class="pad"><button class="search" data-act="search">${ic('search', 's20')}Search signs</button></div>
   <div class="scroll" style="padding-top:16px">${CATS.map(c => { const ids = CARDS.filter(x => x.cat === c.key), m = ids.filter(x => prog(x.id).box >= 4).length;
-    return `<button class="catrow browse" data-act="category" data-cat="${c.key}" ${ids.length ? '' : 'disabled'}><span class="emo">${c.emoji}</span><div class="mid"><div class="t-title-s">${c.full}</div><div class="t-body-s c-sec">${ids.length ? `${plural(ids.length, 'sign', 'signs')} · ${m} mastered` : 'Coming soon'}</div></div>${ids.length ? ic('chevron_right', 'c-ter') : ''}</button>`; }).join('')}
+    return `<button class="catrow browse" data-act="category" data-cat="${c.key}" ${ids.length ? '' : 'disabled'}>${ids.length ? rowThumb(firstOfCat(c.key), c.emoji) : `<span class="emo">${c.emoji}</span>`}<div class="mid"><div class="t-title-s">${c.full}</div>${ids.length ? (st => `<div class="t-body-s c-sec">${plural(st.total, 'sign', 'signs')} · ${st.studied} studied · ${st.mastered} mastered</div>${progBar(st)}`)(groupStats(ids.map(x => x.id))) : '<div class="t-body-s c-sec">Coming soon</div>'}</div>${ids.length ? ic('chevron_right', 'c-ter') : ''}</button>`; }).join('')}
     <div class="t-caption c-ter center" style="margin:24px 0">${CARDS.length} signs in total</div></div>${navbar()}</div>`;
 
 SCREENS.category = r => {
@@ -799,10 +1444,10 @@ SCREENS.category = r => {
   const m = ids.filter(x => prog(x.id).box >= 4).length;
   return `<div class="screen">
     <div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${ic('arrow_back')}</button><div class="grow t-title-s">${c.emoji} ${c.full}</div></div>
-    <div class="scroll"><div class="pad"><div class="t-body-s c-sec">${plural(ids.length, 'sign', 'signs')} · ${m} mastered</div><div class="pbar cat" style="margin-top:8px"><i style="width:${m / ids.length * 100}%"></i></div></div>
-    <div class="gridtiles" style="margin-top:24px">${ids.map(x => `<button class="tile" data-act="detail" data-id="${x.id}"><div style="position:relative">${photo(x, { hl: false })}${prog(x.id).box >= 4 ? `<span class="badge">${ic('check', 's16')}</span>` : ''}</div><div class="t-title-s ko">${x.ko}</div><div class="t-caption c-sec mn">${esc(x.meaning)}</div></button>`).join('')}</div>
+    <div class="scroll"><div class="pad">${(st => `<div class="t-body-s c-sec">${plural(st.total, 'sign', 'signs')} · ${st.studied} studied · ${st.mastered} mastered</div>${progBar(st, 'margin-top:8px')}<div class="legend3"><span><i class="m"></i>Mastered</span><span><i class="l"></i>Learning</span><span><i class="n"></i>New</span></div>`)(groupStats(ids.map(x => x.id)))}</div>
+    <div class="gridtiles" style="margin-top:24px">${ids.map(x => `<button class="tile" data-act="detail" data-id="${x.id}"><div style="position:relative">${photo(x, { hl: false })}${prog(x.id).box >= 4 ? `<span class="badge">${ic('check', 's16')}</span>` : prog(x.id).box >= 1 ? `<span class="badge learning" title="Learning">${ic('school', 's16')}</span>` : ''}</div><div class="t-title-s ko">${x.ko}</div><div class="t-caption c-sec mn">${esc(x.meaning)}</div></button>`).join('')}</div>
     <div style="height:84px"></div></div>
-    <button class="btn primary floatbtn" data-act="start" data-type="CATEGORY" data-cat="${r.cat}">Study this category</button>${navbar()}</div>`;
+    <button class="btn primary floatbtn" data-act="start" data-type="CATEGORY" data-cat="${r.cat}">${ic('school')}Study this category</button>${navbar()}</div>`;
 };
 
 /* SC-08 Card Detail / SC-08b Photo Viewer */
@@ -830,31 +1475,25 @@ SCREENS.viewer = r => {
 };
 
 /* SC-09 Settings / SC-09b Image credits / Licenses */
-const fmtTime = t => { const [h, m] = t.split(':').map(Number); return `${(h % 12) || 12}:${pad2(m)} ${h < 12 ? 'AM' : 'PM'}`; };
 SCREENS.settings = () => {
   const s = S.settings, sw = on => `<span class="switch ${on ? 'on' : ''}"></span>`;
-  const toggleRow = (k, title, sub) => `<button class="srow two" data-act="toggle" data-k="${k}" role="switch" aria-checked="${s[k]}"><div class="mid"><div class="t-body">${title}</div><div class="val">${sub}</div></div>${sw(s[k])}</button>`;
-  const navRow = (act, title, val, extra = '') => `<button class="srow ${val ? 'two' : ''}" data-act="${act}" ${extra}><div class="mid"><div class="t-body">${title}</div>${val ? `<div class="val">${val}</div>` : ''}</div>${ic('chevron_right', 'c-ter')}</button>`;
+  // 왼쪽 아이콘 타일: 섹션마다 색이 달라 항목을 빨리 찾을 수 있다 (C-22)
+  const sico = (name, group) => `<span class="sico ${group}" aria-hidden="true">${ic(name)}</span>`;
+  const toggleRow = (k, icon, title, sub) => `<button class="srow two" data-act="toggle" data-k="${k}" role="switch" aria-checked="${s[k]}">${sico(icon, 'display')}<div class="mid"><div class="t-body">${title}</div><div class="val">${sub}</div></div>${sw(s[k])}</button>`;
+  const navRow = (act, icon, group, title, val, extra = '') => `<button class="srow ${val ? 'two' : ''}" data-act="${act}" ${extra}>${sico(icon, group)}<div class="mid"><div class="t-body">${title}</div>${val ? `<div class="val">${val}</div>` : ''}</div>${ic('chevron_right', 'c-ter')}</button>`;
   return `<div class="screen"><div class="topbar title"><div class="t-headline">Settings</div></div><div class="scroll">
     <div class="sechead" style="padding-top:8px">Study</div>
-    ${navRow('dlg', 'Session length', `${s.sessionLength} cards`, 'data-d="sessionLength"')}
-    ${navRow('dlg', 'New cards per day', String(s.newPerDay), 'data-d="newPerDay"')}
-    ${navRow('edit-topics', 'Topics', s.topics.length ? `${s.topics.length} selected` : 'All topics')}
-    ${navRow('help', 'How it works', '')}
+    ${navRow('edit-topics', 'category', 'study', 'Topics', s.topics.length ? `${s.topics.length} selected` : 'All topics')}
+    ${navRow('help', 'help', 'study', 'How it works', '')}
     <div class="sechead">Display &amp; sound</div>
-    ${navRow('dlg', 'Theme', THEME_LABEL[s.theme], 'data-d="theme"')}
-    ${toggleRow('romanization', 'Show romanization', 'Show how to say each sign in Latin letters')}
-    ${toggleRow('autoplay', 'Auto-play audio', 'Play the sound when you flip a card')}
-    ${toggleRow('haptics', 'Haptics', 'Vibrate when a swipe counts')}
-    <div class="sechead">Reminder</div>
-    <button class="srow two" data-act="toggle-reminder" role="switch" aria-checked="${s.reminder}"><div class="mid"><div class="t-body">Daily reminder</div><div class="val">Get a nudge when cards are waiting</div></div>${sw(s.reminder)}</button>
-    <button class="srow" data-act="dlg" data-d="time" ${s.reminder ? '' : 'disabled'}><div class="mid t-body">Reminder time</div><span class="val">${fmtTime(s.reminderTime)}</span></button>
+    ${toggleRow('darkMode', 'dark_mode', 'Dark mode', 'Use a dark background')}
+    ${toggleRow('romanization', 'translate', 'Show romanization', 'Show how to say each sign in Latin letters')}
+    ${toggleRow('autoplay', 'volume_up', 'Auto-play audio', 'Play the sound when you flip a card')}
+    ${toggleRow('haptics', 'vibration', 'Haptics', 'Vibrate when a swipe counts or a quiz answer is wrong')}
     <div class="sechead">Data</div>
-    <button class="srow" data-act="dlg" data-d="reset1"><div class="mid t-body c-danger">Reset progress</div></button>
+    <button class="srow" data-act="dlg" data-d="reset1">${sico('restart_alt', 'data')}<div class="mid t-body c-danger">Reset progress</div></button>
     <div class="sechead">About</div>
-    ${navRow('credits', 'Image credits', '')}
-    ${navRow('licenses', 'Open-source licenses', '')}
-    <div class="srow"><div class="mid t-body">Version</div><span class="val">1.0.0 (1)</span></div>
+    ${navRow('credits', 'photo_library', 'about', 'Image credits', '')}
     <div style="height:16px"></div></div>${navbar()}</div>`;
 };
 SCREENS.credits = () => `<div class="screen">
@@ -863,11 +1502,6 @@ SCREENS.credits = () => `<div class="screen">
   <div class="sechead">Photos by SignSwipe team (${CARDS.length})</div>
   <div class="pad t-body-s c-sec" style="margin-bottom:8px">All photos in this version were taken by the SignSwipe team.</div>
   ${CARDS.map(c => listItem(c.id, '<span class="t-caption c-ter">Own</span>')).join('')}<div style="height:16px"></div></div>${navbar()}</div>`;
-SCREENS.licenses = () => `<div class="screen">
-  <div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${ic('arrow_back')}</button><div class="grow t-title-s">Open-source licenses</div></div>
-  <div class="scroll">${[['Pretendard', 'SIL Open Font License 1.1'], ['Material Symbols', 'Apache License 2.0'], ['Jetpack Compose', 'Apache License 2.0'], ['Room', 'Apache License 2.0'], ['Coil', 'Apache License 2.0'], ['AboutLibraries', 'Apache License 2.0']]
-    .map(([n, l]) => `<div class="srow two"><div class="mid"><div class="t-body">${n}</div><div class="val">${l}</div></div></div>`).join('')}
-    <div class="pad t-caption c-ter" style="margin-top:16px">In the app, AboutLibraries generates this screen. It is not part of the design scope.</div></div>${navbar()}</div>`;
 
 /* SC-10 Search (FR-41) */
 const norm = s => String(s).toLowerCase().replace(/[\s\-'’.,]/g, '');
@@ -908,7 +1542,18 @@ function render() {
   if (r.name === 'viewer') bindViewer();
   if (r.name === 'search') { const q = document.getElementById('q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   renderSnack();
+  syncHistory();
 }
+// 앱 안에서 한 단계 이상 들어가 있으면 기록을 하나 쌓아 두고, 뒤로 가기가 오면 앱의 back()으로 처리한다
+const isDeep = () => !!(UI.overlay.length || UI.stacks[UI.tab].length > 1 || UI.tab !== 'home' || UI.dialog || UI.sheet);
+function syncHistory() {
+  try { if (isDeep() && !(history.state && history.state.deep)) history.pushState({ deep: 1 }, ''); } catch (e) {}
+}
+addEventListener('popstate', () => {
+  const r = route();
+  if (r.name === 'onboarding' && UI.obPage === 0) return; // 첫 화면: 브라우저 기본 동작
+  back(); syncHistory();
+});
 
 /* 확인 배너 · 스낵바 (같은 자리, 배너 우선) */
 let snackTimer = null;
@@ -935,7 +1580,7 @@ function snack(msg, action = null, onAction = null) {
 }
 
 /* 대화상자 (11.6) */
-function openDialog(d) { UI.dialog = d; renderDialog(); }
+function openDialog(d) { UI.dialog = d; renderDialog(); syncHistory(); }
 function closeDialog() { UI.dialog = null; renderDialog(); }
 function renderDialog() {
   const L = document.getElementById('dialogLayer'), d = UI.dialog, st = S.settings;
@@ -945,14 +1590,9 @@ function renderDialog() {
   const cancel = label => `<button class="btn text" data-act="close-dialog">${label}</button>`;
   let h = '';
   switch (d.type) {
-    case 'endSession': h = `<div class="t-title">End this session?</div><div class="t-body-s c-sec">Your progress so far is saved.</div>${acts(cancel('Keep studying'), '<button class="btn text" data-act="end-session">End session</button>')}`; break;
-    case 'sessionLength': d.v ??= st.sessionLength; h = `<div class="t-title">Session length</div><div style="margin-top:12px">${radio([[10, '10 cards · about 2 min'], [20, '20 cards · about 4 min'], [30, '30 cards · about 6 min']])}</div>${acts(cancel('Cancel'), '<button class="btn text" data-act="ok-setting" data-k="sessionLength">OK</button>')}`; break;
-    case 'newPerDay': d.v ??= st.newPerDay; h = `<div class="t-title">New cards per day</div><div style="margin-top:12px">${radio([5, 10, 15, 20, 25, 30].map(n => [n, n === 15 ? '15 (recommended)' : String(n)]))}</div>${acts(cancel('Cancel'), '<button class="btn text" data-act="ok-setting" data-k="newPerDay">OK</button>')}`; break;
-    case 'theme': d.v ??= st.theme; h = `<div class="t-title">Theme</div><div style="margin-top:12px">${radio(Object.entries(THEME_LABEL))}</div>${acts(cancel('Cancel'), '<button class="btn text" data-act="ok-setting" data-k="theme">OK</button>')}`; break;
-    case 'time': h = `<div class="t-title">Reminder time</div><input class="timeinput" id="timeIn" type="time" value="${st.reminderTime}">${acts(cancel('Cancel'), '<button class="btn text" data-act="ok-time">OK</button>')}`; break;
     case 'reset1': d.alsoSaved ??= true; h = `<div class="t-title">Reset all progress?</div><div class="t-body-s c-sec">This deletes your study history, streak and review schedule.</div><div class="checkrow" data-act="toggle-also" role="checkbox" aria-checked="${d.alsoSaved}">${ic(d.alsoSaved ? 'check_box' : 'check_box_outline_blank', d.alsoSaved ? 'fill' : '')}Also remove saved signs</div>${acts(cancel('Cancel'), '<button class="btn text" data-act="reset2">Continue</button>')}`; break;
     case 'reset2': h = `<div class="t-title">This can't be undone</div><div class="t-body-s c-sec">All your progress will be deleted now.</div>${acts(cancel('Cancel'), '<button class="btn text dangerText" data-act="do-reset">Reset</button>')}`; break;
-    case 'perm': h = `<div class="t-title">Notifications are off</div><div class="t-body-s c-sec">To get daily reminders, allow notifications for SignSwipe in your phone's settings.</div>${acts(cancel('Not now'), '<button class="btn text" data-act="open-os-settings">Open settings</button>')}`; break;
+    case 'endQuiz': h = `<div class="t-title">End this quiz?</div><div class="t-body-s c-sec">Your answers so far won't be scored.</div>${acts(cancel('Keep going'), '<button class="btn text" data-act="end-quiz">End quiz</button>')}`; break;
   }
   L.innerHTML = `<div class="scrim" data-act="scrim"><div class="dialog" role="dialog" aria-modal="true">${h}</div></div>`;
 }
@@ -961,6 +1601,7 @@ function renderDialog() {
 function renderSheet() {
   const L = document.getElementById('sheetLayer');
   if (!UI.sheet) { L.innerHTML = ''; return; }
+  syncHistory();
   const rows = [['arrow_forward', 'Swipe right', 'I know this sign.'], ['arrow_back', 'Swipe left', 'Show me again later.'], ['arrow_upward', 'Swipe up', 'Save it to My Signs.'], ['touch_app', 'Tap the card', 'See the meaning and hear it.'], ['undo', 'Undo', 'Bring back the last card.']];
   L.innerHTML = `<div class="sheetscrim" data-act="close-sheet"><div class="sheet" role="dialog" aria-label="How it works"><div class="handle"></div><div class="t-title">How it works</div>
     ${rows.map(([i, t, d]) => `<div class="helprow"><span class="ico">${ic(i)}</span><div><div class="t-title-s">${t}</div><div class="t-body-s c-sec">${d}</div></div></div>`).join('')}
@@ -972,9 +1613,10 @@ function renderSheet() {
 let busy = false;
 const curItem = () => session && session.queue[session.idx];
 function startSession(type, opts = {}) {
-  const ids = opts.ids || (opts.cat ? CARDS.filter(c => c.cat === opts.cat).map(c => c.id) : null);
+  const ids = opts.set != null ? wordSets()[opts.set] : opts.ids || (opts.cat ? CARDS.filter(c => c.cat === opts.cat).map(c => c.id) : null);
   const s = buildSession(type, ids);
   if (!s) { snack('No cards to study right now'); return; }
+  s.set = opts.set ?? null;
   session = s; UI.banner = null; UI.snack = null; busy = false;
   saveScroll(); UI.overlay = UI.overlay.filter(r => r.name !== 'summary' && r.name !== 'session'); UI.overlay.push({ name: 'session', full: true });
   render();
@@ -982,16 +1624,20 @@ function startSession(type, opts = {}) {
 // 판정 1건 적용. 직전 상태는 되돌리기용으로 보관 (FR-17)
 function applyJudge(item, result, revealed) {
   const id = item.id, p = ensure(id);
-  session.history.push({ progress: JSON.parse(JSON.stringify(S.progress)), logLen: S.log.length, queue: session.queue.map(q => ({ ...q })), idx: session.idx, judgedLen: session.judged.length, know: session.know, again: session.again, mode: session.mode, requeued: [...session.requeued] });
-  if (!item.requeue) { // 재출제 판정은 진도를 바꾸지 않음 (9.2)
-    const prevBox = p.box;
-    if (!(session.advanced.includes(id) && result === 'KNOW')) Object.assign(p, nextState(p, result, revealed));
-    if (prevBox === 0 && !p.introduced) p.introduced = today();
-  }
+  session.history.push({ progress: JSON.parse(JSON.stringify(S.progress)), logLen: S.log.length, queue: session.queue.map(q => ({ ...q })), idx: session.idx, judgedLen: session.judged.length, know: session.know, again: session.again, mode: session.mode, requeued: [...session.requeued], pet: JSON.parse(JSON.stringify(S.pet)), xpGained: session.xpGained });
+  const prevBox = p.box;
+  if (result === 'KNOW') {
+    // 앞당겨 본 카드(복습일 전)는 익힘까지만 올리고 복습 간격은 늘리지 않는다
+    if (session.advanced.includes(id)) { if (p.box < 4) Object.assign(p, { box: 4, due: dueAt(INTERVAL[4]) }); }
+    else Object.assign(p, nextState(p, 'KNOW')); // 재출제(Second look)에서 알아도 익힘
+  } else if (!item.requeue) Object.assign(p, nextState(p, 'AGAIN')); // 재출제에서 또 모르면 이미 box 1
+  if (prevBox === 0 && !p.introduced) p.introduced = today();
   p.lastResult = result;
   if (result === 'KNOW') { p.know++; session.know++; } else { p.again++; session.again++; p.lastAgain = nowMs(); }
   S.log.push({ id, result, revealed, requeue: item.requeue, t: nowMs(), date: today() });
   session.judged.push({ id, result, requeue: item.requeue });
+  const xp = gainXp(judgeXp(result, session.advanced.includes(id)), result === 'KNOW' ? `Knew ${CARD[id].ko}` : `Tried ${CARD[id].ko}`);
+  session.xpGained += xp; xpFloat(xp);
   if (result === 'AGAIN' && !item.requeue && !session.requeued.includes(id)) { // 9.4: 4장 뒤 재출제, 최대 1회
     session.requeued.push(id);
     session.queue.splice(Math.min(session.idx + 5, session.queue.length), 0, { id, requeue: true });
@@ -1014,27 +1660,44 @@ function judge(result, viaGesture = false) {
   });
 }
 function nextCard() { if (busy) return; flyOut(-1, () => { session.idx++; session.mode = 'front'; afterAdvance(); }); }
+let finishTimer = null;
 function afterAdvance() {
   render();
-  if (session.idx >= session.queue.length) { busy = true; setTimeout(() => { busy = false; finishSession(); }, 300); }
+  if (session.idx >= session.queue.length) { busy = true; finishTimer = setTimeout(() => { busy = false; finishSession(); }, 300); }
 }
 function finishSession() {
+  clearTimeout(finishTimer); busy = false;
+  if (!session) return; // X로 이미 끝낸 세션 (요약 전환 타이머와 겹친 경우)
   const s = session;
-  const ids = [...new Set(s.judged.map(j => j.id))];
+  const final = new Map(); s.judged.forEach(j => final.set(j.id, j.result)); // 카드 → 마지막 판정
+  const ids = [...final.keys()], againIds = ids.filter(id => final.get(id) === 'AGAIN');
   S.lastSummary = {
-    type: s.type, ids: s.ids, count: s.judged.length, know: s.know, again: s.again,
+    type: s.type, ids: s.ids, set: s.set ?? null, count: ids.length, know: ids.length - againIds.length, again: againIds.length,
     mastered: ids.filter(id => (s.startBoxes[id] ?? 0) < 4 && prog(id).box >= 4).length,
-    againIds: [...new Set(s.judged.filter(j => j.result === 'AGAIN').map(j => j.id))],
+    againIds,
     minutes: Math.max(1, Math.round((Date.now() - s.startedAt) / 60000)),
   };
+  S.lastSummary.xp = s.xpGained + gainXp(XP.session, 'Finished a session'); S.lastSummary.lvStart = s.lvStart;
   S.sessionsCompleted++; save();
   session = null; UI.banner = null;
   UI.overlay = UI.overlay.filter(r => r.name !== 'session'); UI.overlay.push({ name: 'summary', full: true });
   render();
 }
-function finishToHome() { session = null; UI.overlay = []; UI.tab = 'home'; UI.stacks.home = [{ name: 'home' }]; render(); }
+function finishToHome() {
+  clearTimeout(finishTimer); busy = false;
+  session = null; UI.banner = null; UI.pendingSnack = null; UI.dialog = null; UI.sheet = null;
+  renderDialog(); renderSheet();
+  UI.overlay = []; UI.tab = 'home'; UI.stacks.home = [{ name: 'home' }]; render();
+}
+// 학습 중 X·뒤로 가기: 판정은 넘길 때마다 저장되므로 확인 없이 바로 메뉴로 나간다
+function exitSession() {
+  const judged = session ? new Set(session.judged.map(j => j.id)).size : 0;
+  if (judged) { S.sessionsCompleted++; save(); }
+  finishToHome();
+  if (judged) snack(`Progress saved · ${plural(judged, 'card', 'cards')}`);
+}
 function restore(h) {
-  S.progress = h.progress; S.log.length = h.logLen;
+  S.progress = h.progress; S.log.length = h.logLen; S.pet = h.pet; session.xpGained = h.xpGained;
   Object.assign(session, { queue: h.queue, idx: h.idx, know: h.know, again: h.again, requeued: h.requeued, mode: h.mode });
   session.judged.length = h.judgedLen;
 }
@@ -1068,17 +1731,35 @@ function toggleSave(id) {
   const p = ensure(id); p.saved = !p.saved; if (p.saved) p.savedAt = Date.now(); save();
   snack(p.saved ? 'Saved to My Signs' : 'Removed from My Signs');
 }
-function listen(id, practice) {
-  const c = practice ? PRACTICE : id ? CARD[id] : route().name === 'onboarding' ? PRACTICE : curItem() && CARD[curItem().id];
-  if (!c) return;
-  try { // 프로토타입은 브라우저 TTS로 대신함. 실제 앱은 녹음 파일 재생 (15.4)
+// 발음 듣기: ① 녹음 파일(assets/audio/{카드 ID}.mp3, tools/gen-audio.mjs로 생성) → ② 브라우저의 가장 자연스러운 한국어 음성 → ③ 실패 안내
+const sfx = new Audio();
+function bestKoVoice() {
+  const score = v => (/natural|online|neural/i.test(v.name) ? 30 : 0) + (/google/i.test(v.name) ? 20 : 0) + (/sunhi|injoon|yuna|sora/i.test(v.name) ? 10 : 0) + (v.lang === 'ko-KR' ? 1 : 0);
+  return speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang)).sort((x, y) => score(y) - score(x))[0];
+}
+function speakTts(text) {
+  // 앱(Android 웹뷰)에는 speechSynthesis가 없으므로 기기 내장 음성(Capacitor TextToSpeech 플러그인)을 쓴다
+  const nativeTts = window.Capacitor?.Plugins?.TextToSpeech;
+  if (nativeTts) { nativeTts.speak({ text: text + '.', lang: 'ko-KR', rate: .92 }).catch(() => snack("Couldn't play the sound")); return; }
+  try {
     if (!('speechSynthesis' in window)) throw 0;
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(c.ko); u.lang = 'ko-KR'; u.rate = .85;
-    const v = speechSynthesis.getVoices().find(v => (v.lang || '').toLowerCase().startsWith('ko')); if (v) u.voice = v;
+    const u = new SpeechSynthesisUtterance(text + '.'); u.lang = 'ko-KR'; // 마침표: 단어 하나도 평서 억양으로 끝나게
+    const v = bestKoVoice(); if (v) u.voice = v;
+    u.rate = v && /natural|online|neural|google/i.test(v.name) ? .92 : 1; // 오래된 음성은 느리게 하면 더 어색해짐
     u.onerror = ev => { if (ev.error !== 'interrupted' && ev.error !== 'canceled') snack("Couldn't play the sound"); };
     speechSynthesis.speak(u);
   } catch (e) { snack("Couldn't play the sound"); }
+}
+function listen(id, practice) {
+  const c = practice ? PRACTICE : id ? CARD[id] : route().name === 'onboarding' ? PRACTICE : curItem() && CARD[curItem().id];
+  if (!c) return;
+  const fileId = c.id || CARDS.find(x => x.ko === c.ko)?.id; // 연습 카드는 같은 단어의 파일을 쓴다
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (!fileId) return speakTts(c.ko);
+  let fellBack = false; const fallback = () => { if (!fellBack) { fellBack = true; speakTts(c.ko); } };
+  sfx.onerror = fallback; sfx.src = `assets/audio/${fileId}.mp3`;
+  sfx.play().catch(e => { if (e.name !== 'AbortError') fallback(); });
 }
 function flip() {
   const el = document.getElementById('topCard'); if (!el || busy) return;
@@ -1091,6 +1772,12 @@ function flip() {
 }
 
 /* ───────────── 제스처 (10장) ───────────── */
+// 진동 (FR-14). 브라우저는 사용자가 화면을 한 번 누르기 전에는 진동을 막으므로 그 전에는 부르지 않는다
+function buzz(pattern) {
+  if (!S.settings.haptics || !navigator.vibrate) return;
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+  navigator.vibrate(pattern);
+}
 function bindCard() {
   const el = document.getElementById('topCard'); if (!el) return;
   const nextEl = document.querySelector('.card.next');
@@ -1118,7 +1805,7 @@ function bindCard() {
     const k = Math.min(1, Math.max(Math.abs(dx) / thr, up ? -dy / (.2 * h) : 0));
     if (nextEl) { nextEl.style.transition = 'none'; nextEl.style.transform = `translateX(-50%) translateY(${8 - 8 * k}px) scale(${.95 + .05 * k})`; nextEl.style.opacity = .6 + .4 * k; }
     const over = Math.abs(dx) >= thr || (up && -dy >= .2 * h);
-    if (over && !buzzed && S.settings.haptics && navigator.vibrate) navigator.vibrate(10);
+    if (over && !buzzed) buzz(10);
     buzzed = over;
   });
   const end = e => {
@@ -1148,6 +1835,7 @@ function springBack(el, nextEl) {
 }
 function flyOut(dir, done) {
   const el = document.getElementById('topCard'), nextEl = document.querySelector('.card.next');
+  const owner = session; // 애니메이션 도중 X로 세션을 끝냈으면 끝난 뒤 처리를 하지 않는다
   if (!el) { done(); return; }
   busy = true;
   if (SIM.reduce) { el.style.transition = 'opacity .15s'; el.style.opacity = 0; }
@@ -1159,15 +1847,15 @@ function flyOut(dir, done) {
     el.style.transform = `translateX(calc(-50% + ${dir * 460}px)) translateY(${ty}px) rotate(${dir * 18}deg)`;
   }
   if (nextEl) { nextEl.style.transition = 'all .26s'; nextEl.style.transform = 'translateX(-50%)'; nextEl.style.opacity = 1; }
-  setTimeout(() => { busy = false; done(); }, SIM.reduce ? 150 : 260);
+  setTimeout(() => { busy = false; if (session === owner) done(); }, SIM.reduce ? 150 : 260);
 }
 function revealAnim() { // S-4: 왼쪽으로 24dp 밀렸다가 돌아오며 뒤집힘
-  const el = document.getElementById('topCard'); busy = true;
+  const el = document.getElementById('topCard'), owner = session; busy = true;
   el.style.transition = 'transform .15s ease-out';
   el.style.transform = 'translateX(calc(-50% - 24px)) rotate(-3deg)';
   el.querySelectorAll('.stamp').forEach(s => { s.style.transition = 'opacity .2s'; s.style.opacity = 0; });
   setTimeout(() => {
-    busy = false; render();
+    busy = false; if (session !== owner) return; render();
     const e2 = document.getElementById('topCard'); if (!e2 || SIM.reduce) return;
     e2.classList.remove('flipped'); e2.style.transition = 'none'; e2.style.transform = 'translateX(calc(-50% - 24px))';
     requestAnimationFrame(() => requestAnimationFrame(() => { e2.style.transition = 'transform .25s'; e2.style.transform = 'translateX(-50%)'; e2.classList.add('flipped'); }));
@@ -1181,7 +1869,7 @@ function practiceJudge(result) {
   });
 }
 function toTopics() { UI.topicsDraft = [...S.settings.topics]; UI.overlay = [{ name: 'topics', mode: 'onboarding', full: true }]; render(); }
-function completeOnboarding() { S.onboarded = true; save(); UI.overlay = []; startSession('DAILY'); }
+function completeOnboarding() { S.onboarded = true; save(); UI.overlay = []; startSession('SET', { set: currentSet() ?? 0 }); }
 
 /* SC-08b 사진 뷰어: 두 번 탭 1↔2배, 핀치·휠 1~4배, 확대 시 드래그 이동 */
 function bindViewer() {
@@ -1228,13 +1916,14 @@ const ACT = {
   },
   'snack-action': () => { const s = UI.snack; UI.snack = null; clearTimeout(snackTimer); renderSnack(); s && s.onAction && s.onAction(); },
   'didnt-know': () => didntKnow(),
-  'session-close': () => openDialog({ type: 'endSession' }),
-  'end-session': () => { closeDialog(); if (session && session.judged.length) finishSession(); else finishToHome(); },
+  'session-close': () => exitSession(),
   help: () => { UI.sheet = 'help'; renderSheet(); },
   'close-sheet': (el, e) => { if (e.target === el) { UI.sheet = null; renderSheet(); } },
   'close-sheet-btn': () => { UI.sheet = null; renderSheet(); },
   'summary-done': () => finishToHome(),
-  'keep-going': () => { const r = S.lastSummary; startSession(r.type === 'DAILY' && todayPlan().total === 0 ? 'EXTRA' : r.type, { ids: r.ids }); },
+  'keep-going': () => { const n = nextAfter(S.lastSummary); if (n.set != null) startSession('SET', { set: n.set }); else startSession('EXTRA'); },
+  'all-sets': () => go({ name: 'sets' }),
+  'study-set': el => startSession('SET', { set: +el.dataset.set }),
   mytab: el => { UI.myTab = el.dataset.t; UI.scroll[rkey(route())] = 0; render(); },
   search: () => { UI.search = ''; go({ name: 'search', full: true }); },
   'clear-search': () => { UI.search = ''; render(); },
@@ -1245,26 +1934,23 @@ const ACT = {
   'toggle-hl': () => { viewerZoom.hl = !viewerZoom.hl; render(); },
   dlg: el => openDialog({ type: el.dataset.d }),
   radio: el => { const v = el.dataset.v; UI.dialog.v = isNaN(v) ? v : +v; renderDialog(); },
-  'ok-setting': el => { S.settings[el.dataset.k] = UI.dialog.v; save(); closeDialog(); applyTheme(); render(); },
-  'ok-time': () => { S.settings.reminderTime = document.getElementById('timeIn').value || '09:00'; save(); closeDialog(); render(); },
+  'ok-setting': el => { S.settings[el.dataset.k] = UI.dialog.v; save(); closeDialog(); render(); },
   'close-dialog': () => closeDialog(),
-  scrim: (el, e) => { if (e.target === el && UI.dialog.type !== 'endSession') closeDialog(); },
-  toggle: el => { const k = el.dataset.k; S.settings[k] = !S.settings[k]; save(); render(); },
-  'toggle-reminder': () => { if (!S.settings.reminder && SIM.permDenied) { openDialog({ type: 'perm' }); return; } S.settings.reminder = !S.settings.reminder; save(); render(); },
-  'open-os-settings': () => { closeDialog(); snack('Opens Android app settings'); },
+  scrim: (el, e) => { if (e.target === el) closeDialog(); },
+  toggle: el => { const k = el.dataset.k; S.settings[k] = !S.settings[k]; save(); applyTheme(); render(); },
   'toggle-also': () => { UI.dialog.alsoSaved = !UI.dialog.alsoSaved; renderDialog(); },
   reset2: () => openDialog({ type: 'reset2', alsoSaved: UI.dialog.alsoSaved }),
   'do-reset': () => {
     const keep = {};
     if (!UI.dialog.alsoSaved) for (const [id, p] of Object.entries(S.progress)) if (p.saved) keep[id] = { ...EMPTY_PROGRESS, saved: true, savedAt: p.savedAt };
-    S.progress = keep; S.log = []; S.lastSummary = null; save(); closeDialog(); render(); snack('Progress reset');
+    S.progress = keep; S.log = []; S.lastSummary = null; S.quiz = { history: [], best: null }; S.pet = { xp: 0, history: [], lastBonusDate: null, animal: S.pet.animal, look: null }; save(); closeDialog(); render(); snack('Progress reset');
   },
   credits: () => go({ name: 'credits' }),
-  licenses: () => go({ name: 'licenses' }),
 };
 document.getElementById('device').addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
-  const f = ACT[el.dataset.act]; if (f) f(el, e);
+  const f = ACT[el.dataset.act]; if (!f) return;
+  try { f(el, e); } catch (err) { recoverFromError(err); }
 });
 document.addEventListener('input', e => {
   if (e.target.id !== 'q') return;
@@ -1276,6 +1962,13 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { back(); e.preventDefault(); return; }
   if (e.target.tagName === 'INPUT' || UI.dialog || UI.sheet) return;
   const r = route().name, k = e.key;
+  if (r === 'quiz' && quiz) {
+    const answered = quiz.answers.length > quiz.idx;
+    if (!answered && ['1', '2', '3'].includes(k)) answerQuiz(quiz.items[quiz.idx].choices[+k - 1]);
+    else if (answered && (k === 'Enter' || k === ' ')) nextQuiz();
+    else return;
+    e.preventDefault(); return;
+  }
   const practice = r === 'onboarding' && UI.obPage === 2 && !UI.practiceDone;
   if (r !== 'session' && !practice) return;
   if (k === 'ArrowRight') judge('KNOW');
@@ -1289,6 +1982,295 @@ document.addEventListener('keydown', e => {
 });
 
 
+/* ───────────── SC-11·12 3지선다 퀴즈 (FR-60 ~ FR-64) ───────────── */
+// 사진 속 한글을 보고 영어 뜻 3개 중 하나를 고른다. 자가 점검용이라 복습 일정(9장)은 바꾸지 않는다
+const QUIZ_LEN = 10;
+let quiz = null;
+const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+// 오답 보기 2개: 같은 카테고리 카드를 먼저 쓰고, 정답·서로와 뜻이 겹치지 않게 고른다
+function makeQuestion(c) {
+  const others = CARDS.filter(o => o.id !== c.id && o.meaning !== c.meaning);
+  const pool = [...shuffle(others.filter(o => o.cat === c.cat)), ...shuffle(others.filter(o => o.cat !== c.cat))];
+  const distract = [];
+  for (const o of pool) {
+    if (!distract.some(d => d.meaning === o.meaning)) distract.push(o);
+    if (distract.length === 2) break;
+  }
+  return { id: c.id, choices: shuffle([c, ...distract]).map(o => o.id) };
+}
+// 출제 범위: 세트 퀴즈 = 그 세트 전체 / 지정 카드 / 섞어서 = 학습한 카드(5장 이상일 때) 또는 전체에서 10문항
+function buildQuiz(ids = null, set = null) {
+  if (set != null) ids = wordSets()[set];
+  const studied = CARDS.filter(c => prog(c.id).box >= 1);
+  const useStudied = !ids && studied.length >= 5;
+  const pool = ids ? CARDS.filter(c => ids.includes(c.id)) : useStudied ? studied : CARDS;
+  const picks = shuffle(pool).slice(0, set != null ? pool.length : Math.min(QUIZ_LEN, pool.length));
+  return { ids: set != null ? null : ids, set, items: picks.map(makeQuestion), idx: 0, answers: [],
+    includesNew: set != null ? pool.some(c => prog(c.id).box === 0) : !ids && !useStudied };
+}
+// 퀴즈 기록 통계. set = 세트 번호, 'mixed' = 섞어서 푼 퀴즈, undefined = 전체
+function quizStats(set) {
+  const h = S.quiz.history.filter(q => set === undefined ? true : set === 'mixed' ? q.set == null : q.set === set);
+  const correct = h.reduce((a, q) => a + q.score, 0), answered = h.reduce((a, q) => a + q.total, 0);
+  return { tries: h.length, correct, answered, acc: answered ? Math.round(correct / answered * 100) : null,
+    best: h.length ? Math.max(...h.map(q => Math.round(q.score / q.total * 100))) : null };
+}
+const quizLabel = set => set == null ? 'Mixed quiz' : `Set ${set + 1} quiz`;
+function quizEntry() {
+  const all = quizStats();
+  return `<button class="entry" data-act="quiz"><span class="ico">${ic('quiz', 'fill')}</span><div class="mid"><div class="t-title-s">Quiz</div><div class="t-body-s c-sec">By set or mixed · 3 choices${all.acc == null ? '' : ` · ${all.acc}% correct`}</div></div>${ic('chevron_right', 'c-ter')}</button>`;
+}
+function openQuizPicker() { saveScroll(); UI.overlay = UI.overlay.filter(r => !['quizPick', 'quiz', 'quizResult'].includes(r.name)); UI.overlay.push({ name: 'quizPick', full: true }); render(); }
+function startQuiz(ids = null, set = null) {
+  quiz = buildQuiz(ids, set);
+  saveScroll();
+  UI.overlay = UI.overlay.filter(r => r.name !== 'quiz' && r.name !== 'quizResult');
+  UI.overlay.push({ name: 'quiz', full: true });
+  render();
+}
+function answerQuiz(choiceId) {
+  if (!quiz || quiz.answers.length > quiz.idx) return; // 이미 답한 문항
+  const q = quiz.items[quiz.idx], correct = choiceId === q.id;
+  quiz.answers.push({ id: q.id, chosen: choiceId, correct });
+  if (!correct) buzz([120, 80, 120]); // 틀렸을 때만 두 번 진동 (10ms는 대부분의 폰에서 느껴지지 않음)
+  render();
+}
+function nextQuiz() {
+  if (!quiz || quiz.done || quiz.answers.length <= quiz.idx) return; // 답하기 전·끝난 뒤에는 넘어갈 수 없음 (두 번 눌러 결과·XP가 중복되지 않게)
+  if (quiz.idx + 1 < quiz.items.length) { quiz.idx++; render(); return; }
+  finishQuiz();
+}
+function finishQuiz() {
+  quiz.done = true;
+  const total = quiz.items.length, score = quiz.answers.filter(a => a.correct).length, lvStart = petLevel().lv;
+  const pct = Math.round(score / total * 100), set = quiz.set;
+  const prevBest = quizStats(set == null ? 'mixed' : set).best; // 같은 종류(세트·섞어서) 안에서의 최고 기록
+  S.quiz.history.push({ t: nowMs(), date: today(), score, total, set });
+  if (S.quiz.best == null || pct > S.quiz.best) S.quiz.best = pct; // 전체 최고 점수 (진행 상황 카드에 표시)
+  save();
+  let xp = score ? gainXp(score * XP.quizCorrect, `Quiz: ${score} correct`) : 0;
+  if (score === total) xp += gainXp(XP.quizPerfect, 'Perfect quiz');
+  save();
+  UI.quizResult = { xp, lvStart, score, total, pct, set, newBest: prevBest != null && pct > prevBest, missed: quiz.answers.filter(a => !a.correct).map(a => a.id), ids: quiz.ids };
+  UI.overlay = UI.overlay.filter(r => r.name !== 'quiz');
+  UI.overlay.push({ name: 'quizResult', full: true });
+  render();
+}
+function closeQuiz() { quiz = null; UI.overlay = UI.overlay.filter(r => r.name !== 'quiz' && r.name !== 'quizResult'); render(); }
+
+SCREENS.quiz = () => {
+  const q = quiz.items[quiz.idx], c = CARD[q.id], total = quiz.items.length, a = quiz.answers[quiz.idx];
+  const choice = (id, i) => {
+    let cls = '', icon = 'check';
+    if (a) { if (id === q.id) cls = 'correct'; else if (id === a.chosen) { cls = 'wrong'; icon = 'close'; } else cls = 'dim'; }
+    return `<button class="choice ${cls}" data-act="answer" data-id="${id}" ${a ? 'disabled' : ''}><span class="key">${i + 1}</span><span class="txt">${esc(CARD[id].meaning)}</span>${ic(icon, 's20')}</button>`;
+  };
+  const feedback = !a
+    ? (quiz.answers.length ? `<div class="t-caption c-ter">${Math.round(quiz.answers.filter(x => x.correct).length / quiz.answers.length * 100)}% correct so far</div>` : quiz.includesNew ? `<div class="t-caption c-ter">Includes signs you haven't studied yet.</div>` : '')
+    : `<div class="t-title-s ${a.correct ? 'c-know' : 'c-again'}">${a.correct ? 'Correct!' : 'Not quite'}</div><div class="t-body-s c-sec">${c.ko} · ${c.rom} · ${esc(c.meaning)}</div>`;
+  return `<div class="screen">
+    <div class="s-bar"><button class="iconbtn" data-act="quiz-close" aria-label="End quiz">${ic('close')}</button>
+      <div class="counter"><div class="t-caption c-ter">${quizLabel(quiz.set)}</div><span class="t-title-s">${quiz.idx + 1} / ${total}</span></div>
+      <div class="qscore" aria-label="Correct so far">${(c => `${ic('check_circle', 's16 fill')}${c}/${quiz.answers.length}`)(quiz.answers.filter(x => x.correct).length)}</div></div>
+    <div class="pbar s-prog"><i style="width:${quiz.answers.length / total * 100}%"></i></div>
+    <div class="qstage">${photo(c, { cls: 'quiz-photo' })}</div>
+    <div class="qtext t-title-s">What does this sign mean?</div>
+    <div class="choices" role="group" aria-label="Choices">${q.choices.map(choice).join('')}</div>
+    <div class="qfeedback" role="status">${feedback}</div>
+    <div class="qbottom"><button class="btn primary" data-act="quiz-next" ${a ? '' : 'disabled'}>${quiz.idx + 1 < total ? 'Next' : 'See results'}</button></div></div>`;
+};
+SCREENS.quizPick = () => {
+  const all = quizStats(), mix = quizStats('mixed');
+  const studied = CARDS.filter(c => prog(c.id).box >= 1).length;
+  const trail = st => st.tries ? `<div class="qbest"><b>${st.best}%</b><span>best</span></div>` : '<span class="chip status st-new">New</span>';
+  const sub = st => st.tries ? `${st.acc}% correct · ${plural(st.tries, 'try', 'tries')}` : 'Not tried yet';
+  return `<div class="screen">
+    <div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${ic('arrow_back')}</button><div class="grow t-title-s">Quiz</div></div>
+    <div class="scroll">
+      <div class="qacc"><div class="ph-head">${(() => { const R = 26, C = 2 * Math.PI * R, p = all.acc ?? 0;
+          return `<svg class="ring" viewBox="0 0 64 64" role="img" aria-label="${p}% correct"><circle cx="32" cy="32" r="${R}" class="ring-track"/><circle cx="32" cy="32" r="${R}" class="ring-fill acc" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - p / 100)}"/><text x="32" y="33" dominant-baseline="middle" text-anchor="middle">${all.acc == null ? '–' : p + '%'}</text></svg>`; })()}
+        <div class="mid"><div class="t-overline c-ter">Overall accuracy</div><div class="t-title" style="margin-top:2px">${all.answered ? `${all.correct} of ${all.answered} correct` : 'No quizzes yet'}</div>
+        <div class="t-body-s c-sec">${plural(all.tries, 'quiz', 'quizzes')} taken${S.quiz.best != null ? ` · Best ${S.quiz.best}%` : ''}</div></div></div></div>
+      <div class="sectitle"><div class="t-title-s">Choose a quiz</div><span class="t-caption c-ter" style="padding-right:8px">3 choices each</span></div>
+      <button class="catrow setrow" data-act="quiz-start" data-set=""><span class="setno mix">${ic('shuffle', 's20')}</span><div class="mid"><div class="t-label">Mixed quiz <span class="c-ter">· ${Math.min(QUIZ_LEN, studied >= 5 ? studied : CARDS.length)} questions</span></div><div class="t-caption c-sec">${studied >= 5 ? 'From signs you studied' : 'From all signs'} · ${sub(mix)}</div></div>${trail(mix)}</button>
+      ${wordSets().map((ids, i) => { const st = quizStats(i);
+        return `<button class="catrow setrow" data-act="quiz-start" data-set="${i}">${rowThumb(ids[0], i + 1)}<div class="mid"><div class="t-label">Set ${i + 1} quiz <span class="c-ter">· ${plural(ids.length, 'question', 'questions')}</span></div>
+          <div class="t-caption c-sec setwords">${ids.slice(0, 4).map(id => CARD[id].ko).join(' · ')}${ids.length > 4 ? ' …' : ''}</div><div class="t-caption c-sec">${sub(st)}</div></div>${trail(st)}</button>`; }).join('')}
+      <div style="height:24px"></div></div></div>`;
+};
+SCREENS.quizResult = () => {
+  const r = UI.quizResult, st = quizStats(r.set == null ? 'mixed' : r.set);
+  return `<div class="screen"><div class="scroll">
+    <div class="pad center" style="padding-top:40px"><div class="t-overline c-ter">${quizLabel(r.set)}</div><div class="t-headline" style="margin-top:4px">Quiz complete</div>
+      <div class="bigscore" style="margin-top:16px">${r.pct}%</div>
+      <div class="t-body c-sec">${r.score} of ${r.total} correct · Best ${st.best}%</div>
+      ${r.newBest ? `<span class="chip status st-mastered" style="margin-top:12px">${ic('emoji_events', 's16')} New best!</span>` : ''}</div>
+    ${rewardCard(r.xp, r.lvStart ?? petLevel().lv)}
+    <div class="stats c3 pad" style="margin-top:16px">
+      <div class="stat"><div class="v c-know">${r.score}</div><div class="t-caption c-sec">Correct</div></div>
+      <div class="stat"><div class="v c-again">${r.total - r.score}</div><div class="t-caption c-sec">Missed</div></div>
+      <div class="stat"><div class="v c-acc">${st.acc}%</div><div class="t-caption c-sec">Accuracy · ${plural(st.tries, 'try', 'tries')}</div></div></div>
+    ${r.missed.length
+      ? `<div class="sectitle" style="padding-top:16px"><div class="t-title-s">Missed signs</div><button class="btn text" data-act="quiz-practice">${ic('school', 's20')}Practice these</button></div>${r.missed.map(id => listItem(id)).join('')}`
+      : `<div class="empty" style="margin-top:24px">${ic('emoji_events', 's48 c-know')}<div class="t-title-s">Perfect score!</div><div class="t-body-s">You got every question right.</div></div>`}
+    <div style="height:16px"></div></div>
+    <div class="bottombar btnrow"><button class="btn secondary" data-act="quiz-done">${ic('check')}Done</button><button class="btn primary" data-act="quiz-again">${ic('refresh')}Try again</button></div></div>`;
+};
+
+Object.assign(ACT, {
+  quiz: () => openQuizPicker(),
+  'quiz-start': el => startQuiz(null, el.dataset.set === '' ? null : +el.dataset.set),
+  answer: el => answerQuiz(el.dataset.id),
+  'quiz-next': () => nextQuiz(),
+  'quiz-close': () => back(),
+  'end-quiz': () => { closeDialog(); closeQuiz(); },
+  'quiz-done': () => closeQuiz(),
+  'quiz-again': () => startQuiz(UI.quizResult ? UI.quizResult.ids : null, UI.quizResult ? UI.quizResult.set : null),
+  'quiz-practice': () => { const ids = UI.quizResult.missed; quiz = null; UI.overlay = []; startSession('CUSTOM', { ids }); },
+});
+
+
+// 오류 복구: 열린 창을 닫고 현재 화면을 다시 그린다. 그래도 안 되면 홈으로
+function recoverFromError(err) {
+  console.error(err);
+  busy = false; clearTimeout(finishTimer);
+  try { UI.dialog = null; UI.sheet = null; renderDialog(); renderSheet(); render(); }
+  catch (e2) { console.error(e2); session = null; quiz = null; UI.overlay = []; UI.tab = 'home'; for (const t in UI.stacks) UI.stacks[t] = [{ name: t }]; render(); }
+}
+
+/* ───────────── 게이미피케이션: 동물 친구 키우기 (FR-80 ~ FR-86) ───────────── */
+// 학습·퀴즈로 XP를 얻으면 고른 동물이 자동으로 자란다. 레벨이 오르면 모습이 바뀌고, 며칠 쉬면 배고파한다(벌칙은 없음)
+// 이름은 영어 단어 그대로, 한국어 이름을 함께 보여 준다
+const PETS = {
+  tiger: { name: 'Tiger', ko: '호랑이', en: 'tiger' },
+  squirrel: { name: 'Squirrel', ko: '다람쥐', en: 'squirrel' },
+  rabbit: { name: 'Rabbit', ko: '토끼', en: 'rabbit' },
+  fox: { name: 'Fox', ko: '여우', en: 'fox' },
+};
+const XP = { know: 10, practice: 3, again: 2, session: 20, quizCorrect: 5, quizPerfect: 20, daily: 10 };
+const STAGES = [ // [시작 레벨, 이름] — 그림은 assets/pets/{동물}-{1~4}.webp
+  { lv: 1, name: 'Baby' }, { lv: 3, name: 'Little' }, { lv: 5, name: 'Young' }, { lv: 8, name: 'Adult' },
+];
+const xpToNext = lv => 50 + 25 * (lv - 1); // Lv n → n+1 에 필요한 XP
+function petLevel(xp = S.pet.xp) {
+  let lv = 1, rest = xp;
+  while (rest >= xpToNext(lv)) { rest -= xpToNext(lv); lv++; }
+  return { lv, into: rest, need: xpToNext(lv) };
+}
+const stageIdx = lv => STAGES.findLastIndex(s => lv >= s.lv);
+const stageOf = lv => STAGES[stageIdx(lv)];
+const petKind = () => S.pet.animal || 'tiger'; // 고르기 전에는 호랑이로 표시
+const petName = () => PETS[petKind()].name;
+const yourPet = () => `your ${PETS[petKind()].en}`, YourPet = () => `Your ${PETS[petKind()].en}`;
+const stageLabel = (lv, kind = petKind()) => `${stageOf(lv).name} ${PETS[kind].en}`;
+// 보여 줄 모습: 한 번 도달한 단계는 골라 둘 수 있다(FR-87). 고르지 않았거나 아직 도달 전이면 지금 단계
+const shownIdx = lv => S.pet.look != null && S.pet.look <= stageIdx(lv) ? S.pet.look : stageIdx(lv);
+const lookLabel = (lv, kind = petKind()) => `${STAGES[shownIdx(lv)].name} ${PETS[kind].en}`;
+// 기분: 마지막으로 공부한 날 기준 (오늘 0일 / 어제 1일 / 그 이상 배고픔)
+function petMood() {
+  const days = [...new Set([...S.log.map(l => l.date), ...S.quiz.history.map(q => q.date)])].sort();
+  if (!days.length) return { key: 'new', text: `Study a set to feed ${yourPet()}!` };
+  const last = new Date(days.at(-1) + 'T00:00:00'), now = new Date(nowMs()); now.setHours(0, 0, 0, 0);
+  const gap = Math.round((now - last) / DAY);
+  if (gap <= 0) return { key: 'happy', text: `${YourPet()} is happy — you studied today!` };
+  if (gap === 1) return { key: 'ok', text: `${YourPet()} is waiting for today's study.` };
+  return { key: 'hungry', text: `${YourPet()} is hungry! Study to feed it XP.` };
+}
+// XP 지급. 그날 처음 얻는 XP에는 하루 보너스를 더한다
+function gainXp(amount, reason) {
+  const t = today(); let total = amount;
+  const log = [{ t: nowMs(), amount, reason }];
+  if (S.pet.lastBonusDate !== t) { S.pet.lastBonusDate = t; total += XP.daily; log.unshift({ t: nowMs(), amount: XP.daily, reason: 'First study today' }); }
+  S.pet.xp += total;
+  S.pet.history = [...log.reverse(), ...S.pet.history].slice(0, 30);
+  return total;
+}
+// 학습 판정 XP: 알아요 10, 복습일 전 카드 알아요 3, 몰라요 2(시도도 인정)
+const judgeXp = (result, advanced) => result === 'KNOW' ? (advanced ? XP.practice : XP.know) : XP.again;
+
+// 판정 직후 카드 위에 "+10 XP"가 떠오른다
+function xpFloat(n) {
+  const st = document.getElementById('stack'); if (!st || SIM.reduce) return;
+  const el = document.createElement('div'); el.className = 'xpfloat'; el.textContent = `+${n} XP`;
+  st.appendChild(el); setTimeout(() => el.remove(), 900);
+}
+
+// 동물 그림. 기분이 배고픔이면 밥그릇, 행복하면 하트 말풍선
+function petPic(lv, mood, size = 96, kind = petKind(), idx = shownIdx(lv)) {
+  const bubble = mood === 'hungry' ? `<span class="mbub hungry">${ic('restaurant', 's16')}</span>` : mood === 'happy' ? `<span class="mbub happy">${ic('favorite', 's16 fill')}</span>` : '';
+  return `<span class="petpic ${mood}" style="width:${size}px;height:${size}px"><img src="assets/pets/${kind}-${idx + 1}.webp" alt="${PETS[kind].name}, ${STAGES[idx].name} ${PETS[kind].en}" draggable="false">${bubble}</span>`;
+}
+
+// 홈 맨 위 동물 카드. 아직 고르지 않았으면 고르기 안내
+function petCard() {
+  if (!S.pet.animal) return `<button class="hcard petcard pick" data-act="pet" aria-label="Choose your study buddy">
+    <div class="pc-text"><div class="pc-name">Choose your study buddy</div>
+      <div class="t-caption c-sec">Pick an animal. It grows as you earn XP.</div>
+      <div class="pc-faces">${Object.keys(PETS).map(k => `<img src="assets/pets/${k}-1.webp" alt="">`).join('')}</div></div>${ic('chevron_right', 'c-ter')}</button>`;
+  const { lv, into, need } = petLevel(), mood = petMood();
+  return `<button class="hcard petcard" data-act="pet" aria-label="${petName()}, level ${lv}">
+    ${petPic(lv, mood.key, 92)}
+    <div class="pc-text"><div class="pc-name">${petName()} <span class="pc-lv">Lv ${lv}</span></div>
+      <div class="t-caption c-sec">${lookLabel(lv)} · ${PETS[petKind()].ko}</div>
+      <div class="xpbar"><i style="width:${into / need * 100}%"></i></div>
+      <div class="t-caption c-sec"><b class="xpnum">${into}</b> / ${need} XP to Lv ${lv + 1}</div>
+      <div class="t-caption pc-mood ${mood.key}">${mood.text}</div></div>${ic('chevron_right', 'c-ter')}</button>`;
+}
+// 요약·퀴즈 결과의 보상 카드
+function rewardCard(gained, lvBefore) {
+  if (!gained) return '';
+  const { lv, into, need } = petLevel(), up = lv > lvBefore, grew = stageIdx(lv) !== stageIdx(lvBefore);
+  return `<div class="reward ${up ? 'up' : ''}">${petPic(lv, 'happy', 64, petKind(), grew ? stageIdx(lv) : shownIdx(lv))}
+    <div class="mid"><div class="rw-xp">+${gained} XP</div>
+      <div class="t-caption c-sec">${up ? (grew ? `${YourPet()} grew into a ${stageLabel(lv).toLowerCase()}!${S.pet.look != null ? ' New look unlocked.' : ''}` : `Level up! ${YourPet()} is now Lv ${lv}`) : `${petName()} · Lv ${lv} · ${into}/${need} XP`}</div>
+      <div class="xpbar"><i style="width:${into / need * 100}%"></i></div></div>
+    ${up ? `<span class="rw-up">${ic('arrow_upward', 's16')}Lv ${lv}</span>` : ''}</div>`;
+}
+
+// 동물 화면 (SC-15)
+SCREENS.pet = () => {
+  const { lv, into, need } = petLevel(), mood = petMood(), chosen = !!S.pet.animal;
+  const picker = `<div class="sectitle"><div class="t-title-s">${chosen ? 'Change animal' : 'Choose your study buddy'}</div></div>
+    <div class="petpick">${Object.entries(PETS).map(([k, p]) => `<button class="pp ${S.pet.animal === k ? 'on' : ''}" data-act="pet-pick" data-animal="${k}" aria-pressed="${S.pet.animal === k}">
+      <img src="assets/pets/${k}-${chosen ? shownIdx(lv) + 1 : 1}.webp" alt=""><b>${p.name}</b><span>${p.ko}</span>${S.pet.animal === k ? `<i class="ppchk">${ic('check', 's16')}</i>` : ''}</button>`).join('')}</div>
+    ${chosen ? `<div class="pad t-caption c-ter">Your level and XP stay the same when you switch.</div>` : ''}`;
+  const ways = [['school', 'Know a sign', `+${XP.know}`], ['refresh', 'Try a sign you missed', `+${XP.again}`], ['bolt', 'Practice a sign before it is due', `+${XP.practice}`],
+    ['flag', 'Finish a session', `+${XP.session}`], ['quiz', 'Each correct quiz answer', `+${XP.quizCorrect}`], ['emoji_events', 'Perfect quiz', `+${XP.quizPerfect}`], ['wb_sunny', 'First study of the day', `+${XP.daily}`]];
+  const ago = t => { const d = Math.round((new Date(nowMs()).setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / DAY); return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : `${d} days ago`; };
+  return `<div class="screen"><div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${ic('arrow_back')}</button><div class="grow t-title-s">${chosen ? petName() : 'Study buddy'}</div></div>
+    <div class="scroll">
+      ${chosen ? `<div class="pethero">${petPic(lv, mood.key, 176)}
+        <div class="t-headline" style="margin-top:4px">${petName()} <span class="t-body c-sec">${PETS[petKind()].ko}</span></div>
+        <div class="pc-stage"><span class="pc-lv">Lv ${lv}</span> · ${lookLabel(lv)} · ${S.pet.xp} XP total</div>
+        <div class="xpbar big"><i style="width:${into / need * 100}%"></i></div>
+        <div class="t-body-s c-sec">${into} / ${need} XP to Lv ${lv + 1}</div>
+        <div class="t-body-s pc-mood ${mood.key}" style="margin-top:6px">${mood.text}</div></div>
+      <div class="sectitle"><div class="t-title-s">Growth</div></div>
+      <div class="pad t-caption c-ter" style="margin:-4px 0 8px">Tap a stage you've reached to change how ${yourPet()} looks.</div>
+      <div class="stages">${STAGES.map((s, i) => { const got = lv >= s.lv, on = got && shownIdx(lv) === i;
+        return `<button class="pstage ${got ? '' : 'locked'} ${on ? 'on' : ''}" data-act="pet-look" data-i="${i}" aria-pressed="${on}" aria-label="${s.name}${got ? '' : ', locked'}"><span class="stpic"><img src="assets/pets/${petKind()}-${i + 1}.webp" alt="">${got ? '' : `<span class="lock">${ic('lock', 's20')}</span>`}</span><b>${s.name}</b><span>${STAGES[i + 1] ? `Lv ${s.lv}–${STAGES[i + 1].lv - 1}` : `Lv ${s.lv}+`}</span>${on ? `<i class="pschk">${ic('check', 's16')}</i>` : ''}</button>`; }).join('')}</div>
+      ${picker}` : picker}
+      <div class="sectitle"><div class="t-title-s">How to earn XP</div></div>
+      ${ways.map(([i, t, v]) => `<div class="srow"><span class="sico reminder" aria-hidden="true">${ic(i)}</span><div class="mid t-body">${t}</div><b class="xpv">${v}</b></div>`).join('')}
+      ${chosen ? `<div class="sectitle"><div class="t-title-s">Recent XP</div></div>
+      ${S.pet.history.length ? S.pet.history.slice(0, 8).map(h => `<div class="srow"><div class="mid"><div class="t-body">${esc(h.reason)}</div><div class="val">${ago(h.t)}</div></div><b class="xpv">+${h.amount}</b></div>`).join('')
+        : `<div class="pad t-body-s c-sec">No XP yet. Study a set or take a quiz to start.</div>`}` : ''}
+      <div style="height:24px"></div></div>${navbar()}</div>`;
+};
+
+Object.assign(ACT, {
+  pet: () => go({ name: 'pet' }),
+  'pet-look': el => {
+    const i = +el.dataset.i, lv = petLevel().lv;
+    if (i > stageIdx(lv)) return snack(`Reach Lv ${STAGES[i].lv} to unlock the ${STAGES[i].name.toLowerCase()} look`);
+    S.pet.look = i === stageIdx(lv) ? null : i; // 지금 단계를 고르면 다시 "자라면 자동으로 바뀜"
+    save(); render(); snack(`Showing the ${STAGES[i].name.toLowerCase()} ${PETS[petKind()].en}`);
+  },
+  'pet-pick': el => { const first = !S.pet.animal; S.pet.animal = el.dataset.animal; save(); render(); snack(first ? `Say hi to ${yourPet()}!` : `The ${PETS[S.pet.animal].en} is your study buddy now`); },
+});
+
+
+
 /* ───────────── 시작 ───────────── */
 function fit() { // 데스크톱: 폰 프레임을 창 높이에 맞춰 축소
   const w = document.getElementById('phoneWrap');
@@ -1298,7 +2280,7 @@ function fit() { // 데스크톱: 폰 프레임을 창 높이에 맞춰 축소
 }
 addEventListener('resize', fit); fit();
 document.getElementById('device').classList.toggle('reduce', SIM.reduce);
-if (!S.onboarded) UI.overlay = [{ name: 'onboarding', full: true }];
+// 첫 실행 튜토리얼(온보딩)은 띄우지 않고 바로 홈으로 시작한다 (주제는 기본값 = 전체)
 applyTheme();
 render();
 const iconsReady = () => document.body.classList.remove('icons-loading');
